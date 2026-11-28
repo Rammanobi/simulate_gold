@@ -28,8 +28,8 @@ Rollout and rollback: `docs/v3/ROLLOUT.md`; the replacement safety invariants (o
 |---|---|---|---|---|
 | desk_macro, desk_gold, desk_silver, desk_copper | 08:20 Mon-Fri, **full fan-out only** | `50 2 * * 1-5` | Sonnet | `routines/desk_macro.md`, `routines/desk_metal.md` (METAL in the prompt) |
 | desk_risk | 08:45 Mon-Fri, full fan-out only | `15 3 * * 1-5` | Sonnet | `routines/desk_risk.md` |
-| premarket (synthesis) | 08:50 Mon-Fri | `20 3 * * 1-5` | Opus (NORMAL, full) or Sonnet | `routines/premarket.md` (hands over to `routines/premarket_v2.md` while the mode is v2) |
-| allocation (final decision) | 14:40 Mon-Fri | `10 9 * * 1-5` | Sonnet | `routines/allocation.md` (hands over to `routines/hourly.md` while the mode is v2); replaces hourly at go-live |
+| premarket (synthesis) | 08:50 Mon-Fri | `20 3 * * 1-5` | Opus (NORMAL, full) or Sonnet | `routines/premarket.md` (entry: pack + mode gate; hands over to `routines/premarket_v3.md` under v3, to `routines/premarket_v2.md` while the mode is v2) |
+| allocation (final decision) | 14:40 Mon-Fri | `10 9 * * 1-5` | Sonnet | `routines/allocation.md` (entry: pack + mode gate; hands over to `routines/allocation_v3.md` under v3, to `routines/hourly.md` while the mode is v2); replaces hourly at go-live |
 | daily_report, weekly, fastlane, incident | unchanged times | unchanged | unchanged | their playbooks have `-v3` steps that run only under `v3_alloc` |
 
 Sessions per trading day: full fan-out 8 to 9; **compact (default) 3** (premarket does the desks inline, allocation, daily_report).
@@ -78,3 +78,5 @@ unknown) it is THRIFT and the playbooks spend less (no hourly Opus, no premarket
 Opus in incidents only for HIGH/COMPLEX). The engine also caps fast-lane wake-ups at 2 a day in THRIFT
 (`budget:` in `config/params.yaml`). When Claude cannot run at all, the watchdog opens a "Claude routines not running"
 issue and `fallback.yml` runs the DeepSeek fallback (see the main README).
+
+**What a run reads (memory step 2).** v3_alloc: entry + `<name>_v3.md` + `_common.md`. v2_trend / v1_scores: entry + `premarket_v2.md` (premarket) or entry + `hourly.md` (allocation); `_common.md` is read only by the v3 bodies and desks. Pack blocks are declared in the v3 body (`tools/pack.py --check`).

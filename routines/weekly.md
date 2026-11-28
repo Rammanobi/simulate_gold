@@ -19,15 +19,15 @@ from a note or headline into `memory/lessons.md`.
 
 ## 0. Budget check (thrift mode)
 Do this first, before any other step.
-1. If a `get_session` tool of the claude-code-remote MCP server is in your tool list, call it with no arguments and read
-   `external_metadata.rate_limit_info.rateLimitType` (and `isUsingOverage`). Routine sessions usually do NOT have it
-   (14 Oct 2026: absent in every routine); that is expected, not an error: go straight to point 3.
-2. `python tools/budget.py mode --rate-limit-type "<rateLimitType>" --overage <true|false>`. It prints NORMAL or THRIFT
-   and writes `state/budget.json` (routine-owned; commit it with your other files). "ccr_promotional" is NORMAL;
-   anything else, an empty value or an unknown one is THRIFT.
-3. `get_session` missing, unavailable or failing: run `python tools/budget.py mode --rate-limit-type ""` (that is
-   THRIFT) and carry on silently. Do not search for the tool more than once, do not retry it, and do not report its
-   absence as a failure or flag; the final message just says THRIFT.
+1. If a `get_session` tool of the claude-code-remote MCP server is in your tool list, call it once with no arguments and read
+   `external_metadata.rate_limit_info.rateLimitType` (and `isUsingOverage`). Routine sessions usually do NOT have it (expected,
+   not an error): then go straight to point 3.
+2. `python tools/budget.py mode --rate-limit-type "<rateLimitType>" --overage <true|false>` prints NORMAL or THRIFT and writes
+   `state/budget.json` (routine-owned; commit it with your other files). "ccr_promotional" is NORMAL; anything else, an empty value
+   or an unknown one is THRIFT.
+3. `get_session` missing, unavailable or failing: run `python tools/budget.py mode --rate-limit-type ""` (that is THRIFT) and carry on
+   silently. Do not search for the tool more than once, do not retry it, and do not report its absence as a failure or flag; the
+   final message just says THRIFT.
 4. THRIFT rules for this routine: write the short version (numbers, one paragraph of notes, lessons only if clearly evidenced). No rule proposals unless the evidence is strong: otherwise the single line "No proposals this week."
 Thrift mode only changes how much you spend. Every safety rule in CLAUDE.md applies unchanged.
 
