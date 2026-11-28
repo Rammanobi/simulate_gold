@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000131,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/03",
+ "label": "flash",
+ "latency_ms": 956,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/daily/2026-10-16.md",
+  "line": "Daily log for 2026-10-16: value opened 100,035 and closed 100,052, no trades, 10 blocks, cushion ₹552."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-10-16.md\", \"line\": \"Daily log for 2026-10-16: value opened 100,035 and closed 100,052, no trades, 10 blocks, cushion ₹552.\"}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 256,
+  "completion_tokens": 56,
+  "prompt_tokens": 463
+ },
+ "wall_ms": 956
+}

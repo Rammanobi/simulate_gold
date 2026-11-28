@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000358,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/20",
+ "label": "flash",
+ "latency_ms": 998,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/weekly/2026-W43.md",
+  "line": "First v2 week: portfolio fell 1.07% but beat GOLDBEES buy-and-hold, with one stop-sale loss and all metals trend OFF."
+ },
+ "raw_text": "{\"file\": \"memory/weekly/2026-W43.md\", \"line\": \"First v2 week: portfolio fell 1.07% but beat GOLDBEES buy-and-hold, with one stop-sale loss and all metals trend OFF.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 55,
+  "prompt_tokens": 972
+ },
+ "wall_ms": 998
+}

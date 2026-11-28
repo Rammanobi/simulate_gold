@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.00013,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/05",
+ "label": "flash",
+ "latency_ms": 1005,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/daily/2026-10-22.md",
+  "line": "Daily log for 2026-10-22: value closed at 99,740, no trades, GOLDBEES held, all trends off."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-10-22.md\", \"line\": \"Daily log for 2026-10-22: value closed at 99,740, no trades, GOLDBEES held, all trends off.\"}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 384,
+  "completion_tokens": 54,
+  "prompt_tokens": 592
+ },
+ "wall_ms": 1005
+}

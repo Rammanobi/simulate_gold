@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000135,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/06",
+ "label": "flash",
+ "latency_ms": 1281,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/daily/2026-10-23.md",
+  "line": "Daily log for 2026-10-23: value open 99,740 close 98,981, day P&L -759, one GOLDBEES sell, metals blocks and weakening alignment."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-10-23.md\", \"line\": \"Daily log for 2026-10-23: value open 99,740 close 98,981, day P&L -759, one GOLDBEES sell, metals blocks and weakening alignment.\"}",
+ "run": 3,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 384,
+  "completion_tokens": 65,
+  "prompt_tokens": 567
+ },
+ "wall_ms": 1281
+}

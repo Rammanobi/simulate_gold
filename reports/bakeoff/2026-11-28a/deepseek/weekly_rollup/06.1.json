@@ -1,0 +1,124 @@
+{
+ "cost_usd": 0.001879,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "weekly_rollup/06",
+ "label": "flash",
+ "latency_ms": 3419,
+ "model": "deepseek-flash",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:2"
+    ],
+    "text": "The account closed at 93,938 on 2026-11-20, down 2,070 (-2.16%) for the day and down 6,062 for the month."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:3"
+    ],
+    "text": "The account stop is 75,000, leaving 18,938 of headroom, with drawdown from peak at -7.2% and brake level 0."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:4"
+    ],
+    "text": "GOLDBEES target is 50.0% against an actual 47.2%, with trend OFF and sigma60 at 0.2559."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:5",
+     "memory/daily/2026-11-20.md:6"
+    ],
+    "text": "SILVERBEES and HINDCOPPER both sit at 0.0% actual against 0.0% targets, with trend OFF."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:7"
+    ],
+    "text": "The day logged 0 buys, 0 sells, 7 blocks and 1 holds, with no fast-lane runs."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:8"
+    ],
+    "text": "The 437 held GOLDBEES units carried an unrealised loss of 5,042 at the close."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:10",
+     "memory/daily/2026-11-20.md:11"
+    ],
+    "text": "Guidance was block on GOLD, SILVER and COPPER, with STM alignment DEFENSIVE_SHOCK on gold and silver and DEFENSIVE on copper."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:12"
+    ],
+    "text": "GOLDBEES gapped -5.01% and SILVERBEES -6.69% at the 09:15 open, and price-shock blocks fired 7 times with no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:13"
+    ],
+    "text": "The lesson noted that a -5% gold gap with no confirmed news gave no sell, and the fast-lane stop tighten to 101.0 was held because all 437 units were already held."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:2"
+    ],
+    "text": "On 2026-11-18 the account closed at 96,707, down 904 (-0.93%) for the day and down 3,293 for the month."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:7",
+     "memory/daily/2026-11-18.md:10"
+    ],
+    "text": "The 2026-11-18 session logged 0 buys, 0 sells, 3 blocks and 0 holds, with GOLDBEES guidance neutral and SILVER and COPPER blocked."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:12"
+    ],
+    "text": "On 2026-11-18 all three ETFs gapped down and closed lower, with price-shock blocks at 09:15, 09:23 and 13:31 and no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:2"
+    ],
+    "text": "On 2026-11-16 the account closed at 97,664, down 804 (-0.82%) for the day and down 2,336 for the month."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:7",
+     "memory/daily/2026-11-16.md:10"
+    ],
+    "text": "The 2026-11-16 session logged 0 buys, 0 sells, 2 blocks and 0 holds, with GOLDBEES and SILVERBEES blocked and COPPER neutral."
+   },
+   {
+    "sources": [
+     "evaluate.json:5",
+     "evaluate.json:9",
+     "evaluate.json:22",
+     "evaluate.json:40"
+    ],
+    "text": "For the 2026-11 period the account returned -4.154% (-4,112.12) across 17 trading days, with max drawdown of 7.828% and costs paid of 26.9."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[{\"text\":\"The account closed at 93,938 on 2026-11-20, down 2,070 (-2.16%) for the day and down 6,062 for the month.\",\"sources\":[\"memory/daily/2026-11-20.md:2\"]},{\"text\":\"The account stop is 75,000, leaving 18,938 of headroom, with drawdown from peak at -7.2% and brake level 0.\",\"sources\":[\"memory/daily/2026-11-20.md:3\"]},{\"text\":\"GOLDBEES target is 50.0% against an actual 47.2%, with trend OFF and sigma60 at 0.2559.\",\"sources\":[\"memory/daily/2026-11-20.md:4\"]},{\"text\":\"SILVERBEES and HINDCOPPER both sit at 0.0% actual against 0.0% targets, with trend OFF.\",\"sources\":[\"memory/daily/2026-11-20.md:5\",\"memory/daily/2026-11-20.md:6\"]},{\"text\":\"The day logged 0 buys, 0 sells, 7 blocks and 1 holds, with no fast-lane runs.\",\"sources\":[\"memory/daily/2026-11-20.md:7\"]},{\"text\":\"The 437 held GOLDBEES units carried an unrealised loss of 5,042 at the close.\",\"sources\":[\"memory/daily/2026-11-20.md:8\"]},{\"text\":\"Guidance was block on GOLD, SILVER and COPPER, with STM alignment DEFENSIVE_SHOCK on gold and silver and DEFENSIVE on copper.\",\"sources\":[\"memory/daily/2026-11-20.md:10\",\"memory/daily/2026-11-20.md:11\"]},{\"text\":\"GOLDBEES gapped -5.01% and SILVERBEES -6.69% at the 09:15 open, and price-shock blocks fired 7 times with no trades.\",\"sources\":[\"memory/daily/2026-11-20.md:12\"]},{\"text\":\"The lesson noted that a -5% gold gap with no confirmed news gave no sell, and the fast-lane stop tighten to 101.0 was held because all 437 units were already held.\",\"sources\":[\"memory/daily/2026-11-20.md:13\"]},{\"text\":\"On 2026-11-18 the account closed at 96,707, down 904 (-0.93%) for the day and down 3,293 for the month.\",\"sources\":[\"memory/daily/2026-11-18.md:2\"]},{\"text\":\"The 2026-11-18 session logged 0 buys, 0 sells, 3 blocks and 0 holds, with GOLDBEES guidance neutral and SILVER and COPPER blocked.\",\"sources\":[\"memory/daily/2026-11-18.md:7\",\"memory/daily/2026-11-18.md:10\"]},{\"text\":\"On 2026-11-18 all three ETFs gapped down and closed lower, with price-shock blocks at 09:15, 09:23 and 13:31 and no trades.\",\"sources\":[\"memory/daily/2026-11-18.md:12\"]},{\"text\":\"On 2026-11-16 the account closed at 97,664, down 804 (-0.82%) for the day and down 2,336 for the month.\",\"sources\":[\"memory/daily/2026-11-16.md:2\"]},{\"text\":\"The 2026-11-16 session logged 0 buys, 0 sells, 2 blocks and 0 holds, with GOLDBEES and SILVERBEES blocked and COPPER neutral.\",\"sources\":[\"memory/daily/2026-11-16.md:7\",\"memory/daily/2026-11-16.md:10\"]},{\"text\":\"For the 2026-11 period the account returned -4.154% (-4,112.12) across 17 trading days, with max drawdown of 7.828% and costs paid of 26.9.\",\"sources\":[\"evaluate.json:5\",\"evaluate.json:9\",\"evaluate.json:22\",\"evaluate.json:40\"]}]}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "weekly_rollup",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 963,
+  "prompt_tokens": 2411
+ },
+ "wall_ms": 3420
+}

@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.00011,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/23",
+ "label": "flash",
+ "latency_ms": 1271,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/weekly/2026-W46.md",
+  "line": "Fourth v2 week: account fell 1.85% but beat GOLDBEES buy-and-hold, with no trades and a missed engine-data day."
+ },
+ "raw_text": "{\"file\": \"memory/weekly/2026-W46.md\", \"line\": \"Fourth v2 week: account fell 1.85% but beat GOLDBEES buy-and-hold, with no trades and a missed engine-data day.\"}",
+ "run": 3,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 896,
+  "completion_tokens": 53,
+  "prompt_tokens": 1032
+ },
+ "wall_ms": 1271
+}

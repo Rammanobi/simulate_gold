@@ -1,0 +1,127 @@
+{
+ "cost_usd": 0.001436,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "weekly_rollup/26",
+ "label": "flash",
+ "latency_ms": 3617,
+ "model": "deepseek-flash",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:2"
+    ],
+    "text": "The account opened 2026-11-16 at 98,468 and closed at 97,664, a day P&L of -804 (-0.82%) and month P&L of -2,336."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:3"
+    ],
+    "text": "On 2026-11-16 the account stop was 75,000, above it by 22,664, with drawdown from peak -3.5% and brake level 0."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:4",
+     "memory/daily/2026-11-16.md:8"
+    ],
+    "text": "GOLDBEES trend was OFF on 2026-11-16 with target 50.0% and actual 49.3%, and 437 units were held at close with unreal -1,257."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:13"
+    ],
+    "text": "On 2026-11-16 all three ETFs fell (GOLDBEES -1.62%, SILVERBEES -4.87%, HINDCOPPER -2.24%) and price-shock blocks fired on SILVERBEES 09:15 and GOLDBEES 11:20, with no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:2"
+    ],
+    "text": "The account opened 2026-11-18 at 97,612 and closed at 96,707, a day P&L of -904 (-0.93%) and month P&L of -3,293."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:3"
+    ],
+    "text": "On 2026-11-18 the account stop was 75,000, above it by 21,707, with drawdown from peak -4.4% and brake level 0."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:12"
+    ],
+    "text": "On 2026-11-18 all three ETFs gapped down and closed lower (GOLDBEES -1.83%, SILVERBEES -3.04%, HINDCOPPER -2.92%) with price-shock blocks at 09:15, 09:23 and 13:31 and no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:13"
+    ],
+    "text": "The 2026-11-18 notes record a third straight red day with the same pattern and trend staying OFF on all three metals."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:2"
+    ],
+    "text": "The account opened 2026-11-20 at 96,009 and closed at 93,938, a day P&L of -2,070 (-2.16%) and month P&L of -6,062."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:3"
+    ],
+    "text": "On 2026-11-20 the account stop was 75,000, above it by 18,938, with drawdown from peak -7.2% and brake level 0."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:12"
+    ],
+    "text": "On 2026-11-20 GOLDBEES gapped -5.01% and SILVERBEES -6.69% at the 09:15 open, price-shock blocks fired 7 times, and the 437 held GOLDBEES units carried the loss with no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:13"
+    ],
+    "text": "The 2026-11-20 notes say a -5% gold gap with no confirmed news gave no sell and the fast-lane stop tighten to 101.0 was held because all 437 units were already held."
+   },
+   {
+    "sources": [
+     "evaluate.json:3",
+     "evaluate.json:5",
+     "evaluate.json:6",
+     "evaluate.json:7"
+    ],
+    "text": "For 2026-11 the period ran 2026-10-30 to 2026-11-27 over 17 trading days, from 98980.67 to 94868.55, a return of -4112.12 (-4.154%)."
+   },
+   {
+    "sources": [
+     "evaluate.json:12",
+     "evaluate.json:13",
+     "evaluate.json:17",
+     "evaluate.json:18"
+    ],
+    "text": "The best day was 2026-11-04 at 1.653% (1633.57) and the worst was 2026-11-20 at -2.156% (-2070.34)."
+   },
+   {
+    "sources": [
+     "evaluate.json:21",
+     "evaluate.json:22",
+     "evaluate.json:23",
+     "evaluate.json:24"
+    ],
+    "text": "Max drawdown was 7918.85 (7.828%) from peak 2026-11-05 to trough 2026-11-25, with 1 buy, 0 sells, 0 closed trades, realised P&L 0 and costs paid 26.9."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[{\"text\":\"The account opened 2026-11-16 at 98,468 and closed at 97,664, a day P&L of -804 (-0.82%) and month P&L of -2,336.\",\"sources\":[\"memory/daily/2026-11-16.md:2\"]},{\"text\":\"On 2026-11-16 the account stop was 75,000, above it by 22,664, with drawdown from peak -3.5% and brake level 0.\",\"sources\":[\"memory/daily/2026-11-16.md:3\"]},{\"text\":\"GOLDBEES trend was OFF on 2026-11-16 with target 50.0% and actual 49.3%, and 437 units were held at close with unreal -1,257.\",\"sources\":[\"memory/daily/2026-11-16.md:4\",\"memory/daily/2026-11-16.md:8\"]},{\"text\":\"On 2026-11-16 all three ETFs fell (GOLDBEES -1.62%, SILVERBEES -4.87%, HINDCOPPER -2.24%) and price-shock blocks fired on SILVERBEES 09:15 and GOLDBEES 11:20, with no trades.\",\"sources\":[\"memory/daily/2026-11-16.md:13\"]},{\"text\":\"The account opened 2026-11-18 at 97,612 and closed at 96,707, a day P&L of -904 (-0.93%) and month P&L of -3,293.\",\"sources\":[\"memory/daily/2026-11-18.md:2\"]},{\"text\":\"On 2026-11-18 the account stop was 75,000, above it by 21,707, with drawdown from peak -4.4% and brake level 0.\",\"sources\":[\"memory/daily/2026-11-18.md:3\"]},{\"text\":\"On 2026-11-18 all three ETFs gapped down and closed lower (GOLDBEES -1.83%, SILVERBEES -3.04%, HINDCOPPER -2.92%) with price-shock blocks at 09:15, 09:23 and 13:31 and no trades.\",\"sources\":[\"memory/daily/2026-11-18.md:12\"]},{\"text\":\"The 2026-11-18 notes record a third straight red day with the same pattern and trend staying OFF on all three metals.\",\"sources\":[\"memory/daily/2026-11-18.md:13\"]},{\"text\":\"The account opened 2026-11-20 at 96,009 and closed at 93,938, a day P&L of -2,070 (-2.16%) and month P&L of -6,062.\",\"sources\":[\"memory/daily/2026-11-20.md:2\"]},{\"text\":\"On 2026-11-20 the account stop was 75,000, above it by 18,938, with drawdown from peak -7.2% and brake level 0.\",\"sources\":[\"memory/daily/2026-11-20.md:3\"]},{\"text\":\"On 2026-11-20 GOLDBEES gapped -5.01% and SILVERBEES -6.69% at the 09:15 open, price-shock blocks fired 7 times, and the 437 held GOLDBEES units carried the loss with no trades.\",\"sources\":[\"memory/daily/2026-11-20.md:12\"]},{\"text\":\"The 2026-11-20 notes say a -5% gold gap with no confirmed news gave no sell and the fast-lane stop tighten to 101.0 was held because all 437 units were already held.\",\"sources\":[\"memory/daily/2026-11-20.md:13\"]},{\"text\":\"For 2026-11 the period ran 2026-10-30 to 2026-11-27 over 17 trading days, from 98980.67 to 94868.55, a return of -4112.12 (-4.154%).\",\"sources\":[\"evaluate.json:3\",\"evaluate.json:5\",\"evaluate.json:6\",\"evaluate.json:7\"]},{\"text\":\"The best day was 2026-11-04 at 1.653% (1633.57) and the worst was 2026-11-20 at -2.156% (-2070.34).\",\"sources\":[\"evaluate.json:12\",\"evaluate.json:13\",\"evaluate.json:17\",\"evaluate.json:18\"]},{\"text\":\"Max drawdown was 7918.85 (7.828%) from peak 2026-11-05 to trough 2026-11-25, with 1 buy, 0 sells, 0 closed trades, realised P&L 0 and costs paid 26.9.\",\"sources\":[\"evaluate.json:21\",\"evaluate.json:22\",\"evaluate.json:23\",\"evaluate.json:24\"]}]}",
+ "run": 3,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "weekly_rollup",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 2176,
+  "completion_tokens": 1135,
+  "prompt_tokens": 2378
+ },
+ "wall_ms": 3617
+}

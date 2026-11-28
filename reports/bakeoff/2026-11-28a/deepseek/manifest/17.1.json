@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000273,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/17",
+ "label": "flash",
+ "latency_ms": 833,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/daily/2026-11-20.md",
+  "line": "Daily log: value fell to 93,938 with a -2,070 day P&L, GOLDBEES gapped down and 437 held units carried the loss, no trades."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-11-20.md\", \"line\": \"Daily log: value fell to 93,938 with a -2,070 day P&L, GOLDBEES gapped down and 437 held units carried the loss, no trades.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 62,
+  "prompt_tokens": 662
+ },
+ "wall_ms": 833
+}

@@ -1,0 +1,27 @@
+{
+ "cost_usd": 9.7e-05,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/25",
+ "label": "flash",
+ "latency_ms": 1112,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "reports/weekly/2026-W42-proposals.md",
+  "line": "Weekly proposals file for 2026-W42 stating that there are no proposals this week."
+ },
+ "raw_text": "{\"file\": \"reports/weekly/2026-W42-proposals.md\", \"line\": \"Weekly proposals file for 2026-W42 stating that there are no proposals this week.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 40,
+  "prompt_tokens": 164
+ },
+ "wall_ms": 1113
+}

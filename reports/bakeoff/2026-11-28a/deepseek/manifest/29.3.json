@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000133,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/29",
+ "label": "flash",
+ "latency_ms": 1240,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "reports/weekly/2026-W47-proposals.md",
+  "line": "Weekly 2026-W47 proposals for the owner, including lowering the min_invested floor while all trends are OFF."
+ },
+ "raw_text": "{\"file\": \"reports/weekly/2026-W47-proposals.md\", \"line\": \"Weekly 2026-W47 proposals for the owner, including lowering the min_invested floor while all trends are OFF.\"}",
+ "run": 3,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 256,
+  "completion_tokens": 47,
+  "prompt_tokens": 505
+ },
+ "wall_ms": 1240
+}

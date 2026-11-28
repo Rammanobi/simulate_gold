@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.00015,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/02",
+ "label": "flash",
+ "latency_ms": 1074,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/daily/2026-10-15.md",
+  "line": "Daily log for 2026-10-15: value open 100,017 close 100,035, day P&L +17, 7 blocks, 0 trades, LIQUIDBEES income 17."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-10-15.md\", \"line\": \"Daily log for 2026-10-15: value open 100,017 close 100,035, day P&L +17, 7 blocks, 0 trades, LIQUIDBEES income 17.\"}",
+ "run": 3,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 256,
+  "completion_tokens": 68,
+  "prompt_tokens": 478
+ },
+ "wall_ms": 1074
+}

@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000128,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/20",
+ "label": "flash",
+ "latency_ms": 882,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/weekly/2026-W43.md",
+  "line": "First v2 week: portfolio fell 1.07% but beat GOLDBEES, with one stop-sale loss and metals trend off all week."
+ },
+ "raw_text": "{\"file\": \"memory/weekly/2026-W43.md\", \"line\": \"First v2 week: portfolio fell 1.07% but beat GOLDBEES, with one stop-sale loss and metals trend off all week.\"}",
+ "run": 3,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 768,
+  "completion_tokens": 52,
+  "prompt_tokens": 972
+ },
+ "wall_ms": 882
+}

@@ -1,0 +1,26 @@
+{
+ "cost_usd": 0.000145,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "report_paragraph/03",
+ "label": "flash",
+ "latency_ms": 789,
+ "model": "deepseek-flash",
+ "output": {
+  "paragraph": "On 2026-10-15 the portfolio closed at ₹1,00,034.52, up ₹17.26 on the day. No buys or sells were made. The floor sits ₹535 away."
+ },
+ "raw_text": "{\"paragraph\": \"On 2026-10-15 the portfolio closed at ₹1,00,034.52, up ₹17.26 on the day. No buys or sells were made. The floor sits ₹535 away.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "report_paragraph",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 49,
+  "prompt_tokens": 287
+ },
+ "wall_ms": 789
+}

@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000132,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/18",
+ "label": "flash",
+ "latency_ms": 1086,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/daily/2026-11-25.md",
+  "line": "Daily log: value fell to 93,244 with day P&L -1,280, all metals blocked, 437 GOLDBEES units held at unrealised -5,737."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-11-25.md\", \"line\": \"Daily log: value fell to 93,244 with day P&L -1,280, all metals blocked, 437 GOLDBEES units held at unrealised -5,737.\"}",
+ "run": 3,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 512,
+  "completion_tokens": 62,
+  "prompt_tokens": 695
+ },
+ "wall_ms": 1086
+}

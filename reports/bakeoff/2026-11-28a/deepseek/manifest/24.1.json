@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000377,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/24",
+ "label": "flash",
+ "latency_ms": 874,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/weekly/2026-W48.md",
+  "line": "Sixth v2 week: account rose 0.99% to ₹94,868.55, 0 trades, trend OFF for all metals, v3 shadow logged."
+ },
+ "raw_text": "{\"file\": \"memory/weekly/2026-W48.md\", \"line\": \"Sixth v2 week: account rose 0.99% to ₹94,868.55, 0 trades, trend OFF for all metals, v3 shadow logged.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 55,
+  "prompt_tokens": 1038
+ },
+ "wall_ms": 874
+}

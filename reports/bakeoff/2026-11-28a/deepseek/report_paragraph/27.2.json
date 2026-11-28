@@ -1,0 +1,26 @@
+{
+ "cost_usd": 0.000149,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "report_paragraph/27",
+ "label": "flash",
+ "latency_ms": 762,
+ "model": "deepseek-flash",
+ "output": {
+  "paragraph": "On 24 November 2026 the NSE was closed for Guru Nanak Jayanti, so no trades were made and the system did nothing. The portfolio closed at ₹94,523.50, unchanged on the day, with the floor at ₹75,000."
+ },
+ "raw_text": "{\"paragraph\": \"On 24 November 2026 the NSE was closed for Guru Nanak Jayanti, so no trades were made and the system did nothing. The portfolio closed at ₹94,523.50, unchanged on the day, with the floor at ₹75,000.\"}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "report_paragraph",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 60,
+  "prompt_tokens": 256
+ },
+ "wall_ms": 762
+}

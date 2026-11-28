@@ -1,0 +1,128 @@
+{
+ "cost_usd": 0.001997,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "weekly_rollup/11",
+ "label": "flash",
+ "latency_ms": 4033,
+ "model": "deepseek-flash",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "memory/daily/2026-10-16.md:2"
+    ],
+    "text": "The account opened the week of 16 October at 100,035 and closed at 100,052, a day P&L of +17 (+0.02%)."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-16.md:3",
+     "memory/daily/2026-10-16.md:4"
+    ],
+    "text": "On 16 October there were 0 buys, 0 sells, 10 blocks and 9 fast-lane runs, with LIQUIDBEES income of 17."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-16.md:7",
+     "memory/daily/2026-10-16.md:8"
+    ],
+    "text": "Four news-triggered buy pauses on 16 October left the book flat all day and the cushion stayed at ₹552."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-19.md:2"
+    ],
+    "text": "On 19 October the account closed at 100,104, a day P&L of +52 (+0.05%) and month P&L of +104."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-19.md:3",
+     "memory/daily/2026-10-19.md:4"
+    ],
+    "text": "19 October had 0 buys, 0 sells, 8 blocks and 7 fast-lane runs, with LIQUIDBEES income of 52."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-19.md:9"
+    ],
+    "text": "Scores stayed at 0.30 all day on 19 October, far below the 0.70-0.80 needed, so blocks were not what kept the book flat."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-21.md:2"
+    ],
+    "text": "On 21 October the account closed at 100,048, a day P&L of -55 (-0.06%) and month P&L of +48."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-21.md:3",
+     "memory/daily/2026-10-21.md:5"
+    ],
+    "text": "21 October had 1 buy, 0 sells, 9 blocks and 1 hold, with costs of 27 and LIQUIDBEES income of 35."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-21.md:6",
+     "memory/daily/2026-10-21.md:12"
+    ],
+    "text": "The only buy on 21 October was GOLDBEES 423 @ 118.19 at 15:10, made to reach the 50% minimum-invested floor."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-21.md:7",
+     "memory/daily/2026-10-21.md:13"
+    ],
+    "text": "That floor bought gold on a -1.44% NSE day while the trend was OFF, and GOLDBEES was held at close with unreal -25."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-22.md:2"
+    ],
+    "text": "On 22 October the account closed at 99,740, a day P&L of +93 (+0.09%) and month P&L of -260."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-22.md:3",
+     "memory/daily/2026-10-22.md:7"
+    ],
+    "text": "22 October had 0 buys, 0 sells, 9 blocks and 1 hold, with LIQUIDBEES income of 9."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-22.md:12"
+    ],
+    "text": "Price-shock pauses (2) and news-trigger pauses (7) fired on 22 October after open gaps of -0.8% gold, -2.0% silver and -2.8% copper."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-22.md:8",
+     "memory/daily/2026-10-22.md:13"
+    ],
+    "text": "GOLDBEES held 423 units at close on 22 October with unreal -355 and ended 0.8% above the 116.40 stop, so no stop was hit."
+   },
+   {
+    "sources": [
+     "evaluate.json:5",
+     "evaluate.json:8",
+     "evaluate.json:9",
+     "evaluate.json:38"
+    ],
+    "text": "For the 2026-10 period the account returned -1,019.33 rupees (-1.019%) across 13 trading days, with 2 trades, 1 closed loss and realised P&L of -1166.15."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[{\"text\":\"The account opened the week of 16 October at 100,035 and closed at 100,052, a day P&L of +17 (+0.02%).\",\"sources\":[\"memory/daily/2026-10-16.md:2\"]},{\"text\":\"On 16 October there were 0 buys, 0 sells, 10 blocks and 9 fast-lane runs, with LIQUIDBEES income of 17.\",\"sources\":[\"memory/daily/2026-10-16.md:3\",\"memory/daily/2026-10-16.md:4\"]},{\"text\":\"Four news-triggered buy pauses on 16 October left the book flat all day and the cushion stayed at ₹552.\",\"sources\":[\"memory/daily/2026-10-16.md:7\",\"memory/daily/2026-10-16.md:8\"]},{\"text\":\"On 19 October the account closed at 100,104, a day P&L of +52 (+0.05%) and month P&L of +104.\",\"sources\":[\"memory/daily/2026-10-19.md:2\"]},{\"text\":\"19 October had 0 buys, 0 sells, 8 blocks and 7 fast-lane runs, with LIQUIDBEES income of 52.\",\"sources\":[\"memory/daily/2026-10-19.md:3\",\"memory/daily/2026-10-19.md:4\"]},{\"text\":\"Scores stayed at 0.30 all day on 19 October, far below the 0.70-0.80 needed, so blocks were not what kept the book flat.\",\"sources\":[\"memory/daily/2026-10-19.md:9\"]},{\"text\":\"On 21 October the account closed at 100,048, a day P&L of -55 (-0.06%) and month P&L of +48.\",\"sources\":[\"memory/daily/2026-10-21.md:2\"]},{\"text\":\"21 October had 1 buy, 0 sells, 9 blocks and 1 hold, with costs of 27 and LIQUIDBEES income of 35.\",\"sources\":[\"memory/daily/2026-10-21.md:3\",\"memory/daily/2026-10-21.md:5\"]},{\"text\":\"The only buy on 21 October was GOLDBEES 423 @ 118.19 at 15:10, made to reach the 50% minimum-invested floor.\",\"sources\":[\"memory/daily/2026-10-21.md:6\",\"memory/daily/2026-10-21.md:12\"]},{\"text\":\"That floor bought gold on a -1.44% NSE day while the trend was OFF, and GOLDBEES was held at close with unreal -25.\",\"sources\":[\"memory/daily/2026-10-21.md:7\",\"memory/daily/2026-10-21.md:13\"]},{\"text\":\"On 22 October the account closed at 99,740, a day P&L of +93 (+0.09%) and month P&L of -260.\",\"sources\":[\"memory/daily/2026-10-22.md:2\"]},{\"text\":\"22 October had 0 buys, 0 sells, 9 blocks and 1 hold, with LIQUIDBEES income of 9.\",\"sources\":[\"memory/daily/2026-10-22.md:3\",\"memory/daily/2026-10-22.md:7\"]},{\"text\":\"Price-shock pauses (2) and news-trigger pauses (7) fired on 22 October after open gaps of -0.8% gold, -2.0% silver and -2.8% copper.\",\"sources\":[\"memory/daily/2026-10-22.md:12\"]},{\"text\":\"GOLDBEES held 423 units at close on 22 October with unreal -355 and ended 0.8% above the 116.40 stop, so no stop was hit.\",\"sources\":[\"memory/daily/2026-10-22.md:8\",\"memory/daily/2026-10-22.md:13\"]},{\"text\":\"For the 2026-10 period the account returned -1,019.33 rupees (-1.019%) across 13 trading days, with 2 trades, 1 closed loss and realised P&L of -1166.15.\",\"sources\":[\"evaluate.json:5\",\"evaluate.json:8\",\"evaluate.json:9\",\"evaluate.json:38\"]}]}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "weekly_rollup",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 1005,
+  "prompt_tokens": 2637
+ },
+ "wall_ms": 4033
+}

@@ -1,0 +1,26 @@
+{
+ "cost_usd": 0.000128,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "report_paragraph/06",
+ "label": "flash",
+ "latency_ms": 816,
+ "model": "deepseek-flash",
+ "output": {
+  "paragraph": "On 2026-10-20 the NSE was closed for Dussehra, so no trades were made and the system did nothing. The portfolio closed at ₹1,00,103.61, flat on the day with day P&L of ₹0, against a floor of ₹99,500."
+ },
+ "raw_text": "{\"paragraph\": \"On 2026-10-20 the NSE was closed for Dussehra, so no trades were made and the system did nothing. The portfolio closed at ₹1,00,103.61, flat on the day with day P&L of ₹0, against a floor of ₹99,500.\"}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "report_paragraph",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 128,
+  "completion_tokens": 69,
+  "prompt_tokens": 276
+ },
+ "wall_ms": 816
+}

@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000286,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/10",
+ "label": "flash",
+ "latency_ms": 948,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/daily/2026-11-02.md",
+  "line": "Daily log for 2026-11-02: value open 98,981 close 98,743, day P&L -238, a GOLDBEES buy and a lesson on gap-down retries."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-11-02.md\", \"line\": \"Daily log for 2026-11-02: value open 98,981 close 98,743, day P&L -238, a GOLDBEES buy and a lesson on gap-down retries.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 67,
+  "prompt_tokens": 684
+ },
+ "wall_ms": 948
+}

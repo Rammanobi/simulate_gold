@@ -1,0 +1,27 @@
+{
+ "call_errors": 0,
+ "calls": 270,
+ "finished_utc": "2026-11-28T19:33:06Z",
+ "max_cost_usd": 3.0,
+ "models": [
+  "flash"
+ ],
+ "resolved": {
+  "flash": [
+   "deepseek-flash"
+  ]
+ },
+ "run_id": "2026-11-28a",
+ "runs": 3,
+ "schema": 1,
+ "skipped_existing": 0,
+ "spent_usd": 0.1583,
+ "stopped_by": null,
+ "tasks": [
+  "report_paragraph",
+  "weekly_rollup",
+  "manifest"
+ ],
+ "thinking": "off",
+ "written": 270
+}

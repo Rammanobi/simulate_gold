@@ -1,0 +1,134 @@
+{
+ "cost_usd": 0.001383,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "weekly_rollup/16",
+ "label": "flash",
+ "latency_ms": 4343,
+ "model": "deepseek-flash",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "memory/daily/2026-10-23.md:3"
+    ],
+    "text": "The account closed 2026-10-23 at 98,981, down 759 (-0.76%) on the day and 1,019 for the month."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-23.md:9"
+    ],
+    "text": "On 2026-10-23 GOLDBEES was sold at the open: 423 units at 115.5422 for a loss of 1,166."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-23.md:13"
+    ],
+    "text": "The 2026-10-23 sell followed a broad metals selloff overnight, with silver gapping -5.97%, gold -2.14% and copper -2.01%."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-26.md:2",
+     "memory/daily/2026-10-27.md:2",
+     "memory/daily/2026-10-28.md:2",
+     "memory/daily/2026-10-29.md:2"
+    ],
+    "text": "Value was unchanged at 98,981 from 2026-10-26 through 2026-10-29, with day P&L of +0 (+0.00%) each session."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-26.md:3",
+     "memory/daily/2026-10-29.md:3"
+    ],
+    "text": "The account stop stood at 75,000, above it by 23,981, with drawdown from peak -1.2% and brake level 0."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-26.md:4",
+     "memory/daily/2026-10-27.md:4",
+     "memory/daily/2026-10-28.md:4",
+     "memory/daily/2026-10-29.md:4"
+    ],
+    "text": "GOLDBEES carried a 50.0% target with actual 0.0% on each of 2026-10-26 to 2026-10-29."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-26.md:5",
+     "memory/daily/2026-10-27.md:6",
+     "memory/daily/2026-10-28.md:5",
+     "memory/daily/2026-10-29.md:6"
+    ],
+    "text": "SILVERBEES and HINDCOPPER stayed at target 0.0% and actual 0.0% across those same sessions."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-26.md:7",
+     "memory/daily/2026-10-27.md:7",
+     "memory/daily/2026-10-28.md:7",
+     "memory/daily/2026-10-29.md:7"
+    ],
+    "text": "No buys were made on 2026-10-26 through 2026-10-29, with blocks ranging from 8 to 11 per day."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-26.md:11"
+    ],
+    "text": "On 2026-10-26 news-trigger pauses and a safe-mode pause blocked buys all day, and the 15:10 trend check was blocked for GOLDBEES."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-27.md:11"
+    ],
+    "text": "On 2026-10-27 news-trigger pauses and a safe-mode pause held buys in all three metals."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-28.md:11"
+    ],
+    "text": "On 2026-10-28 eight news-trigger blocks on FOMC day and a duty headline plus a bias block on gold kept the book in cash."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-28.md:13"
+    ],
+    "text": "A lesson candidate noted the GOLDBEES floor target of 50% was skipped by bias=block at 15:10 on 28 Oct, blocked on 26 Oct and unfilled on 27 Oct."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-29.md:11"
+    ],
+    "text": "On 2026-10-29 ten news-trigger blocks after FOMC headlines and a safe-mode pause held buys, and the 15:10 GOLDBEES floor target was blocked."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-27.md:12",
+     "memory/daily/2026-10-28.md:12"
+    ],
+    "text": "The FOMC decision was due 28 Oct 23:30 IST."
+   },
+   {
+    "sources": [
+     "evaluate.json:5",
+     "evaluate.json:6",
+     "evaluate.json:7",
+     "evaluate.json:8"
+    ],
+    "text": "For 2026-10 the account returned -1,019.33 rupees (-1.019%) over 13 trading days, from 100,000.0 to 98,980.67."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[{\"text\":\"The account closed 2026-10-23 at 98,981, down 759 (-0.76%) on the day and 1,019 for the month.\",\"sources\":[\"memory/daily/2026-10-23.md:3\"]},{\"text\":\"On 2026-10-23 GOLDBEES was sold at the open: 423 units at 115.5422 for a loss of 1,166.\",\"sources\":[\"memory/daily/2026-10-23.md:9\"]},{\"text\":\"The 2026-10-23 sell followed a broad metals selloff overnight, with silver gapping -5.97%, gold -2.14% and copper -2.01%.\",\"sources\":[\"memory/daily/2026-10-23.md:13\"]},{\"text\":\"Value was unchanged at 98,981 from 2026-10-26 through 2026-10-29, with day P&L of +0 (+0.00%) each session.\",\"sources\":[\"memory/daily/2026-10-26.md:2\",\"memory/daily/2026-10-27.md:2\",\"memory/daily/2026-10-28.md:2\",\"memory/daily/2026-10-29.md:2\"]},{\"text\":\"The account stop stood at 75,000, above it by 23,981, with drawdown from peak -1.2% and brake level 0.\",\"sources\":[\"memory/daily/2026-10-26.md:3\",\"memory/daily/2026-10-29.md:3\"]},{\"text\":\"GOLDBEES carried a 50.0% target with actual 0.0% on each of 2026-10-26 to 2026-10-29.\",\"sources\":[\"memory/daily/2026-10-26.md:4\",\"memory/daily/2026-10-27.md:4\",\"memory/daily/2026-10-28.md:4\",\"memory/daily/2026-10-29.md:4\"]},{\"text\":\"SILVERBEES and HINDCOPPER stayed at target 0.0% and actual 0.0% across those same sessions.\",\"sources\":[\"memory/daily/2026-10-26.md:5\",\"memory/daily/2026-10-27.md:6\",\"memory/daily/2026-10-28.md:5\",\"memory/daily/2026-10-29.md:6\"]},{\"text\":\"No buys were made on 2026-10-26 through 2026-10-29, with blocks ranging from 8 to 11 per day.\",\"sources\":[\"memory/daily/2026-10-26.md:7\",\"memory/daily/2026-10-27.md:7\",\"memory/daily/2026-10-28.md:7\",\"memory/daily/2026-10-29.md:7\"]},{\"text\":\"On 2026-10-26 news-trigger pauses and a safe-mode pause blocked buys all day, and the 15:10 trend check was blocked for GOLDBEES.\",\"sources\":[\"memory/daily/2026-10-26.md:11\"]},{\"text\":\"On 2026-10-27 news-trigger pauses and a safe-mode pause held buys in all three metals.\",\"sources\":[\"memory/daily/2026-10-27.md:11\"]},{\"text\":\"On 2026-10-28 eight news-trigger blocks on FOMC day and a duty headline plus a bias block on gold kept the book in cash.\",\"sources\":[\"memory/daily/2026-10-28.md:11\"]},{\"text\":\"A lesson candidate noted the GOLDBEES floor target of 50% was skipped by bias=block at 15:10 on 28 Oct, blocked on 26 Oct and unfilled on 27 Oct.\",\"sources\":[\"memory/daily/2026-10-28.md:13\"]},{\"text\":\"On 2026-10-29 ten news-trigger blocks after FOMC headlines and a safe-mode pause held buys, and the 15:10 GOLDBEES floor target was blocked.\",\"sources\":[\"memory/daily/2026-10-29.md:11\"]},{\"text\":\"The FOMC decision was due 28 Oct 23:30 IST.\",\"sources\":[\"memory/daily/2026-10-27.md:12\",\"memory/daily/2026-10-28.md:12\"]},{\"text\":\"For 2026-10 the account returned -1,019.33 rupees (-1.019%) over 13 trading days, from 100,000.0 to 98,980.67.\",\"sources\":[\"evaluate.json:5\",\"evaluate.json:6\",\"evaluate.json:7\",\"evaluate.json:8\"]}]}",
+ "run": 3,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "weekly_rollup",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 2816,
+  "completion_tokens": 1077,
+  "prompt_tokens": 3062
+ },
+ "wall_ms": 4343
+}

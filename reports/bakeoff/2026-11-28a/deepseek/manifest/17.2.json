@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000118,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/17",
+ "label": "flash",
+ "latency_ms": 774,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/daily/2026-11-20.md",
+  "line": "Daily log of 20 Nov 2026: value fell to 93,938, GOLDBEES gapped down, 7 blocks fired and no trades were made."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-11-20.md\", \"line\": \"Daily log of 20 Nov 2026: value fell to 93,938, GOLDBEES gapped down, 7 blocks fired and no trades were made.\"}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 512,
+  "completion_tokens": 58,
+  "prompt_tokens": 662
+ },
+ "wall_ms": 774
+}

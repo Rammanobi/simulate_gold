@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000231,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/08",
+ "label": "flash",
+ "latency_ms": 853,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/daily/2026-10-29.md",
+  "line": "Daily log for 2026-10-29: flat day with value open and close at 98,981, month P&L -1,019, and 10 news-trigger blocks."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-10-29.md\", \"line\": \"Daily log for 2026-10-29: flat day with value open and close at 98,981, month P&L -1,019, and 10 news-trigger blocks.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 63,
+  "prompt_tokens": 517
+ },
+ "wall_ms": 853
+}

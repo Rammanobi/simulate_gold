@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000151,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/21",
+ "label": "flash",
+ "latency_ms": 885,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/weekly/2026-W44.md",
+  "line": "Week 2026-W44 review: flat ₹98,980.67, all cash, 0 trades, beat GOLDBEES by ≈0.7 pp, 42 BLOCKs, metals trend OFF."
+ },
+ "raw_text": "{\"file\": \"memory/weekly/2026-W44.md\", \"line\": \"Week 2026-W44 review: flat ₹98,980.67, all cash, 0 trades, beat GOLDBEES by ≈0.7 pp, 42 BLOCKs, metals trend OFF.\"}",
+ "run": 3,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 640,
+  "completion_tokens": 65,
+  "prompt_tokens": 871
+ },
+ "wall_ms": 885
+}

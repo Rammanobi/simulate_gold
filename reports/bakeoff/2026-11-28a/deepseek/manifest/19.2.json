@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000152,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/19",
+ "label": "flash",
+ "latency_ms": 795,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/monthly/2026-10.md",
+  "line": "October 2026 scorecard: account fell 1.02% to ₹98,980.67, beating GOLDBEES buy-and-hold, with one stopped-out GOLDBEES trade."
+ },
+ "raw_text": "{\"file\": \"memory/monthly/2026-10.md\", \"line\": \"October 2026 scorecard: account fell 1.02% to ₹98,980.67, beating GOLDBEES buy-and-hold, with one stopped-out GOLDBEES trade.\"}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 256,
+  "completion_tokens": 63,
+  "prompt_tokens": 505
+ },
+ "wall_ms": 795
+}

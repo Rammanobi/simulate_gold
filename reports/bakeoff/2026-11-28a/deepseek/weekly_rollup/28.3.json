@@ -1,0 +1,121 @@
+{
+ "cost_usd": 0.001193,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "weekly_rollup/28",
+ "label": "flash",
+ "latency_ms": 3266,
+ "model": "deepseek-flash",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:2"
+    ],
+    "text": "The account closed 2026-11-18 at 96,707, down 904 (-0.93%) on the day and 3,293 for the month."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:12"
+    ],
+    "text": "On 2026-11-18 all three ETFs gapped down and closed lower, with price-shock blocks firing at 09:15, 09:23 and 13:31 and no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:8",
+     "memory/daily/2026-11-18.md:12"
+    ],
+    "text": "The 437 held GOLDBEES units carried the loss on 2026-11-18, with unrealised P&L of -2,273."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:3"
+    ],
+    "text": "On 2026-11-18 the account sat 21,707 above its 75,000 stop, with drawdown from peak at -4.4% and brake level 0."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:13"
+    ],
+    "text": "The 2026-11-18 notes flagged a third straight red day with the same pattern of gap down, shock blocks and no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:2"
+    ],
+    "text": "The account closed 2026-11-20 at 93,938, down 2,070 (-2.16%) on the day and 6,062 for the month."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:12"
+    ],
+    "text": "On 2026-11-20 GOLDBEES gapped -5.01% and SILVERBEES -6.69% at the open, price-shock blocks fired 7 times and no trades were made."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:8"
+    ],
+    "text": "The 437 held GOLDBEES units showed unrealised -5,042 at the 2026-11-20 close."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:3"
+    ],
+    "text": "On 2026-11-20 the account was 18,938 above its 75,000 stop, with drawdown from peak at -7.2% and brake level 0."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:13"
+    ],
+    "text": "The 2026-11-20 notes noted a -5% gold gap with no confirmed news gave no sell, and the fast-lane stop tighten to 101.0 was held because all 437 units were already held."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:2"
+    ],
+    "text": "The account closed 2026-11-23 at 94,524, up 585 (+0.62%) on the day and down 5,476 for the month."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:11"
+    ],
+    "text": "On 2026-11-23 one price-shock block fired at 12:48 on GOLDBEES +1.53% versus a 1.5% trigger, with no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:8"
+    ],
+    "text": "The 437 held GOLDBEES units showed unrealised -4,457 at the 2026-11-23 close."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:3"
+    ],
+    "text": "On 2026-11-23 the account was 19,524 above its 75,000 stop, with drawdown from peak at -6.6% and brake level 0."
+   },
+   {
+    "sources": [
+     "evaluate.json:5",
+     "evaluate.json:6",
+     "evaluate.json:7",
+     "evaluate.json:9"
+    ],
+    "text": "For 2026-11 the account returned -4.154% (-4,112.12) over 17 trading days, from 98,980.67 to 94,868.55, with max drawdown 7.828% and costs paid 26.9."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[{\"text\":\"The account closed 2026-11-18 at 96,707, down 904 (-0.93%) on the day and 3,293 for the month.\",\"sources\":[\"memory/daily/2026-11-18.md:2\"]},{\"text\":\"On 2026-11-18 all three ETFs gapped down and closed lower, with price-shock blocks firing at 09:15, 09:23 and 13:31 and no trades.\",\"sources\":[\"memory/daily/2026-11-18.md:12\"]},{\"text\":\"The 437 held GOLDBEES units carried the loss on 2026-11-18, with unrealised P&L of -2,273.\",\"sources\":[\"memory/daily/2026-11-18.md:8\",\"memory/daily/2026-11-18.md:12\"]},{\"text\":\"On 2026-11-18 the account sat 21,707 above its 75,000 stop, with drawdown from peak at -4.4% and brake level 0.\",\"sources\":[\"memory/daily/2026-11-18.md:3\"]},{\"text\":\"The 2026-11-18 notes flagged a third straight red day with the same pattern of gap down, shock blocks and no trades.\",\"sources\":[\"memory/daily/2026-11-18.md:13\"]},{\"text\":\"The account closed 2026-11-20 at 93,938, down 2,070 (-2.16%) on the day and 6,062 for the month.\",\"sources\":[\"memory/daily/2026-11-20.md:2\"]},{\"text\":\"On 2026-11-20 GOLDBEES gapped -5.01% and SILVERBEES -6.69% at the open, price-shock blocks fired 7 times and no trades were made.\",\"sources\":[\"memory/daily/2026-11-20.md:12\"]},{\"text\":\"The 437 held GOLDBEES units showed unrealised -5,042 at the 2026-11-20 close.\",\"sources\":[\"memory/daily/2026-11-20.md:8\"]},{\"text\":\"On 2026-11-20 the account was 18,938 above its 75,000 stop, with drawdown from peak at -7.2% and brake level 0.\",\"sources\":[\"memory/daily/2026-11-20.md:3\"]},{\"text\":\"The 2026-11-20 notes noted a -5% gold gap with no confirmed news gave no sell, and the fast-lane stop tighten to 101.0 was held because all 437 units were already held.\",\"sources\":[\"memory/daily/2026-11-20.md:13\"]},{\"text\":\"The account closed 2026-11-23 at 94,524, up 585 (+0.62%) on the day and down 5,476 for the month.\",\"sources\":[\"memory/daily/2026-11-23.md:2\"]},{\"text\":\"On 2026-11-23 one price-shock block fired at 12:48 on GOLDBEES +1.53% versus a 1.5% trigger, with no trades.\",\"sources\":[\"memory/daily/2026-11-23.md:11\"]},{\"text\":\"The 437 held GOLDBEES units showed unrealised -4,457 at the 2026-11-23 close.\",\"sources\":[\"memory/daily/2026-11-23.md:8\"]},{\"text\":\"On 2026-11-23 the account was 19,524 above its 75,000 stop, with drawdown from peak at -6.6% and brake level 0.\",\"sources\":[\"memory/daily/2026-11-23.md:3\"]},{\"text\":\"For 2026-11 the account returned -4.154% (-4,112.12) over 17 trading days, from 98,980.67 to 94,868.55, with max drawdown 7.828% and costs paid 26.9.\",\"sources\":[\"evaluate.json:5\",\"evaluate.json:6\",\"evaluate.json:7\",\"evaluate.json:9\"]}]}",
+ "run": 3,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "weekly_rollup",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 2303,
+  "completion_tokens": 949,
+  "prompt_tokens": 2437
+ },
+ "wall_ms": 3266
+}

@@ -1,0 +1,134 @@
+{
+ "cost_usd": 0.001357,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "weekly_rollup/07",
+ "label": "flash",
+ "latency_ms": 3870,
+ "model": "deepseek-flash",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:2"
+    ],
+    "text": "The account opened the week at 93,938 and closed at 94,524 on 23 Nov, a day P&L of +585 (+0.62%)."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:2",
+     "memory/daily/2026-11-23.md:3"
+    ],
+    "text": "Month P&L stood at -5,476 on 23 Nov, with the account 19,524 above the 75,000 stop and drawdown from peak at -6.6%."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:4",
+     "memory/daily/2026-11-23.md:5",
+     "memory/daily/2026-11-23.md:6"
+    ],
+    "text": "On 23 Nov GOLDBEES had trend OFF with target 50.0% against actual 47.6%, and SILVERBEES and HINDCOPPER both had target 0.0% and actual 0.0%."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:7",
+     "memory/daily/2026-11-23.md:9"
+    ],
+    "text": "23 Nov recorded 0 buys, 0 sells, 0 skips, 1 block and 0 holds, with guidance block for GOLD, SILVER and COPPER."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:11"
+    ],
+    "text": "The single block on 23 Nov came at 12:48 when GOLDBEES moved +1.53% against a 1.5% trigger, and the day still closed +0.68% with no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:8"
+    ],
+    "text": "GOLDBEES closed 23 Nov holding 437 units at an unrealised -4,457."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-25.md:2"
+    ],
+    "text": "On 25 Nov the account fell from 94,524 to 93,244, a day P&L of -1,280 (-1.35%) and month P&L of -6,756."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-25.md:3"
+    ],
+    "text": "By 25 Nov the account was 18,244 above the 75,000 stop and drawdown from peak had reached -7.9%."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-25.md:7",
+     "memory/daily/2026-11-25.md:9"
+    ],
+    "text": "25 Nov recorded 0 buys, 0 sells, 0 skips, 2 blocks and 0 holds, with guidance block for GOLD, SILVER and COPPER."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-25.md:12"
+    ],
+    "text": "All three metals fell at the open on 25 Nov: SILVERBEES gapped -3.86% and closed -5.35%, GOLDBEES -2.98% and HINDCOPPER -2.95%."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-25.md:8",
+     "memory/daily/2026-11-25.md:12"
+    ],
+    "text": "The 437 GOLDBEES units carried the 25 Nov loss, with unrealised down to -5,737 at the close."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-25.md:14"
+    ],
+    "text": "The 25 Nov lesson candidate notes GOLDBEES fell -2.98% (z=-1.85) after a -1.42% gap, the second large down day in a week."
+   },
+   {
+    "sources": [
+     "evaluate.json:5",
+     "evaluate.json:6",
+     "evaluate.json:7",
+     "evaluate.json:9"
+    ],
+    "text": "For the 2026-11 period through 27 Nov, the account returned -4,154% (-4,112.12) across 17 trading days from 98,980.67 to 94,868.55."
+   },
+   {
+    "sources": [
+     "evaluate.json:12",
+     "evaluate.json:13",
+     "evaluate.json:17",
+     "evaluate.json:18"
+    ],
+    "text": "The period's best day was 2026-11-04 at +1.653% (+1,633.57) and worst was 2026-11-20 at -2.156% (-2,070.34)."
+   },
+   {
+    "sources": [
+     "evaluate.json:21",
+     "evaluate.json:22",
+     "evaluate.json:23",
+     "evaluate.json:24",
+     "evaluate.json:27",
+     "evaluate.json:40"
+    ],
+    "text": "Max drawdown for the period was 7,918.85 (7.828%), peaking 2026-11-05 and troughing 2026-11-25, with 1 buy, 0 sells, 0 closed trades and 26.9 in costs paid."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[{\"text\":\"The account opened the week at 93,938 and closed at 94,524 on 23 Nov, a day P&L of +585 (+0.62%).\",\"sources\":[\"memory/daily/2026-11-23.md:2\"]},{\"text\":\"Month P&L stood at -5,476 on 23 Nov, with the account 19,524 above the 75,000 stop and drawdown from peak at -6.6%.\",\"sources\":[\"memory/daily/2026-11-23.md:2\",\"memory/daily/2026-11-23.md:3\"]},{\"text\":\"On 23 Nov GOLDBEES had trend OFF with target 50.0% against actual 47.6%, and SILVERBEES and HINDCOPPER both had target 0.0% and actual 0.0%.\",\"sources\":[\"memory/daily/2026-11-23.md:4\",\"memory/daily/2026-11-23.md:5\",\"memory/daily/2026-11-23.md:6\"]},{\"text\":\"23 Nov recorded 0 buys, 0 sells, 0 skips, 1 block and 0 holds, with guidance block for GOLD, SILVER and COPPER.\",\"sources\":[\"memory/daily/2026-11-23.md:7\",\"memory/daily/2026-11-23.md:9\"]},{\"text\":\"The single block on 23 Nov came at 12:48 when GOLDBEES moved +1.53% against a 1.5% trigger, and the day still closed +0.68% with no trades.\",\"sources\":[\"memory/daily/2026-11-23.md:11\"]},{\"text\":\"GOLDBEES closed 23 Nov holding 437 units at an unrealised -4,457.\",\"sources\":[\"memory/daily/2026-11-23.md:8\"]},{\"text\":\"On 25 Nov the account fell from 94,524 to 93,244, a day P&L of -1,280 (-1.35%) and month P&L of -6,756.\",\"sources\":[\"memory/daily/2026-11-25.md:2\"]},{\"text\":\"By 25 Nov the account was 18,244 above the 75,000 stop and drawdown from peak had reached -7.9%.\",\"sources\":[\"memory/daily/2026-11-25.md:3\"]},{\"text\":\"25 Nov recorded 0 buys, 0 sells, 0 skips, 2 blocks and 0 holds, with guidance block for GOLD, SILVER and COPPER.\",\"sources\":[\"memory/daily/2026-11-25.md:7\",\"memory/daily/2026-11-25.md:9\"]},{\"text\":\"All three metals fell at the open on 25 Nov: SILVERBEES gapped -3.86% and closed -5.35%, GOLDBEES -2.98% and HINDCOPPER -2.95%.\",\"sources\":[\"memory/daily/2026-11-25.md:12\"]},{\"text\":\"The 437 GOLDBEES units carried the 25 Nov loss, with unrealised down to -5,737 at the close.\",\"sources\":[\"memory/daily/2026-11-25.md:8\",\"memory/daily/2026-11-25.md:12\"]},{\"text\":\"The 25 Nov lesson candidate notes GOLDBEES fell -2.98% (z=-1.85) after a -1.42% gap, the second large down day in a week.\",\"sources\":[\"memory/daily/2026-11-25.md:14\"]},{\"text\":\"For the 2026-11 period through 27 Nov, the account returned -4,154% (-4,112.12) across 17 trading days from 98,980.67 to 94,868.55.\",\"sources\":[\"evaluate.json:5\",\"evaluate.json:6\",\"evaluate.json:7\",\"evaluate.json:9\"]},{\"text\":\"The period's best day was 2026-11-04 at +1.653% (+1,633.57) and worst was 2026-11-20 at -2.156% (-2,070.34).\",\"sources\":[\"evaluate.json:12\",\"evaluate.json:13\",\"evaluate.json:17\",\"evaluate.json:18\"]},{\"text\":\"Max drawdown for the period was 7,918.85 (7.828%), peaking 2026-11-05 and troughing 2026-11-25, with 1 buy, 0 sells, 0 closed trades and 26.9 in costs paid.\",\"sources\":[\"evaluate.json:21\",\"evaluate.json:22\",\"evaluate.json:23\",\"evaluate.json:24\",\"evaluate.json:27\",\"evaluate.json:40\"]}]}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "weekly_rollup",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 1792,
+  "completion_tokens": 1088,
+  "prompt_tokens": 1929
+ },
+ "wall_ms": 3870
+}

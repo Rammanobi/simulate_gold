@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000116,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/07",
+ "label": "flash",
+ "latency_ms": 912,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/daily/2026-10-26.md",
+  "line": "Daily log for 2026-10-26: value flat at 98,981, no trades, all buys blocked, month P&L -1,019."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-10-26.md\", \"line\": \"Daily log for 2026-10-26: value flat at 98,981, no trades, all buys blocked, month P&L -1,019.\"}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 384,
+  "completion_tokens": 56,
+  "prompt_tokens": 538
+ },
+ "wall_ms": 912
+}

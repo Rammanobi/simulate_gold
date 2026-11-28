@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000331,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/21",
+ "label": "flash",
+ "latency_ms": 907,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/weekly/2026-W44.md",
+  "line": "Week 2026-W44 flat at ₹98,980.67 with zero trades, all cash, beating GOLDBEES buy-and-hold by about 0.7 pp."
+ },
+ "raw_text": "{\"file\": \"memory/weekly/2026-W44.md\", \"line\": \"Week 2026-W44 flat at ₹98,980.67 with zero trades, all cash, beating GOLDBEES buy-and-hold by about 0.7 pp.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 58,
+  "prompt_tokens": 871
+ },
+ "wall_ms": 907
+}

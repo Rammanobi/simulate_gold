@@ -1,0 +1,134 @@
+{
+ "cost_usd": 0.002007,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "weekly_rollup/18",
+ "label": "flash",
+ "latency_ms": 3222,
+ "model": "deepseek-flash",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "evaluate.json:3",
+     "evaluate.json:4",
+     "evaluate.json:5",
+     "evaluate.json:6"
+    ],
+    "text": "For the November period (2026-10-30 to 2026-11-27, 17 trading days) the account fell from 98,980.67 to 94,868.55, a return of -4,112.12 rupees (-4.154%)."
+   },
+   {
+    "sources": [
+     "evaluate.json:11",
+     "evaluate.json:12",
+     "evaluate.json:13",
+     "evaluate.json:16"
+    ],
+    "text": "The best day was 2026-11-04 at +1.653% (+1,633.57) and the worst was 2026-11-20 at -2.156% (-2,070.34)."
+   },
+   {
+    "sources": [
+     "evaluate.json:21",
+     "evaluate.json:22",
+     "evaluate.json:23",
+     "evaluate.json:24"
+    ],
+    "text": "Max drawdown was 7,918.85 rupees (7.828%), from a peak on 2026-11-05 to a trough on 2026-11-25."
+   },
+   {
+    "sources": [
+     "evaluate.json:27",
+     "evaluate.json:28",
+     "evaluate.json:30",
+     "evaluate.json:38"
+    ],
+    "text": "There was 1 buy, 0 sells and 0 closed trades, so realised P&L was 0 and win rate is not applicable."
+   },
+   {
+    "sources": [
+     "evaluate.json:40"
+    ],
+    "text": "Costs paid over the period were 26.9."
+   },
+   {
+    "sources": [
+     "evaluate.json:43",
+     "evaluate.json:44",
+     "evaluate.json:45"
+    ],
+    "text": "Buy-and-hold GOLDBEES returned -9.904%, so the account beat it by 5.75 percentage points."
+   },
+   {
+    "sources": [
+     "evaluate.json:48",
+     "evaluate.json:49",
+     "evaluate.json:50"
+    ],
+    "text": "Buy-and-hold SILVERBEES returned -14.868%, giving excess of 10.714 percentage points."
+   },
+   {
+    "sources": [
+     "evaluate.json:53",
+     "evaluate.json:54",
+     "evaluate.json:55"
+    ],
+    "text": "A 50/50 gold-silver mix returned -12.386%, so the account's excess was 8.232 percentage points."
+   },
+   {
+    "sources": [
+     "evaluate.json:58",
+     "evaluate.json:59",
+     "evaluate.json:60"
+    ],
+    "text": "Idle money in LIQUIDBEES at 6.5%/yr would have returned 0.499%, meaning the account lagged it by 4.653 percentage points."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-02.md:2",
+     "memory/daily/2026-11-02.md:3"
+    ],
+    "text": "On 2026-11-02 the account closed at 98,743, down 238 (-0.24%) on the day, with month P&L at -1,257 and costs of 27."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-02.md:8",
+     "memory/daily/2026-11-02.md:13"
+    ],
+    "text": "That day a 09:45 buy of 437 GOLDBEES at 112.9965 was made to meet the 50% floor target after a -1.90% gap-down price-shock block."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-02.md:9",
+     "memory/daily/2026-11-02.md:10"
+    ],
+    "text": "The GOLDBEES position was held at close with unreal -147, as gold closed -2.31% on the day."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-02.md:14"
+    ],
+    "text": "The lesson noted was that a buy filled 30 minutes after a -1.9% gap-down shock block lost on the day."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-02.md:15"
+    ],
+    "text": "A lesson candidate suggested floor-retry buys may need to wait for the gap to settle."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[{\"text\":\"For the November period (2026-10-30 to 2026-11-27, 17 trading days) the account fell from 98,980.67 to 94,868.55, a return of -4,112.12 rupees (-4.154%).\",\"sources\":[\"evaluate.json:3\",\"evaluate.json:4\",\"evaluate.json:5\",\"evaluate.json:6\"]},{\"text\":\"The best day was 2026-11-04 at +1.653% (+1,633.57) and the worst was 2026-11-20 at -2.156% (-2,070.34).\",\"sources\":[\"evaluate.json:11\",\"evaluate.json:12\",\"evaluate.json:13\",\"evaluate.json:16\"]},{\"text\":\"Max drawdown was 7,918.85 rupees (7.828%), from a peak on 2026-11-05 to a trough on 2026-11-25.\",\"sources\":[\"evaluate.json:21\",\"evaluate.json:22\",\"evaluate.json:23\",\"evaluate.json:24\"]},{\"text\":\"There was 1 buy, 0 sells and 0 closed trades, so realised P&L was 0 and win rate is not applicable.\",\"sources\":[\"evaluate.json:27\",\"evaluate.json:28\",\"evaluate.json:30\",\"evaluate.json:38\"]},{\"text\":\"Costs paid over the period were 26.9.\",\"sources\":[\"evaluate.json:40\"]},{\"text\":\"Buy-and-hold GOLDBEES returned -9.904%, so the account beat it by 5.75 percentage points.\",\"sources\":[\"evaluate.json:43\",\"evaluate.json:44\",\"evaluate.json:45\"]},{\"text\":\"Buy-and-hold SILVERBEES returned -14.868%, giving excess of 10.714 percentage points.\",\"sources\":[\"evaluate.json:48\",\"evaluate.json:49\",\"evaluate.json:50\"]},{\"text\":\"A 50/50 gold-silver mix returned -12.386%, so the account's excess was 8.232 percentage points.\",\"sources\":[\"evaluate.json:53\",\"evaluate.json:54\",\"evaluate.json:55\"]},{\"text\":\"Idle money in LIQUIDBEES at 6.5%/yr would have returned 0.499%, meaning the account lagged it by 4.653 percentage points.\",\"sources\":[\"evaluate.json:58\",\"evaluate.json:59\",\"evaluate.json:60\"]},{\"text\":\"On 2026-11-02 the account closed at 98,743, down 238 (-0.24%) on the day, with month P&L at -1,257 and costs of 27.\",\"sources\":[\"memory/daily/2026-11-02.md:2\",\"memory/daily/2026-11-02.md:3\"]},{\"text\":\"That day a 09:45 buy of 437 GOLDBEES at 112.9965 was made to meet the 50% floor target after a -1.90% gap-down price-shock block.\",\"sources\":[\"memory/daily/2026-11-02.md:8\",\"memory/daily/2026-11-02.md:13\"]},{\"text\":\"The GOLDBEES position was held at close with unreal -147, as gold closed -2.31% on the day.\",\"sources\":[\"memory/daily/2026-11-02.md:9\",\"memory/daily/2026-11-02.md:10\"]},{\"text\":\"The lesson noted was that a buy filled 30 minutes after a -1.9% gap-down shock block lost on the day.\",\"sources\":[\"memory/daily/2026-11-02.md:14\"]},{\"text\":\"A lesson candidate suggested floor-retry buys may need to wait for the gap to settle.\",\"sources\":[\"memory/daily/2026-11-02.md:15\"]}]}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "weekly_rollup",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 872,
+  "prompt_tokens": 3202
+ },
+ "wall_ms": 3222
+}

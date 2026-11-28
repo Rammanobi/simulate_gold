@@ -1,0 +1,134 @@
+{
+ "cost_usd": 0.001667,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "weekly_rollup/24",
+ "label": "flash",
+ "latency_ms": 3294,
+ "model": "deepseek-flash",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "memory/daily/2026-11-09.md:2"
+    ],
+    "text": "On 2026-11-09 the account opened at 100,328 and closed at 100,647, a day P&L of +319 (+0.32%) and month P&L of +647."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-09.md:3"
+    ],
+    "text": "On 2026-11-09 the account stop was 75,000, above it by 25,647, with drawdown from peak -0.5% and brake level 0."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-09.md:8",
+     "memory/daily/2026-11-09.md:12"
+    ],
+    "text": "On 2026-11-09 the 437 GOLDBEES held from earlier carried the +319 as the gold ETF rose about 0.6%, with no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-11.md:2"
+    ],
+    "text": "On 2026-11-11 the account opened at 100,647 and closed at 99,922, a day P&L of -725 (-0.72%) and month P&L of -78."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-11.md:8",
+     "memory/daily/2026-11-11.md:12"
+    ],
+    "text": "On 2026-11-11 GOLDBEES fell 1.36% on the day with a gap of -1.48%, and the 437 held units carried the loss."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-11.md:7",
+     "memory/daily/2026-11-11.md:12"
+    ],
+    "text": "On 2026-11-11 a price-shock block fired at 09:44 and no trades were made, with 1 block counted."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:2"
+    ],
+    "text": "On 2026-11-16 the account opened at 98,468 and closed at 97,664, a day P&L of -804 (-0.82%) and month P&L of -2,336."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:3"
+    ],
+    "text": "On 2026-11-16 the account stop was 75,000, above it by 22,664, with drawdown from peak -3.5% and brake level 0."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:12"
+    ],
+    "text": "On 2026-11-16 all three ETFs fell: GOLDBEES -1.62%, SILVERBEES -4.87% and HINDCOPPER -2.24%."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:7",
+     "memory/daily/2026-11-16.md:12"
+    ],
+    "text": "On 2026-11-16 price-shock blocks fired on SILVERBEES at 09:15 and GOLDBEES at 11:20, and no trades were made."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:8",
+     "memory/daily/2026-11-16.md:12"
+    ],
+    "text": "On 2026-11-16 the 437 held GOLDBEES carried the loss, with unrealised at -1,257."
+   },
+   {
+    "sources": [
+     "evaluate.json:6",
+     "evaluate.json:7",
+     "evaluate.json:8",
+     "evaluate.json:9"
+    ],
+    "text": "For the 2026-11 period the account returned -4.154%, or -4,112.12 rupees, from a start value of 98,980.67 to an end value of 94,868.55."
+   },
+   {
+    "sources": [
+     "evaluate.json:12",
+     "evaluate.json:13",
+     "evaluate.json:17",
+     "evaluate.json:18"
+    ],
+    "text": "The best day was 2026-11-04 at 1.653% (+1,633.57) and the worst was 2026-11-20 at -2.156% (-2,070.34)."
+   },
+   {
+    "sources": [
+     "evaluate.json:21",
+     "evaluate.json:22",
+     "evaluate.json:23",
+     "evaluate.json:24"
+    ],
+    "text": "Max drawdown for the period was 7,918.85 rupees (7.828%), peaking on 2026-11-05 and troughing on 2026-11-25."
+   },
+   {
+    "sources": [
+     "evaluate.json:27",
+     "evaluate.json:28",
+     "evaluate.json:38",
+     "evaluate.json:40"
+    ],
+    "text": "The period had 1 buy and 0 sells with no closed trades, realised P&L of 0 and costs paid of 26.9."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[{\"text\":\"On 2026-11-09 the account opened at 100,328 and closed at 100,647, a day P&L of +319 (+0.32%) and month P&L of +647.\",\"sources\":[\"memory/daily/2026-11-09.md:2\"]},{\"text\":\"On 2026-11-09 the account stop was 75,000, above it by 25,647, with drawdown from peak -0.5% and brake level 0.\",\"sources\":[\"memory/daily/2026-11-09.md:3\"]},{\"text\":\"On 2026-11-09 the 437 GOLDBEES held from earlier carried the +319 as the gold ETF rose about 0.6%, with no trades.\",\"sources\":[\"memory/daily/2026-11-09.md:8\",\"memory/daily/2026-11-09.md:12\"]},{\"text\":\"On 2026-11-11 the account opened at 100,647 and closed at 99,922, a day P&L of -725 (-0.72%) and month P&L of -78.\",\"sources\":[\"memory/daily/2026-11-11.md:2\"]},{\"text\":\"On 2026-11-11 GOLDBEES fell 1.36% on the day with a gap of -1.48%, and the 437 held units carried the loss.\",\"sources\":[\"memory/daily/2026-11-11.md:8\",\"memory/daily/2026-11-11.md:12\"]},{\"text\":\"On 2026-11-11 a price-shock block fired at 09:44 and no trades were made, with 1 block counted.\",\"sources\":[\"memory/daily/2026-11-11.md:7\",\"memory/daily/2026-11-11.md:12\"]},{\"text\":\"On 2026-11-16 the account opened at 98,468 and closed at 97,664, a day P&L of -804 (-0.82%) and month P&L of -2,336.\",\"sources\":[\"memory/daily/2026-11-16.md:2\"]},{\"text\":\"On 2026-11-16 the account stop was 75,000, above it by 22,664, with drawdown from peak -3.5% and brake level 0.\",\"sources\":[\"memory/daily/2026-11-16.md:3\"]},{\"text\":\"On 2026-11-16 all three ETFs fell: GOLDBEES -1.62%, SILVERBEES -4.87% and HINDCOPPER -2.24%.\",\"sources\":[\"memory/daily/2026-11-16.md:12\"]},{\"text\":\"On 2026-11-16 price-shock blocks fired on SILVERBEES at 09:15 and GOLDBEES at 11:20, and no trades were made.\",\"sources\":[\"memory/daily/2026-11-16.md:7\",\"memory/daily/2026-11-16.md:12\"]},{\"text\":\"On 2026-11-16 the 437 held GOLDBEES carried the loss, with unrealised at -1,257.\",\"sources\":[\"memory/daily/2026-11-16.md:8\",\"memory/daily/2026-11-16.md:12\"]},{\"text\":\"For the 2026-11 period the account returned -4.154%, or -4,112.12 rupees, from a start value of 98,980.67 to an end value of 94,868.55.\",\"sources\":[\"evaluate.json:6\",\"evaluate.json:7\",\"evaluate.json:8\",\"evaluate.json:9\"]},{\"text\":\"The best day was 2026-11-04 at 1.653% (+1,633.57) and the worst was 2026-11-20 at -2.156% (-2,070.34).\",\"sources\":[\"evaluate.json:12\",\"evaluate.json:13\",\"evaluate.json:17\",\"evaluate.json:18\"]},{\"text\":\"Max drawdown for the period was 7,918.85 rupees (7.828%), peaking on 2026-11-05 and troughing on 2026-11-25.\",\"sources\":[\"evaluate.json:21\",\"evaluate.json:22\",\"evaluate.json:23\",\"evaluate.json:24\"]},{\"text\":\"The period had 1 buy and 0 sells with no closed trades, realised P&L of 0 and costs paid of 26.9.\",\"sources\":[\"evaluate.json:27\",\"evaluate.json:28\",\"evaluate.json:38\",\"evaluate.json:40\"]}]}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "weekly_rollup",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 768,
+  "completion_tokens": 1059,
+  "prompt_tokens": 2074
+ },
+ "wall_ms": 3294
+}

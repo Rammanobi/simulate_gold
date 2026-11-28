@@ -1,0 +1,26 @@
+{
+ "cost_usd": 0.000127,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "report_paragraph/20",
+ "label": "flash",
+ "latency_ms": 857,
+ "model": "deepseek-flash",
+ "output": {
+  "paragraph": "Portfolio closed at ₹99,922 on 2026-11-11, down ₹725 for the day. No buys or sells were made. Value is ₹24,922 above the ₹75,000 account stop and 1.3% below its peak, with the brake level at 0."
+ },
+ "raw_text": "{\"paragraph\": \"Portfolio closed at ₹99,922 on 2026-11-11, down ₹725 for the day. No buys or sells were made. Value is ₹24,922 above the ₹75,000 account stop and 1.3% below its peak, with the brake level at 0.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "report_paragraph",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 128,
+  "completion_tokens": 68,
+  "prompt_tokens": 277
+ },
+ "wall_ms": 857
+}

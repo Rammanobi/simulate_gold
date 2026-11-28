@@ -1,0 +1,138 @@
+{
+ "cost_usd": 0.001061,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "weekly_rollup/05",
+ "label": "flash",
+ "latency_ms": 2939,
+ "model": "deepseek-flash",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "evaluate.json:3",
+     "evaluate.json:4",
+     "evaluate.json:5",
+     "evaluate.json:6"
+    ],
+    "text": "For the November period (2026-10-30 to 2026-11-27, 17 trading days), the account fell from ₹98,980.67 to ₹94,868.55, a return of -4.154%."
+   },
+   {
+    "sources": [
+     "evaluate.json:8"
+    ],
+    "text": "The period return was -₹4,112.12."
+   },
+   {
+    "sources": [
+     "evaluate.json:11",
+     "evaluate.json:12",
+     "evaluate.json:13"
+    ],
+    "text": "The best day was 2026-11-04 at +1.653% (+₹1,633.57)."
+   },
+   {
+    "sources": [
+     "evaluate.json:16",
+     "evaluate.json:17",
+     "evaluate.json:18"
+    ],
+    "text": "The worst day was 2026-11-20 at -2.156% (-₹2,070.34)."
+   },
+   {
+    "sources": [
+     "evaluate.json:21",
+     "evaluate.json:22",
+     "evaluate.json:23",
+     "evaluate.json:24"
+    ],
+    "text": "Max drawdown was ₹7,918.85 (7.828%), from a peak on 2026-11-05 to a trough on 2026-11-25."
+   },
+   {
+    "sources": [
+     "evaluate.json:27",
+     "evaluate.json:28",
+     "evaluate.json:30",
+     "evaluate.json:38"
+    ],
+    "text": "There was 1 buy, 0 sells, 0 closed trades and ₹0 realised P&L."
+   },
+   {
+    "sources": [
+     "evaluate.json:40"
+    ],
+    "text": "Costs paid were ₹26.9."
+   },
+   {
+    "sources": [
+     "evaluate.json:44",
+     "evaluate.json:45"
+    ],
+    "text": "Buy-and-hold GOLDBEES returned -9.904%, so the account's excess was 5.75%."
+   },
+   {
+    "sources": [
+     "evaluate.json:49",
+     "evaluate.json:50"
+    ],
+    "text": "Buy-and-hold SILVERBEES returned -14.868%, an excess of 10.714%."
+   },
+   {
+    "sources": [
+     "evaluate.json:54",
+     "evaluate.json:55"
+    ],
+    "text": "A 50/50 gold-silver mix returned -12.386%, an excess of 8.232%."
+   },
+   {
+    "sources": [
+     "evaluate.json:58",
+     "evaluate.json:59",
+     "evaluate.json:60"
+    ],
+    "text": "Idle money in LIQUIDBEES instead (6.5%/yr) would have returned 0.499%, an excess of -4.653%."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-09.md:2"
+    ],
+    "text": "On 2026-11-09 the account closed at 100,647, up +319 (+0.32%) on the day, with month P&L +647."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-09.md:7",
+     "memory/daily/2026-11-09.md:8",
+     "memory/daily/2026-11-09.md:12"
+    ],
+    "text": "That day had no trades, and the 437 GOLDBEES held carried the gain as the gold ETF rose about 0.6%."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-11.md:2"
+    ],
+    "text": "On 2026-11-11 the account closed at 99,922, down -725 (-0.72%) on the day, with month P&L -78."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-11.md:7",
+     "memory/daily/2026-11-11.md:12"
+    ],
+    "text": "GOLDBEES fell 1.36% that day, a price-shock block fired at 09:44, and no trades were made."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[{\"text\":\"For the November period (2026-10-30 to 2026-11-27, 17 trading days), the account fell from ₹98,980.67 to ₹94,868.55, a return of -4.154%.\",\"sources\":[\"evaluate.json:3\",\"evaluate.json:4\",\"evaluate.json:5\",\"evaluate.json:6\"]},{\"text\":\"The period return was -₹4,112.12.\",\"sources\":[\"evaluate.json:8\"]},{\"text\":\"The best day was 2026-11-04 at +1.653% (+₹1,633.57).\",\"sources\":[\"evaluate.json:11\",\"evaluate.json:12\",\"evaluate.json:13\"]},{\"text\":\"The worst day was 2026-11-20 at -2.156% (-₹2,070.34).\",\"sources\":[\"evaluate.json:16\",\"evaluate.json:17\",\"evaluate.json:18\"]},{\"text\":\"Max drawdown was ₹7,918.85 (7.828%), from a peak on 2026-11-05 to a trough on 2026-11-25.\",\"sources\":[\"evaluate.json:21\",\"evaluate.json:22\",\"evaluate.json:23\",\"evaluate.json:24\"]},{\"text\":\"There was 1 buy, 0 sells, 0 closed trades and ₹0 realised P&L.\",\"sources\":[\"evaluate.json:27\",\"evaluate.json:28\",\"evaluate.json:30\",\"evaluate.json:38\"]},{\"text\":\"Costs paid were ₹26.9.\",\"sources\":[\"evaluate.json:40\"]},{\"text\":\"Buy-and-hold GOLDBEES returned -9.904%, so the account's excess was 5.75%.\",\"sources\":[\"evaluate.json:44\",\"evaluate.json:45\"]},{\"text\":\"Buy-and-hold SILVERBEES returned -14.868%, an excess of 10.714%.\",\"sources\":[\"evaluate.json:49\",\"evaluate.json:50\"]},{\"text\":\"A 50/50 gold-silver mix returned -12.386%, an excess of 8.232%.\",\"sources\":[\"evaluate.json:54\",\"evaluate.json:55\"]},{\"text\":\"Idle money in LIQUIDBEES instead (6.5%/yr) would have returned 0.499%, an excess of -4.653%.\",\"sources\":[\"evaluate.json:58\",\"evaluate.json:59\",\"evaluate.json:60\"]},{\"text\":\"On 2026-11-09 the account closed at 100,647, up +319 (+0.32%) on the day, with month P&L +647.\",\"sources\":[\"memory/daily/2026-11-09.md:2\"]},{\"text\":\"That day had no trades, and the 437 GOLDBEES held carried the gain as the gold ETF rose about 0.6%.\",\"sources\":[\"memory/daily/2026-11-09.md:7\",\"memory/daily/2026-11-09.md:8\",\"memory/daily/2026-11-09.md:12\"]},{\"text\":\"On 2026-11-11 the account closed at 99,922, down -725 (-0.72%) on the day, with month P&L -78.\",\"sources\":[\"memory/daily/2026-11-11.md:2\"]},{\"text\":\"GOLDBEES fell 1.36% that day, a price-shock block fired at 09:44, and no trades were made.\",\"sources\":[\"memory/daily/2026-11-11.md:7\",\"memory/daily/2026-11-11.md:12\"]}]}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "weekly_rollup",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 1408,
+  "completion_tokens": 819,
+  "prompt_tokens": 1642
+ },
+ "wall_ms": 2940
+}

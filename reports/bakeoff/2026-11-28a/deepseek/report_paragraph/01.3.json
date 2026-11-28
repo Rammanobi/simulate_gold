@@ -1,0 +1,26 @@
+{
+ "cost_usd": 0.000133,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "report_paragraph/01",
+ "label": "flash",
+ "latency_ms": 758,
+ "model": "deepseek-flash",
+ "output": {
+  "paragraph": "On 2026-10-13 the portfolio closed at ₹1,00,000, flat on the day with no change in value. No buys or sells were made. The floor sits ₹500 away."
+ },
+ "raw_text": "{\"paragraph\": \"On 2026-10-13 the portfolio closed at ₹1,00,000, flat on the day with no change in value. No buys or sells were made. The floor sits ₹500 away.\"}",
+ "run": 3,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "report_paragraph",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 0,
+  "completion_tokens": 48,
+  "prompt_tokens": 253
+ },
+ "wall_ms": 758
+}

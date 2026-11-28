@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000125,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/12",
+ "label": "flash",
+ "latency_ms": 900,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/daily/2026-11-06.md",
+  "line": "Daily log for 2026-11-06: value fell 0.82% to 100,328, GOLDBEES held 437 units, a price-shock block fired, no trades."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-11-06.md\", \"line\": \"Daily log for 2026-11-06: value fell 0.82% to 100,328, GOLDBEES held 437 units, a price-shock block fired, no trades.\"}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 384,
+  "completion_tokens": 65,
+  "prompt_tokens": 533
+ },
+ "wall_ms": 900
+}

@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000123,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/11",
+ "label": "flash",
+ "latency_ms": 885,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "memory/daily/2026-11-04.md",
+  "line": "Daily log for 2026-11-04: value closed at 100,442 with day P&L +1,634, all three metal ETFs blocked, only GOLDBEES held."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-11-04.md\", \"line\": \"Daily log for 2026-11-04: value closed at 100,442 with day P&L +1,634, all three metal ETFs blocked, only GOLDBEES held.\"}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 512,
+  "completion_tokens": 63,
+  "prompt_tokens": 659
+ },
+ "wall_ms": 885
+}

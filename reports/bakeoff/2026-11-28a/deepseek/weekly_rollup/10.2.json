@@ -1,0 +1,133 @@
+{
+ "cost_usd": 0.00121,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "weekly_rollup/10",
+ "label": "flash",
+ "latency_ms": 3586,
+ "model": "deepseek-flash",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "memory/daily/2026-10-15.md:2"
+    ],
+    "text": "The account opened 2026-10-15 at 100,017 and closed at 100,035, a day P&L of +17 (+0.02%)."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-15.md:3"
+    ],
+    "text": "On 2026-10-15 the floor was 99,500 with cushion 535, costs 0 and LIQUIDBEES income 17."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-15.md:4",
+     "memory/daily/2026-10-15.md:7"
+    ],
+    "text": "2026-10-15 had 0 buys, 0 sells, 7 blocks and 6 fast-lane runs as hot US CPI hit metals."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-16.md:2"
+    ],
+    "text": "On 2026-10-16 the account closed at 100,052, day P&L +17 (+0.02%) and month P&L +52."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-16.md:4",
+     "memory/daily/2026-10-16.md:8"
+    ],
+    "text": "2026-10-16 saw 0 buys and 10 blocks across four headline clusters, with cushion at ₹552."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-19.md:2"
+    ],
+    "text": "On 2026-10-19 the account closed at 100,104, day P&L +52 (+0.05%) and month P&L +104."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-19.md:4",
+     "memory/daily/2026-10-19.md:9"
+    ],
+    "text": "2026-10-19 had 0 buys and 8 blocks, with scores at 0.30 all day versus 0.70-0.80 needed."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-21.md:2"
+    ],
+    "text": "On 2026-10-21 the account closed at 100,048, day P&L -55 (-0.06%) and month P&L +48."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-21.md:3",
+     "memory/daily/2026-10-21.md:5"
+    ],
+    "text": "2026-10-21 had 1 buy, 0 sells, 9 blocks and 1 hold, with costs 27 and LIQUIDBEES income 35."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-21.md:6",
+     "memory/daily/2026-10-21.md:12"
+    ],
+    "text": "The only 2026-10-21 buy was GOLDBEES 423 @ 118.19 at 15:10 to reach the 50% minimum-invested floor."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-10-21.md:7"
+    ],
+    "text": "GOLDBEES was held at close on 2026-10-21 at an unrealised -25."
+   },
+   {
+    "sources": [
+     "evaluate.json:5",
+     "evaluate.json:8",
+     "evaluate.json:9"
+    ],
+    "text": "For the 2026-10 period the account returned -1,019.33 rupees, or -1.019%, over 13 trading days."
+   },
+   {
+    "sources": [
+     "evaluate.json:11",
+     "evaluate.json:12",
+     "evaluate.json:13",
+     "evaluate.json:16"
+    ],
+    "text": "The best day was 2026-10-19 at +0.052% (+51.82) and the worst was 2026-10-23 at -0.761% (-759.17)."
+   },
+   {
+    "sources": [
+     "evaluate.json:21",
+     "evaluate.json:22",
+     "evaluate.json:23",
+     "evaluate.json:24"
+    ],
+    "text": "Max drawdown was 1,122.94 rupees (1.122%), peaking 2026-10-19 and troughing 2026-10-23."
+   },
+   {
+    "sources": [
+     "evaluate.json:27",
+     "evaluate.json:28",
+     "evaluate.json:38",
+     "evaluate.json:40"
+    ],
+    "text": "The period had 2 trades (1 buy, 1 sell), 1 closed loss, realised P&L -1,166.15 and costs paid 46.52."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[{\"text\":\"The account opened 2026-10-15 at 100,017 and closed at 100,035, a day P&L of +17 (+0.02%).\",\"sources\":[\"memory/daily/2026-10-15.md:2\"]},{\"text\":\"On 2026-10-15 the floor was 99,500 with cushion 535, costs 0 and LIQUIDBEES income 17.\",\"sources\":[\"memory/daily/2026-10-15.md:3\"]},{\"text\":\"2026-10-15 had 0 buys, 0 sells, 7 blocks and 6 fast-lane runs as hot US CPI hit metals.\",\"sources\":[\"memory/daily/2026-10-15.md:4\",\"memory/daily/2026-10-15.md:7\"]},{\"text\":\"On 2026-10-16 the account closed at 100,052, day P&L +17 (+0.02%) and month P&L +52.\",\"sources\":[\"memory/daily/2026-10-16.md:2\"]},{\"text\":\"2026-10-16 saw 0 buys and 10 blocks across four headline clusters, with cushion at ₹552.\",\"sources\":[\"memory/daily/2026-10-16.md:4\",\"memory/daily/2026-10-16.md:8\"]},{\"text\":\"On 2026-10-19 the account closed at 100,104, day P&L +52 (+0.05%) and month P&L +104.\",\"sources\":[\"memory/daily/2026-10-19.md:2\"]},{\"text\":\"2026-10-19 had 0 buys and 8 blocks, with scores at 0.30 all day versus 0.70-0.80 needed.\",\"sources\":[\"memory/daily/2026-10-19.md:4\",\"memory/daily/2026-10-19.md:9\"]},{\"text\":\"On 2026-10-21 the account closed at 100,048, day P&L -55 (-0.06%) and month P&L +48.\",\"sources\":[\"memory/daily/2026-10-21.md:2\"]},{\"text\":\"2026-10-21 had 1 buy, 0 sells, 9 blocks and 1 hold, with costs 27 and LIQUIDBEES income 35.\",\"sources\":[\"memory/daily/2026-10-21.md:3\",\"memory/daily/2026-10-21.md:5\"]},{\"text\":\"The only 2026-10-21 buy was GOLDBEES 423 @ 118.19 at 15:10 to reach the 50% minimum-invested floor.\",\"sources\":[\"memory/daily/2026-10-21.md:6\",\"memory/daily/2026-10-21.md:12\"]},{\"text\":\"GOLDBEES was held at close on 2026-10-21 at an unrealised -25.\",\"sources\":[\"memory/daily/2026-10-21.md:7\"]},{\"text\":\"For the 2026-10 period the account returned -1,019.33 rupees, or -1.019%, over 13 trading days.\",\"sources\":[\"evaluate.json:5\",\"evaluate.json:8\",\"evaluate.json:9\"]},{\"text\":\"The best day was 2026-10-19 at +0.052% (+51.82) and the worst was 2026-10-23 at -0.761% (-759.17).\",\"sources\":[\"evaluate.json:11\",\"evaluate.json:12\",\"evaluate.json:13\",\"evaluate.json:16\"]},{\"text\":\"Max drawdown was 1,122.94 rupees (1.122%), peaking 2026-10-19 and troughing 2026-10-23.\",\"sources\":[\"evaluate.json:21\",\"evaluate.json:22\",\"evaluate.json:23\",\"evaluate.json:24\"]},{\"text\":\"The period had 2 trades (1 buy, 1 sell), 1 closed loss, realised P&L -1,166.15 and costs paid 46.52.\",\"sources\":[\"evaluate.json:27\",\"evaluate.json:28\",\"evaluate.json:38\",\"evaluate.json:40\"]}]}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "weekly_rollup",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 2304,
+  "completion_tokens": 957,
+  "prompt_tokens": 2462
+ },
+ "wall_ms": 3586
+}

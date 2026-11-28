@@ -1,0 +1,27 @@
+{
+ "cost_usd": 0.000148,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "manifest/29",
+ "label": "flash",
+ "latency_ms": 826,
+ "model": "deepseek-flash",
+ "output": {
+  "file": "reports/weekly/2026-W47-proposals.md",
+  "line": "Weekly 2026-W47 proposals: lower the min_invested floor from 0.50 to 0.25 while all trends are OFF, with evidence, test and risk."
+ },
+ "raw_text": "{\"file\": \"reports/weekly/2026-W47-proposals.md\", \"line\": \"Weekly 2026-W47 proposals: lower the min_invested floor from 0.50 to 0.25 while all trends are OFF, with evidence, test and risk.\"}",
+ "run": 2,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "manifest",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 256,
+  "completion_tokens": 60,
+  "prompt_tokens": 505
+ },
+ "wall_ms": 826
+}

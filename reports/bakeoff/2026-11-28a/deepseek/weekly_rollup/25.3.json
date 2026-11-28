@@ -1,0 +1,118 @@
+{
+ "cost_usd": 0.001025,
+ "error": null,
+ "finish_reason": "stop",
+ "input_id": "weekly_rollup/25",
+ "label": "flash",
+ "latency_ms": 3010,
+ "model": "deepseek-flash",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:2"
+    ],
+    "text": "The account closed 2026-11-16 at 97,664, down 804 (-0.82%) on the day and down 2,336 for the month."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:3"
+    ],
+    "text": "It remained 22,664 above the 75,000 account stop, with drawdown from peak at -3.5% and brake level 0."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:4"
+    ],
+    "text": "GOLDBEES target was 50.0% against an actual 49.3%, with trend OFF and sigma60 0.2037."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:5",
+     "memory/daily/2026-11-16.md:6"
+    ],
+    "text": "SILVERBEES and HINDCOPPER both had targets of 0.0% and actuals of 0.0%, with trend OFF."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:7"
+    ],
+    "text": "The day recorded 0 buys, 0 sells, 0 skips, 2 blocks, 0 holds and 0 fast-lane runs."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:8"
+    ],
+    "text": "The 437 GOLDBEES units held at close carried an unrealised loss of 1,257."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:9"
+    ],
+    "text": "Market data was unavailable because state/market_today.json was still dated 2026-11-13."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:10"
+    ],
+    "text": "Guidance was GOLD=block, SILVER=block and COPPER=neutral."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:11"
+    ],
+    "text": "STM alignment read GOLD=BREAKDOWN_RISK, SILVER=DEFENSIVE_SHOCK and COPPER=DOWNTREND."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:12"
+    ],
+    "text": "All three ETFs fell: GOLDBEES -1.62%, SILVERBEES -4.87% and HINDCOPPER -2.24%."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-16.md:12"
+    ],
+    "text": "Price-shock blocks fired on SILVERBEES at 09:15 and on GOLDBEES at 11:20, and no trades were made."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:2"
+    ],
+    "text": "The account closed 2026-11-18 at 96,707, down 904 (-0.93%) on the day and down 3,293 for the month."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:3"
+    ],
+    "text": "It was 21,707 above the 75,000 account stop, with drawdown from peak at -4.4% and brake level 0."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:8"
+    ],
+    "text": "The 437 GOLDBEES units held at close carried an unrealised loss of 2,273."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:13"
+    ],
+    "text": "The 2026-11-18 notes called it a third straight red day with the same pattern of gap down, shock blocks and no trades, with trend OFF on all three metals."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[{\"text\":\"The account closed 2026-11-16 at 97,664, down 804 (-0.82%) on the day and down 2,336 for the month.\",\"sources\":[\"memory/daily/2026-11-16.md:2\"]},{\"text\":\"It remained 22,664 above the 75,000 account stop, with drawdown from peak at -3.5% and brake level 0.\",\"sources\":[\"memory/daily/2026-11-16.md:3\"]},{\"text\":\"GOLDBEES target was 50.0% against an actual 49.3%, with trend OFF and sigma60 0.2037.\",\"sources\":[\"memory/daily/2026-11-16.md:4\"]},{\"text\":\"SILVERBEES and HINDCOPPER both had targets of 0.0% and actuals of 0.0%, with trend OFF.\",\"sources\":[\"memory/daily/2026-11-16.md:5\",\"memory/daily/2026-11-16.md:6\"]},{\"text\":\"The day recorded 0 buys, 0 sells, 0 skips, 2 blocks, 0 holds and 0 fast-lane runs.\",\"sources\":[\"memory/daily/2026-11-16.md:7\"]},{\"text\":\"The 437 GOLDBEES units held at close carried an unrealised loss of 1,257.\",\"sources\":[\"memory/daily/2026-11-16.md:8\"]},{\"text\":\"Market data was unavailable because state/market_today.json was still dated 2026-11-13.\",\"sources\":[\"memory/daily/2026-11-16.md:9\"]},{\"text\":\"Guidance was GOLD=block, SILVER=block and COPPER=neutral.\",\"sources\":[\"memory/daily/2026-11-16.md:10\"]},{\"text\":\"STM alignment read GOLD=BREAKDOWN_RISK, SILVER=DEFENSIVE_SHOCK and COPPER=DOWNTREND.\",\"sources\":[\"memory/daily/2026-11-16.md:11\"]},{\"text\":\"All three ETFs fell: GOLDBEES -1.62%, SILVERBEES -4.87% and HINDCOPPER -2.24%.\",\"sources\":[\"memory/daily/2026-11-16.md:12\"]},{\"text\":\"Price-shock blocks fired on SILVERBEES at 09:15 and on GOLDBEES at 11:20, and no trades were made.\",\"sources\":[\"memory/daily/2026-11-16.md:12\"]},{\"text\":\"The account closed 2026-11-18 at 96,707, down 904 (-0.93%) on the day and down 3,293 for the month.\",\"sources\":[\"memory/daily/2026-11-18.md:2\"]},{\"text\":\"It was 21,707 above the 75,000 account stop, with drawdown from peak at -4.4% and brake level 0.\",\"sources\":[\"memory/daily/2026-11-18.md:3\"]},{\"text\":\"The 437 GOLDBEES units held at close carried an unrealised loss of 2,273.\",\"sources\":[\"memory/daily/2026-11-18.md:8\"]},{\"text\":\"The 2026-11-18 notes called it a third straight red day with the same pattern of gap down, shock blocks and no trades, with trend OFF on all three metals.\",\"sources\":[\"memory/daily/2026-11-18.md:13\"]}]}",
+ "run": 3,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "deepseek",
+ "task": "weekly_rollup",
+ "thinking": "off",
+ "usage": {
+  "attempts_billed": 1,
+  "cache_hit_tokens": 2048,
+  "completion_tokens": 807,
+  "prompt_tokens": 2195
+ },
+ "wall_ms": 3010
+}
