@@ -111,12 +111,12 @@ The scheduled daily_report was refused (usually "usage limit reached"). report-r
 1. Take `date` from the payload only if it matches `^20[0-9]{2}-[0-9]{2}-[0-9]{2}$` and is not after today (IST);
    otherwise stop with "bad retry payload". Call it D.
 2. `python tools/report_retry.py check --date D`. `SENT` → stop: final message `retry D: already sent`.
-3. Otherwise run `routines/daily_report.md` from its section 0 (budget) and steps 2–11 for that D, exactly as written,
+3. Otherwise run `routines/daily_report.md` from its section 0 (budget) and steps 2–11b for that D, exactly as written,
    with these differences: skip step 1 (D is the payload date, not today); in step 2 do not wait if no engine run is in
    progress; the commit message in step 10 must be exactly `routine(daily_report): D`.
-   Send the email once (the Gmail hook still checks it), and only after `send_message` succeeded run
-   `python tools/send_report.py --date D --mark-sent` and commit `reports/daily/D.sent.json` with the rest (the retry
-   workflow counts only that marker as sent; the commit message alone no longer does). Write the Inbox item and the dashboard day as step 9b/9d say.
+   Send the email once (the Gmail hook still checks it) in step 11, the last step, and only after `send_message` succeeded run step 11b:
+   `python tools/send_report.py --date D --mark-sent`, and commit and push `reports/daily/D.sent.json` in its own commit (the retry
+   workflow counts only that marker as sent; the commit message alone no longer does). Write the Inbox item and the dashboard day as step 9b/9d say, before the email.
 4. Final message: `retry D (attempt n): daily report sent | email: sent|skipped (reason) | marker: written|not written | pushed <sha>`.
 
 ## R. Lifecycle modes (cheap, no diagnosis)
