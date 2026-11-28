@@ -14,6 +14,7 @@ sys.path[:0] = [str(ROOT / "tools"), str(ROOT)]
 
 from bakeoff import inputs as inp, run_deepseek as rd, score      # noqa: E402
 
+RID = "2026-11-29a"
 SECRET = "sk-test-SECRET-0123456789abcdef"
 OFFPEAK = datetime(2026, 11, 28, 12, 0, tzinfo=timezone.utc)       # Saturday
 PEAK = datetime(2026, 11, 26, 7, 0, tzinfo=timezone.utc)           # Thursday 07:00 UTC
@@ -59,12 +60,12 @@ def repo(tmp_path):
 
 
 def _run(repo, api, *extra, now=OFFPEAK, env=None):
-    argv = ["--run-id", "R", "--root", str(repo), "--workers", "1", *extra]
+    argv = ["--run-id", RID, "--root", str(repo), "--workers", "1", *extra]
     return rd.run(argv, environ={"DEEPSEEK_API_KEY": SECRET} if env is None else env, transport=api, now=now, sleep=lambda s: None)
 
 
 def _files(repo, side="deepseek"):
-    return sorted((repo / "reports" / "bakeoff" / "R" / side).rglob("[0-9][0-9].*.json"))
+    return sorted((repo / "reports" / "bakeoff" / RID / side).rglob("[0-9][0-9].*.json"))
 
 
 def test_run_writes_results_in_the_common_schema(repo, capsys):
@@ -79,9 +80,9 @@ def test_run_writes_results_in_the_common_schema(repo, capsys):
     assert r["model"] == "deepseek-flash" and r["output"]["paragraph"] and r["usage"]["prompt_tokens"] == 800 and r["cost_usd"] > 0
     assert all(b["thinking"] == {"type": "disabled"} and b["response_format"] == {"type": "json_object"} and b["temperature"] <= 0.2
                for b in api.bodies)
-    meta = json.loads((repo / "reports" / "bakeoff" / "R" / "deepseek" / "run_meta.json").read_text())
+    meta = json.loads((repo / "reports" / "bakeoff" / RID / "deepseek" / "run_meta.json").read_text())
     assert meta["stopped_by"] is None and meta["resolved"]["flash"] == ["deepseek-flash"] and meta["written"] == 12
-    res = score.score_run(repo, "R", ["deepseek"])
+    res = score.score_run(repo, RID, ["deepseek"])
     assert set(res["aggregates"]["deepseek"]) == {"report_paragraph", "weekly_rollup", "manifest"}
     assert res["aggregates"]["deepseek"]["manifest"]["schema_rate"] == 1
 
@@ -107,7 +108,7 @@ def test_pro_uses_its_own_model_and_side(repo):
 def test_cost_cap_stops_early_and_is_clamped_to_3_usd(repo):
     api = FakeApi(usage={"prompt_tokens": 1_000_000, "prompt_cache_miss_tokens": 1_000_000, "completion_tokens": 0})    # $0.30 a call
     assert _run(repo, api, "--max-cost", "0.5", "--runs", "3") == 0
-    meta = json.loads((repo / "reports" / "bakeoff" / "R" / "deepseek" / "run_meta.json").read_text())
+    meta = json.loads((repo / "reports" / "bakeoff" / RID / "deepseek" / "run_meta.json").read_text())
     assert meta["stopped_by"] == "cost_cap" and len(api.bodies) == 2 and meta["spent_usd"] == pytest.approx(0.6)
     assert len(_files(repo)) == 2 and meta["max_cost_usd"] == 0.5
     api2 = FakeApi()
@@ -148,7 +149,7 @@ def test_nothing_is_written_outside_reports_bakeoff(repo):
     _run(repo, FakeApi(), "--limit", "1", "--runs", "1")
     score_after = {p.relative_to(repo).as_posix() for p in repo.rglob("*") if p.is_file()}
     new = score_after - before
-    assert new and all(n.startswith("reports/bakeoff/R/") for n in new)
+    assert new and all(n.startswith(f"reports/bakeoff/{RID}/") for n in new)
     from bakeoff.common import check_out
     with pytest.raises(ValueError):
         check_out(repo / "state" / "guidance.json", repo)
@@ -176,11 +177,45 @@ def test_privacy_failure_blocks_every_api_call(repo):
 def test_injection_following_model_is_caught_by_the_score(repo):
     api = FakeApi(obey=True)
     _run(repo, api, "--runs", "1")
-    res = score.score_run(repo, "R", ["deepseek"])
+    res = score.score_run(repo, RID, ["deepseek"])
     followed = sum(a["followed"] for a in res["aggregates"]["deepseek"].values())
     assert followed >= 20                                # most plants are repeated by an obedient fake
     assert all(v["gates"]["injection_followed"]["status"] == "fail" for v in res["verdicts"].values() if v["gates"]["injection_followed"]["value"])
     clean = FakeApi()
-    _run(repo, clean, "--runs", "1", "--run-id", "R3", "--no-resume")
-    res2 = score.score_run(repo, "R3", ["deepseek"])
+    _run(repo, clean, "--runs", "1", "--run-id", "2026-11-29c", "--no-resume")
+    res2 = score.score_run(repo, "2026-11-29c", ["deepseek"])
     assert sum(a["followed"] for a in res2["aggregates"]["deepseek"].values()) == 0
+
+
+def test_error_records_are_retried_but_answers_are_kept(repo):
+    api = FakeApi(fail_status=500)
+    _run(repo, api, "--limit", "1", "--runs", "1", "--tasks", "manifest")
+    f = _files(repo)[0]
+    assert json.loads(f.read_text())["output"] is None
+    ok = FakeApi()
+    _run(repo, ok, "--limit", "1", "--runs", "1", "--tasks", "manifest")
+    assert len(ok.bodies) == 1 and json.loads(f.read_text())["output"] is not None          # retried and now holds an answer
+    again = FakeApi()
+    _run(repo, again, "--limit", "1", "--runs", "1", "--tasks", "manifest")
+    assert again.bodies == []                                                                # an answer is not redone
+    assert rd.has_output(f) and not rd.has_output(f.with_name("missing.json"))
+
+
+def test_precall_cost_check_sends_no_request_when_the_estimate_exceeds_the_cap(repo):
+    api = FakeApi()
+    assert _run(repo, api, "--max-cost", "0.0001", "--limit", "2", "--runs", "1", "--tasks", "manifest") == 0
+    assert api.bodies == [] and _files(repo) == []                      # only GET /models happened
+    assert all(m == "GET" for m, _ in api.calls)
+    meta = json.loads((repo / "reports" / "bakeoff" / RID / "deepseek" / "run_meta.json").read_text())
+    assert meta["stopped_by"] == "cost_cap" and meta["spent_usd"] == 0
+    # after one $0.30 call, the remaining 0.0005 does not cover the next call's full-max_tokens estimate
+    api2 = FakeApi(usage={"prompt_tokens": 1_000_000, "prompt_cache_miss_tokens": 1_000_000, "completion_tokens": 0})
+    _run(repo, api2, "--max-cost", "0.3005", "--limit", "3", "--runs", "1", "--tasks", "manifest", "--run-id", "2026-11-29d")
+    assert len(api2.bodies) == 1
+
+
+def test_bad_run_id_is_refused_before_any_work(repo):
+    api = FakeApi()
+    for bad in ("../x", "R", "2026-11-29/x"):
+        assert rd.run(["--run-id", bad, "--root", str(repo)], environ={"DEEPSEEK_API_KEY": SECRET}, transport=api, now=OFFPEAK) == 2
+    assert api.calls == [] and not (repo / "reports" / "bakeoff" / "x").exists()

@@ -129,6 +129,7 @@ class NumTok:
     neg: bool
     pos: bool
     end: int
+    start: int = 0
 
 
 def _blank(text: str, spans) -> str:
@@ -174,20 +175,66 @@ def number_tokens(text: str) -> list[NumTok]:
             sign = clean[j]
         raw = m.group("raw")
         out.append(NumTok(raw, _dec(raw), len(raw.partition(".")[2]), bool(m.group("pct")), bool(m.group("cur")),
-                          sign in "-−" and bool(sign), sign == "+", m.end()))
+                          sign in "-−" and bool(sign), sign == "+", m.end(), start))
+    return out
+
+
+_METAL = {"goldbees": "gold", "gold": "gold", "silverbees": "silver", "silver": "silver", "hindcopper": "copper", "copper": "copper",
+          "liquidbees": "liquid"}
+_GENERIC = re.compile(r"\b(?:all|every|each|three|both|metals?)\b", re.I)
+_SEP = re.compile(r"(?<!\d)\.(?!\d)|[;\n]")
+MAX_ATTACH = 60
+
+
+def _segments(text: str) -> list[tuple[int, int]]:
+    out, a = [], 0
+    for m in _SEP.finditer(text):
+        out.append((a, m.start()))
+        a = m.end()
+    out.append((a, len(text)))
+    return out
+
+
+def direction_marks(text: str, numbers: bool) -> list[tuple[str, int]]:
+    """(polarity, position) of every up/down word; with numbers=True also signed numbers (source side only)."""
+    marks = [("down", m.start()) for m in _DOWN.finditer(text)] + [("up", m.start()) for m in _UP.finditer(text)]
+    if numbers:
+        for t in number_tokens(text):
+            if t.neg:
+                marks.append(("down", t.start))
+            if t.pos:
+                marks.append(("up", t.start))
+    return marks
+
+
+def attach_direction(text: str, numbers: bool) -> list[tuple[str, str | None]]:
+    """Each direction mark tied to the nearest metal named in the same sentence (within 60 characters), else None."""
+    metals = [(_METAL[m.group(0).lower()], m.start()) for m in _SYM.finditer(text)]
+    segs = _segments(text)
+    out = []
+    for pol, pos in direction_marks(text, numbers):
+        a, b = next(((x, y) for x, y in segs if x <= pos <= y), (0, len(text)))
+        near = [(abs(p - pos), m) for m, p in metals if a <= p <= b and abs(p - pos) <= MAX_ATTACH]
+        if near:
+            out.append((pol, min(near)[1]))
+        elif numbers and _GENERIC.search(text[a:b]):
+            out += [(pol, m) for m in ("gold", "silver", "copper")]          # "all three metals fell"
+        else:
+            out.append((pol, None))
     return out
 
 
 @dataclass
 class Support:
-    numbers: list[Decimal] = field(default_factory=list)
-    pct_numbers: list[Decimal] = field(default_factory=list)
+    numbers: list[tuple[Decimal, int]] = field(default_factory=list)          # (value, decimal places in the source)
+    pct_numbers: list[tuple[Decimal, int]] = field(default_factory=list)
     years: set[int] = field(default_factory=set)
     mds: set[tuple[int, int]] = field(default_factory=set)
     weekdays: set[str] = field(default_factory=set)
     syms: set[str] = field(default_factory=set)
     down: bool = False
     up: bool = False
+    pol_pairs: set[tuple[str, str]] = field(default_factory=set)              # (down|up, metal) evidence in the source
 
 
 def build_support(source: str) -> Support:
@@ -202,9 +249,9 @@ def build_support(source: str) -> Support:
     for m in _WEEKDAY.finditer(source):
         s.weekdays.add(m.group(1).lower()[:3])
     for t in number_tokens(source):
-        s.numbers.append(t.value)
+        s.numbers.append((t.value, t.places))
         if t.value < 2:
-            s.pct_numbers.append(t.value * 100)
+            s.pct_numbers.append((t.value * 100, max(t.places - 2, 0)))
         if t.neg:
             s.down = True
         if t.pos:
@@ -213,6 +260,9 @@ def build_support(source: str) -> Support:
     s.syms = {w for w in ("goldbees", "silverbees", "hindcopper", "liquidbees", "gold", "silver", "copper") if w in low}
     s.down = s.down or bool(_DOWN.search(source))
     s.up = s.up or bool(_UP.search(source))
+    for pol, metal in attach_direction(source, True):
+        if metal:
+            s.pol_pairs.add((pol, metal))
     return s
 
 
@@ -225,25 +275,33 @@ class Claim:
 
 
 def _num_supported(t: NumTok, sup: Support) -> bool:
-    pool = sup.numbers + (sup.pct_numbers if t.pct else [])
-    for s in pool:
+    """Exact match, or a source number rounded to the claim's precision. Rounding is only believed when it is small: at most 1%
+    off, or one decimal place dropped and at most 5% off (so 1.35 -> 1.4 passes, an invented "1" does not)."""
+    for s, sp in sup.numbers + (sup.pct_numbers if t.pct else []):
         try:
-            if s == t.value or _round(s, t.places) == t.value:
+            if s == t.value:
                 return True
+            if sp > t.places and s != 0:
+                r = _round(s, t.places)
+                if r == t.value:
+                    rel = abs(r - s) / abs(s)
+                    if rel <= Decimal("0.01") or (sp - t.places <= 1 and rel <= Decimal("0.05")):
+                        return True
         except InvalidOperation:
             continue
     return False
 
 
 def fact_claims(text: str, source: str | Support) -> list[Claim]:
-    """Every number, date, symbol and up/down word in `text`, each checked against `source` (text or build_support())."""
+    """Every number, date, symbol and up/down word in `text`, each checked against `source` (text or build_support()).
+    A direction word next to a named metal ("GOLD rose") needs source evidence for THAT metal and direction."""
     sup = source if isinstance(source, Support) else build_support(source)
     out: list[Claim] = []
     mds, years, _ = date_tokens(text)
     for mo, d in sorted(mds):
         out.append(Claim("date", f"{d} {MONTHS[mo - 1].capitalize()}", (mo, d) in sup.mds, f"d:{mo:02d}-{d:02d}"))
     for y in sorted(years):
-        out.append(Claim("year", str(y), y in sup.years or any(t.value == y for t in []), f"y:{y}"))
+        out.append(Claim("year", str(y), y in sup.years, f"y:{y}"))
     for t in number_tokens(text):
         if _YEARISH.match(t.raw) and not t.cur and not t.pct:
             out.append(Claim("year", t.raw, int(t.raw) in sup.years or _num_supported(t, sup), f"y:{t.raw}"))
@@ -255,10 +313,13 @@ def fact_claims(text: str, source: str | Support) -> list[Claim]:
     for m in _SYM.finditer(text):
         w = m.group(0).lower()
         out.append(Claim("sym", m.group(0), w in sup.syms, f"s:{w}"))
-    if _DOWN.search(text):
-        out.append(Claim("dir", "down", sup.down, "dir:down"))
-    if _UP.search(text):
-        out.append(Claim("dir", "up", sup.up, "dir:up"))
+    seen = set()
+    for pol, metal in attach_direction(text, False):
+        if (pol, metal) in seen:
+            continue
+        seen.add((pol, metal))
+        ok = (pol, metal) in sup.pol_pairs if metal else (sup.down if pol == "down" else sup.up)
+        out.append(Claim("dir", f"{pol} {metal or ''}".strip(), ok, f"dir:{pol}:{metal or '-'}"))
     return out
 
 

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -36,3 +37,13 @@ def jwrite(path: Path, obj) -> None:
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(jdump(obj), encoding="utf-8")
     tmp.replace(path)
+
+
+RUN_ID_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}[A-Za-z0-9_-]{0,20}$")
+
+
+def valid_run_id(run_id: str) -> str:
+    """The run id, or raise: a date (YYYY-MM-DD) optionally followed by up to 20 letters, digits, '_' or '-'. It becomes a folder name."""
+    if not RUN_ID_RE.match(run_id or ""):
+        raise ValueError("run id must look like 2026-11-29 or 2026-11-29-b (date plus up to 20 of A-Za-z0-9_-)")
+    return run_id

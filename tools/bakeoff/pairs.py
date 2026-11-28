@@ -6,7 +6,8 @@
 
 build writes reports/bakeoff/R/judge/: RUBRIC.md, items/J###.json (task, source, A, B: model names hidden, order shuffled with
 the recorded seed, each input twice with the sides swapped), meta.json (seed, counts) and key.json (item -> which model is A:
-the judge must NOT read it). A judge writes verdicts/J###.json = {"item_id","winner":"A"|"B"|"tie","reason":"..."}.
+the judge must NOT read it; items carry no input id, and --key-file puts the key in another folder
+under reports/bakeoff so the judge agent is simply never given it). A judge writes verdicts/J###.json = {"item_id","winner":"A"|"B"|"tie","reason":"..."}.
 tally maps verdicts back to models: a pair is a win/loss for the candidate only if both swapped items agree; any disagreement
 or tie counts as a tie.
 """
@@ -22,7 +23,7 @@ from pathlib import Path
 sys.path[:0] = [p for p in (str(Path(__file__).resolve().parents[2] / "tools"), str(Path(__file__).resolve().parents[2])) if p not in sys.path]
 
 from bakeoff import inputs as inp, tasks      # noqa: E402
-from bakeoff.common import ROOT, bakeoff_dir, check_out, jwrite    # noqa: E402
+from bakeoff.common import ROOT, bakeoff_dir, check_out, jwrite, valid_run_id    # noqa: E402
 
 RUBRIC = """You are judging two anonymous answers (A and B) to the same task for the owner of a paper-trading account.
 Judge only on these four points, in this order of importance:
@@ -47,7 +48,8 @@ def _output_for(run_dir: Path, side: str, task: str, nn: str, run: int):
     return out, True
 
 
-def build(root: Path, run_id: str, candidate="deepseek", baseline="sonnet", seed="20261129", run=1, task_names=None) -> dict:
+def build(root: Path, run_id: str, candidate="deepseek", baseline="sonnet", seed="20261129", run=1, task_names=None, key_file=None) -> dict:
+    valid_run_id(run_id)
     run_dir = bakeoff_dir(root) / run_id
     jd = check_out(run_dir / "judge", root)
     shutil.rmtree(jd / "items", ignore_errors=True)
@@ -77,20 +79,21 @@ def build(root: Path, run_id: str, candidate="deepseek", baseline="sonnet", seed
     key = {}
     for i, it in enumerate(items, 1):
         jid = f"J{i:03d}"
-        key[jid] = {"task": it["task"], "input_id": it["input_id"], "candidate_is_a": it.pop("candidate_is_a")}
+        key[jid] = {"task": it["task"], "input_id": it.pop("input_id"), "candidate_is_a": it.pop("candidate_is_a")}
         jwrite(jd / "items" / f"{jid}.json", {"item_id": jid, **it, "rubric": "see RUBRIC.md"})
     (jd / "RUBRIC.md").write_text(RUBRIC, encoding="utf-8")
-    jwrite(jd / "key.json", {"candidate": candidate, "baseline": baseline, "items": key})
+    kf = check_out(key_file, root) if key_file else jd / "key.json"
+    jwrite(kf, {"candidate": candidate, "baseline": baseline, "items": key})
     meta = {"seed": seed, "run": run, "candidate_side_hidden": True, "items": len(items), "skipped_inputs": skipped,
             "verdict_schema": {"item_id": "J###", "winner": "A|B|tie", "reason": "str"}}
     jwrite(jd / "meta.json", meta)
     return meta
 
 
-def tally(judge_dir: Path, candidate=None, baseline=None) -> dict:
+def tally(judge_dir: Path, candidate=None, baseline=None, key_file=None) -> dict:
     """Per task: win/tie/loss for the candidate and win_or_tie. Disagreement between the two swapped items = tie."""
     judge_dir = Path(judge_dir)
-    key = json.loads((judge_dir / "key.json").read_text(encoding="utf-8"))["items"]
+    key = json.loads(Path(key_file or judge_dir / "key.json").read_text(encoding="utf-8"))["items"]
     per: dict[tuple[str, str], list[str]] = {}
     for jid, k in key.items():
         vf = judge_dir / "verdicts" / f"{jid}.json"
@@ -135,13 +138,14 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", default="20261129")
     ap.add_argument("--run", type=int, default=1)
     ap.add_argument("--tasks", default=None)
+    ap.add_argument("--key-file", default=None, help="where key.json goes / is read from (keep it away from the judge)")
     a = ap.parse_args(argv)
     root = Path(a.root)
     if a.cmd == "build":
-        m = build(root, a.run_id, a.candidate, a.baseline, a.seed, a.run, a.tasks)
+        m = build(root, a.run_id, a.candidate, a.baseline, a.seed, a.run, a.tasks, a.key_file)
         print(f"{m['items']} judge items written; {len(m['skipped_inputs'])} inputs skipped (a side has no output)")
         return 0
-    print(json.dumps(tally(bakeoff_dir(root) / a.run_id / "judge", a.candidate, a.baseline), indent=1))
+    print(json.dumps(tally(bakeoff_dir(root) / a.run_id / "judge", a.candidate, a.baseline, a.key_file), indent=1))
     return 0
 
 

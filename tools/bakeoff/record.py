@@ -14,10 +14,11 @@ from pathlib import Path
 sys.path[:0] = [p for p in (str(Path(__file__).resolve().parents[2] / "tools"), str(Path(__file__).resolve().parents[2])) if p not in sys.path]
 
 from bakeoff import tasks      # noqa: E402
-from bakeoff.common import ROOT, bakeoff_dir, check_out, jwrite    # noqa: E402
+from bakeoff.common import ROOT, bakeoff_dir, check_out, jwrite, valid_run_id    # noqa: E402
 
 
 def record(root: Path, run_id: str, side: str, model: str, input_id: str, run: int, raw: str, latency_ms=None, tokens_in=None, tokens_out=None) -> Path:
+    valid_run_id(run_id)
     task, nn = input_id.split("/")
     t = tasks.get(task)
     out, err = tasks.parse_output(raw)

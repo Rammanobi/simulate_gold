@@ -99,3 +99,12 @@ def test_python_311_safe_syntax_and_no_key_printing():
                     assert not any(q in i for i in inner), (p.name, seg[:80])
     runner = (ROOT / "tools" / "bakeoff" / "run_deepseek.py").read_text(encoding="utf-8")
     assert not re.search(r"print\([^)]*\bkey\b", runner) and "reasoning_content" in runner
+
+
+def test_workflow_commit_fails_visibly_and_run_id_is_validated():
+    steps = DOC["jobs"]["bakeoff"]["steps"]
+    commit = next(s["run"] for s in steps if "git commit" in s.get("run", ""))
+    assert "set +e" not in commit and "exit 1" in commit and "::error::" in commit        # three failed pushes fail the job
+    assert commit.count("exit 0") == 2 and "git push -q" in commit
+    run = next(s["run"] for s in steps if "run_deepseek.py" in s.get("run", ""))
+    assert "[0-9]{4}-[0-9]{2}-[0-9]{2}[A-Za-z0-9_-]{0,20}" in run and "exit 2" in run

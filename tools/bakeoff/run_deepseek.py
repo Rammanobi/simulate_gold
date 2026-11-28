@@ -11,7 +11,7 @@
   (so it is conservative off-peak), checked before every call; a stop leaves complete earlier runs (run-major order).
 * The key is read from DEEPSEEK_API_KEY only, never printed or stored; every string written is scrubbed of it;
   `reasoning_content` is never read. The privacy scanner checks the inputs before any call and each outgoing payload.
-* Writes only under reports/bakeoff/. Re-running skips results that already exist (--no-resume to redo).
+* Writes only under reports/bakeoff/. Re-running skips results that already hold an answer; error records are retried (--no-resume redoes all).
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from pathlib import Path
 sys.path[:0] = [p for p in (str(Path(__file__).resolve().parents[2] / "tools"), str(Path(__file__).resolve().parents[2])) if p not in sys.path]
 
 from bakeoff import inputs as inp, privacy, tasks     # noqa: E402
-from bakeoff.common import ROOT, bakeoff_dir, check_out, jwrite    # noqa: E402
+from bakeoff.common import ROOT, bakeoff_dir, check_out, jwrite, valid_run_id    # noqa: E402
 from simgold import fallback_llm      # noqa: E402
 
 HARD_MAX_USD = 3.0
@@ -136,6 +136,13 @@ def one_call(client, rec, task, doc, label, key, meter) -> dict:
                       "cache_hit_tokens": tot("prompt_cache_hit_tokens"), "attempts_billed": len(rec.usages)}}
 
 
+def has_output(dest: Path) -> bool:
+    try:
+        return json.loads(dest.read_text(encoding="utf-8")).get("output") is not None
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def plan(inputs_dir: Path, names, limit: int | None) -> list[tuple[tasks.Task, str]]:
     man = inp.load_manifest(inputs_dir)
     out = []
@@ -162,6 +169,11 @@ def run(argv=None, environ=None, transport=None, now=None, sleep=None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-resume", action="store_true")
     a = ap.parse_args(argv)
+    try:
+        valid_run_id(a.run_id)
+    except ValueError as e:
+        print(e)
+        return 2
     root = Path(a.root)
     inputs_dir = bakeoff_dir(root) / "inputs"
     base = check_out(bakeoff_dir(root) / a.run_id, root)
@@ -214,7 +226,7 @@ def run(argv=None, environ=None, transport=None, now=None, sleep=None) -> int:
     def worker(job):
         r, t, nn, lb = job
         dest = base / SIDE[lb] / t.name / f"{nn}.{r}.json"
-        if dest.exists() and not a.no_resume:
+        if not a.no_resume and has_output(dest):          # an error record is retried, a real answer is kept
             with lock:
                 state["skipped"] += 1
             return
