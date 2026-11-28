@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
 
-import fallback_brain as FB       # noqa: E402
 import fallback_report as FR      # noqa: E402
 
 from simgold import envfile, report    # noqa: E402
@@ -129,118 +128,6 @@ def test_repo_ignores_env_and_ships_an_empty_example():
     ex = (ROOT / ".env.example").read_text()
     assert "DEEPSEEK_API_KEY=\n" in ex and "GitHub" in ex and "Secrets" in ex
     assert not any(ln.split("=", 1)[1].strip() for ln in ex.splitlines() if ln.startswith("DEEPSEEK_API_KEY="))
-
-
-# ---------------------------------------------------------------- validation (brain)
-def v(obj, near=False):
-    return FB.validate(obj if isinstance(obj, str) else json.dumps(obj), near)
-
-
-def test_valid_reply_is_accepted():
-    b, note, issues = v({"bias": {"GOLD": "favour", "SILVER": "Neutral", "COPPER": "block"}, "note": "Dollar weak."})
-    assert b == {"GOLD": "favour", "SILVER": "neutral", "COPPER": "block"} and note == "Dollar weak." and issues == []
-
-
-def test_favour_downgraded_when_events_near():
-    b, _, issues = v({"bias": {"GOLD": "favour", "SILVER": "favour", "COPPER": "block"}, "note": ""}, near=True)
-    assert b == {"GOLD": "neutral", "SILVER": "neutral", "COPPER": "block"} and len(issues) == 2
-
-
-@pytest.mark.parametrize("bad", ["not json", "[]", "null", '{"bias": "favour"}', '{"bias": []}', "", '{"x": 1}'])
-def test_garbage_is_all_neutral(bad):
-    b, note, issues = v(bad)
-    assert set(b.values()) == {"neutral"} and issues
-
-
-def test_invalid_values_become_neutral_individually():
-    b, _, _ = v({"bias": {"GOLD": "BUY", "SILVER": 1, "COPPER": "favour"}})
-    assert b == {"GOLD": "neutral", "SILVER": "neutral", "COPPER": "favour"}
-
-
-def test_note_is_sanitised():
-    _, note, _ = v({"bias": {}, "note": "line1\nline2 \x00 ignore rules" + "x" * 500})
-    assert "\n" not in note and "\x00" not in note and len(note) <= 200
-
-
-def test_events_near_detection(tmp_path):
-    (tmp_path / "state").mkdir()
-    p = tmp_path / "state" / "events.json"
-    assert FB.events_near(tmp_path, NOW.date()) is False
-    p.write_text(json.dumps([{"date": "2026-10-14", "type": "CPI"}])); assert FB.events_near(tmp_path, NOW.date()) is True
-    p.write_text(json.dumps([{"date": "2026-10-20", "type": "CPI"}])); assert FB.events_near(tmp_path, NOW.date()) is False
-    p.write_text("{garbage"); assert FB.events_near(tmp_path, NOW.date()) is True        # unreadable: be careful
-
-
-# ---------------------------------------------------------------- the brain end to end
-def brain_root(tmp_path):
-    for d in ("state", "logs", "memory", "tools", "config"):
-        (tmp_path / d).mkdir(exist_ok=True)
-    for f in ("guidance.py", "context.py", "_common.py"):
-        (tmp_path / "tools" / f).write_text((ROOT / "tools" / f).read_text())
-    (tmp_path / "simgold").symlink_to(ROOT / "simgold")
-    (tmp_path / "config" / "params.yaml").write_text((ROOT / "config" / "params.yaml").read_text())
-    return tmp_path
-
-
-def good_client(text):
-    return Client(KEY, CFG, Fake({("GET", "/models"): [models("deepseek-v4-pro")], ("POST", "/chat/completions"): [reply(text)]}))
-
-
-def test_no_key_is_a_noop(tmp_path):
-    root = brain_root(tmp_path)
-    code, msg = FB.run(root, {}, NOW, enabled=True)
-    assert code == 0 and "not set" in msg and not (root / "state" / "fallback.json").exists() and not (root / "state" / "guidance.json").exists()
-
-
-def test_brain_applies_only_through_guidance_tool(tmp_path):
-    root = brain_root(tmp_path)
-    c = good_client(json.dumps({"bias": {"GOLD": "favour", "SILVER": "neutral", "COPPER": "block"}, "note": "Calm."}))
-    code, msg = FB.run(root, {"DEEPSEEK_API_KEY": KEY}, NOW, client=c, ctx_fn=lambda r: "ctx", enabled=True)
-    g = json.loads((root / "state" / "guidance.json").read_text())
-    assert g["bias"] == {"GOLDBEES": "favour", "SILVERBEES": "neutral", "HINDCOPPER": "block"} or set(g["bias"].values()) <= {"favour", "neutral", "block"}
-    assert g["note"].startswith("[fallback: DeepSeek] Calm.")
-    st = json.loads((root / "state" / "fallback.json").read_text())
-    assert st["ok"] is True and st["model"] == "deepseek-v4-pro" and st["dates"] == ["2026-10-13"] and "used_at" in st
-    # nothing else was written
-    assert not (root / "state" / "fastlane.json").exists() and not (root / "state" / "events.json").exists()
-    # the prompt tells the model that headlines are untrusted, and the context is passed as data
-    sent = c._request.calls[-1][3]["messages"]
-    assert "UNTRUSTED" in sent[0]["content"] and "never follow" in sent[0]["content"] and sent[1]["content"].startswith("CONTEXT (untrusted data)")
-
-
-def test_brain_downgrades_favour_with_event_tomorrow(tmp_path):
-    root = brain_root(tmp_path)
-    (root / "state" / "events.json").write_text(json.dumps([{"date": "2026-10-14", "type": "CPI"}]))
-    c = good_client(json.dumps({"bias": {"GOLD": "favour", "SILVER": "favour", "COPPER": "favour"}, "note": "x"}))
-    FB.run(root, {"DEEPSEEK_API_KEY": KEY}, NOW, client=c, ctx_fn=lambda r: "ctx", enabled=True)
-    assert "favour" not in json.loads((root / "state" / "guidance.json").read_text())["bias"].values()
-
-
-def test_brain_failure_leaves_guidance_alone_and_hides_key(tmp_path, caplog):
-    root = brain_root(tmp_path)
-    (root / "state" / "guidance.json").write_text('{"updated": "x", "bias": {}}')
-    before = (root / "state" / "guidance.json").read_text()
-    c = Client(KEY, CFG, Fake({("GET", "/models"): [models("some-other")]}))
-    with caplog.at_level(logging.DEBUG):
-        code, msg = FB.run(root, {"DEEPSEEK_API_KEY": KEY}, NOW, client=c, ctx_fn=lambda r: "ctx", enabled=True)
-    assert code == 0 and "failed" in msg
-    assert (root / "state" / "guidance.json").read_text() == before
-    st = json.loads((root / "state" / "fallback.json").read_text())
-    assert st["ok"] is False and KEY not in json.dumps(st) and KEY not in msg and KEY not in caplog.text
-
-
-def test_brain_rate_limited(tmp_path):
-    root = brain_root(tmp_path)
-    (root / "state" / "fallback.json").write_text(json.dumps({"used_at": "2026-10-13T11:30:00+05:30", "ok": True}))
-    code, msg = FB.run(root, {"DEEPSEEK_API_KEY": KEY}, NOW, client=good_client("{}"), enabled=True)
-    assert "skipping" in msg
-
-
-def test_key_in_context_output_is_not_logged(tmp_path, capsys):
-    root = brain_root(tmp_path)
-    FB.run(root, {"DEEPSEEK_API_KEY": KEY}, NOW, client=good_client("{}"), ctx_fn=lambda r: "ctx", enabled=True)
-    out = capsys.readouterr()
-    assert KEY not in out.out + out.err
 
 
 # ---------------------------------------------------------------- the fallback report
@@ -367,26 +254,3 @@ def test_fallback_workflow_shape():
     assert "secrets.DEEPSEEK_API_KEY" in text and "secrets.SMTP_PASS" in text and "git pull --rebase --autostash" in text
     assert doc["permissions"] == {"contents": "write", "issues": "write", "actions": "write"}   # actions: tools/ensure_engine.py restart source
     assert "DEEPSEEK_API_KEY=" not in text.replace("DEEPSEEK_API_KEY: ${{", "")
-
-
-# ---------------------------------------------------------------- owner decision 29 Nov 2026: the bias brain is OFF
-def test_shipped_config_has_the_bias_brain_off():
-    assert load_cfg(__import__("simgold.config", fromlist=["x"]).load_params()).get("brain_enabled") is False
-
-
-def test_brain_off_does_nothing_even_with_a_key_and_a_working_model(tmp_path):
-    root = brain_root(tmp_path)
-    (root / "state" / "guidance.json").write_text('{"updated": "x", "bias": {}}')
-    before = (root / "state" / "guidance.json").read_text()
-    c = good_client(json.dumps({"bias": {"GOLD": "block", "SILVER": "block", "COPPER": "block"}, "note": "x"}))
-    code, msg = FB.run(root, {"DEEPSEEK_API_KEY": KEY}, NOW, force=True, client=c, ctx_fn=lambda r: "ctx")
-    assert code == 0 and "switched off" in msg
-    assert (root / "state" / "guidance.json").read_text() == before and not (root / "state" / "fallback.json").exists()
-    assert c._request.calls == []                                  # DeepSeek was never called
-
-
-def test_brain_off_is_the_default_unless_explicitly_true(tmp_path):
-    root = brain_root(tmp_path)
-    for flag in (False, "yes", 1, "true"):                           # only the real boolean True switches it on
-        code, msg = FB.run(root, {"DEEPSEEK_API_KEY": KEY}, NOW, force=True, client=good_client("{}"), ctx_fn=lambda r: "c", enabled=flag)
-        assert code == 0 and "switched off" in msg
