@@ -85,6 +85,20 @@ def test_the_send_rules_are_unchanged():
 
 def test_retry_workflow_and_the_incident_playbook_still_fit():
     inc = (ROOT / "routines" / "incident.md").read_text(encoding="utf-8")
-    assert "steps 2–11" in inc and "step 9b/9d" in inc and "step 10 must be exactly `routine(daily_report): D`" in inc.replace("in step 10", "step 10")
+    assert "steps 2–11b" in inc and "in its own commit" in inc and "with the rest" not in inc.split("## M.")[1].split("## R.")[0] and "step 9b/9d" in inc and "step 10 must be exactly `routine(daily_report): D`" in inc.replace("in step 10", "step 10")
     retry = (ROOT / "tools" / "report_retry.py").read_text(encoding="utf-8")
     assert '.sent.json").is_file()' in retry
+
+
+def test_holiday_path_commits_then_sends():
+    s3 = body("3")
+    assert s3.index("commit it (step 10)") < s3.index("send it (step 11")
+    mutant = s3.replace("commit it (step 10), then send it (step 11, with 11b)", "send it (step 11, with 11b), then commit it (step 10)")
+    assert mutant != s3 and not (mutant.index("commit it (step 10)") < mutant.index("send it (step 11"))
+
+
+def test_a_skipped_blocked_or_failed_send_writes_no_marker_and_the_text_stays_verbatim():
+    rule = "Skipped, blocked or failed send: run none of them"
+    assert rule in body("11b")
+    assert rule not in body("11b").replace(rule, "")
+    assert "character for character" in body("11")
