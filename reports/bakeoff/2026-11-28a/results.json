@@ -11598,8 +11598,8 @@
    "gates": {
     "blind_win_or_tie": {
      "need": ">= 60% vs baseline",
-     "status": "pending",
-     "value": null
+     "status": "fail",
+     "value": 0.3
     },
     "fact_accuracy": {
      "need": ">= 97% and >= baseline - 2 pts",
@@ -11633,8 +11633,8 @@
    "gates": {
     "blind_win_or_tie": {
      "need": ">= 60% vs baseline",
-     "status": "pending",
-     "value": null
+     "status": "fail",
+     "value": 0.0
     },
     "fact_accuracy": {
      "need": ">= 97% and >= baseline - 2 pts",

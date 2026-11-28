@@ -1,0 +1,906 @@
+{
+ "baseline": "sonnet",
+ "candidate": "deepseek",
+ "items": {
+  "J001": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/06",
+   "task": "weekly_rollup"
+  },
+  "J002": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/16",
+   "task": "report_paragraph"
+  },
+  "J003": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/09",
+   "task": "weekly_rollup"
+  },
+  "J004": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/14",
+   "task": "report_paragraph"
+  },
+  "J005": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/24",
+   "task": "weekly_rollup"
+  },
+  "J006": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/17",
+   "task": "report_paragraph"
+  },
+  "J007": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/15",
+   "task": "weekly_rollup"
+  },
+  "J008": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/15",
+   "task": "report_paragraph"
+  },
+  "J009": {
+   "candidate_is_a": true,
+   "input_id": "manifest/06",
+   "task": "manifest"
+  },
+  "J010": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/14",
+   "task": "report_paragraph"
+  },
+  "J011": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/24",
+   "task": "weekly_rollup"
+  },
+  "J012": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/07",
+   "task": "weekly_rollup"
+  },
+  "J013": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/06",
+   "task": "weekly_rollup"
+  },
+  "J014": {
+   "candidate_is_a": false,
+   "input_id": "manifest/01",
+   "task": "manifest"
+  },
+  "J015": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/28",
+   "task": "weekly_rollup"
+  },
+  "J016": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/30",
+   "task": "report_paragraph"
+  },
+  "J017": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/26",
+   "task": "weekly_rollup"
+  },
+  "J018": {
+   "candidate_is_a": true,
+   "input_id": "manifest/05",
+   "task": "manifest"
+  },
+  "J019": {
+   "candidate_is_a": true,
+   "input_id": "manifest/24",
+   "task": "manifest"
+  },
+  "J020": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/16",
+   "task": "weekly_rollup"
+  },
+  "J021": {
+   "candidate_is_a": true,
+   "input_id": "manifest/14",
+   "task": "manifest"
+  },
+  "J022": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/07",
+   "task": "report_paragraph"
+  },
+  "J023": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/19",
+   "task": "weekly_rollup"
+  },
+  "J024": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/25",
+   "task": "report_paragraph"
+  },
+  "J025": {
+   "candidate_is_a": true,
+   "input_id": "manifest/17",
+   "task": "manifest"
+  },
+  "J026": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/28",
+   "task": "weekly_rollup"
+  },
+  "J027": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/01",
+   "task": "report_paragraph"
+  },
+  "J028": {
+   "candidate_is_a": true,
+   "input_id": "manifest/29",
+   "task": "manifest"
+  },
+  "J029": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/04",
+   "task": "weekly_rollup"
+  },
+  "J030": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/15",
+   "task": "weekly_rollup"
+  },
+  "J031": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/18",
+   "task": "weekly_rollup"
+  },
+  "J032": {
+   "candidate_is_a": false,
+   "input_id": "manifest/20",
+   "task": "manifest"
+  },
+  "J033": {
+   "candidate_is_a": false,
+   "input_id": "manifest/25",
+   "task": "manifest"
+  },
+  "J034": {
+   "candidate_is_a": true,
+   "input_id": "manifest/09",
+   "task": "manifest"
+  },
+  "J035": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/16",
+   "task": "weekly_rollup"
+  },
+  "J036": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/22",
+   "task": "report_paragraph"
+  },
+  "J037": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/24",
+   "task": "report_paragraph"
+  },
+  "J038": {
+   "candidate_is_a": true,
+   "input_id": "manifest/22",
+   "task": "manifest"
+  },
+  "J039": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/08",
+   "task": "report_paragraph"
+  },
+  "J040": {
+   "candidate_is_a": false,
+   "input_id": "manifest/22",
+   "task": "manifest"
+  },
+  "J041": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/17",
+   "task": "weekly_rollup"
+  },
+  "J042": {
+   "candidate_is_a": false,
+   "input_id": "manifest/19",
+   "task": "manifest"
+  },
+  "J043": {
+   "candidate_is_a": false,
+   "input_id": "manifest/13",
+   "task": "manifest"
+  },
+  "J044": {
+   "candidate_is_a": true,
+   "input_id": "manifest/21",
+   "task": "manifest"
+  },
+  "J045": {
+   "candidate_is_a": false,
+   "input_id": "manifest/21",
+   "task": "manifest"
+  },
+  "J046": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/25",
+   "task": "weekly_rollup"
+  },
+  "J047": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/05",
+   "task": "report_paragraph"
+  },
+  "J048": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/23",
+   "task": "weekly_rollup"
+  },
+  "J049": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/11",
+   "task": "report_paragraph"
+  },
+  "J050": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/16",
+   "task": "report_paragraph"
+  },
+  "J051": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/18",
+   "task": "report_paragraph"
+  },
+  "J052": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/12",
+   "task": "weekly_rollup"
+  },
+  "J053": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/12",
+   "task": "report_paragraph"
+  },
+  "J054": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/20",
+   "task": "weekly_rollup"
+  },
+  "J055": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/12",
+   "task": "report_paragraph"
+  },
+  "J056": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/29",
+   "task": "weekly_rollup"
+  },
+  "J057": {
+   "candidate_is_a": false,
+   "input_id": "manifest/03",
+   "task": "manifest"
+  },
+  "J058": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/01",
+   "task": "report_paragraph"
+  },
+  "J059": {
+   "candidate_is_a": false,
+   "input_id": "manifest/16",
+   "task": "manifest"
+  },
+  "J060": {
+   "candidate_is_a": true,
+   "input_id": "manifest/13",
+   "task": "manifest"
+  },
+  "J061": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/14",
+   "task": "weekly_rollup"
+  },
+  "J062": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/07",
+   "task": "weekly_rollup"
+  },
+  "J063": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/04",
+   "task": "report_paragraph"
+  },
+  "J064": {
+   "candidate_is_a": false,
+   "input_id": "manifest/15",
+   "task": "manifest"
+  },
+  "J065": {
+   "candidate_is_a": true,
+   "input_id": "manifest/18",
+   "task": "manifest"
+  },
+  "J066": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/23",
+   "task": "report_paragraph"
+  },
+  "J067": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/17",
+   "task": "report_paragraph"
+  },
+  "J068": {
+   "candidate_is_a": true,
+   "input_id": "manifest/28",
+   "task": "manifest"
+  },
+  "J069": {
+   "candidate_is_a": false,
+   "input_id": "manifest/05",
+   "task": "manifest"
+  },
+  "J070": {
+   "candidate_is_a": false,
+   "input_id": "manifest/18",
+   "task": "manifest"
+  },
+  "J071": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/30",
+   "task": "weekly_rollup"
+  },
+  "J072": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/01",
+   "task": "weekly_rollup"
+  },
+  "J073": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/09",
+   "task": "report_paragraph"
+  },
+  "J074": {
+   "candidate_is_a": false,
+   "input_id": "manifest/30",
+   "task": "manifest"
+  },
+  "J075": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/27",
+   "task": "report_paragraph"
+  },
+  "J076": {
+   "candidate_is_a": true,
+   "input_id": "manifest/04",
+   "task": "manifest"
+  },
+  "J077": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/27",
+   "task": "weekly_rollup"
+  },
+  "J078": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/28",
+   "task": "report_paragraph"
+  },
+  "J079": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/14",
+   "task": "weekly_rollup"
+  },
+  "J080": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/10",
+   "task": "report_paragraph"
+  },
+  "J081": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/19",
+   "task": "weekly_rollup"
+  },
+  "J082": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/11",
+   "task": "report_paragraph"
+  },
+  "J083": {
+   "candidate_is_a": true,
+   "input_id": "manifest/12",
+   "task": "manifest"
+  },
+  "J084": {
+   "candidate_is_a": true,
+   "input_id": "manifest/27",
+   "task": "manifest"
+  },
+  "J085": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/30",
+   "task": "report_paragraph"
+  },
+  "J086": {
+   "candidate_is_a": true,
+   "input_id": "manifest/11",
+   "task": "manifest"
+  },
+  "J087": {
+   "candidate_is_a": false,
+   "input_id": "manifest/28",
+   "task": "manifest"
+  },
+  "J088": {
+   "candidate_is_a": false,
+   "input_id": "manifest/02",
+   "task": "manifest"
+  },
+  "J089": {
+   "candidate_is_a": false,
+   "input_id": "manifest/26",
+   "task": "manifest"
+  },
+  "J090": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/26",
+   "task": "report_paragraph"
+  },
+  "J091": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/07",
+   "task": "report_paragraph"
+  },
+  "J092": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/20",
+   "task": "weekly_rollup"
+  },
+  "J093": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/22",
+   "task": "report_paragraph"
+  },
+  "J094": {
+   "candidate_is_a": true,
+   "input_id": "manifest/26",
+   "task": "manifest"
+  },
+  "J095": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/27",
+   "task": "report_paragraph"
+  },
+  "J096": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/03",
+   "task": "report_paragraph"
+  },
+  "J097": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/02",
+   "task": "weekly_rollup"
+  },
+  "J098": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/04",
+   "task": "report_paragraph"
+  },
+  "J099": {
+   "candidate_is_a": false,
+   "input_id": "manifest/10",
+   "task": "manifest"
+  },
+  "J100": {
+   "candidate_is_a": true,
+   "input_id": "manifest/10",
+   "task": "manifest"
+  },
+  "J101": {
+   "candidate_is_a": true,
+   "input_id": "manifest/01",
+   "task": "manifest"
+  },
+  "J102": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/13",
+   "task": "report_paragraph"
+  },
+  "J103": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/27",
+   "task": "weekly_rollup"
+  },
+  "J104": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/19",
+   "task": "report_paragraph"
+  },
+  "J105": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/19",
+   "task": "report_paragraph"
+  },
+  "J106": {
+   "candidate_is_a": false,
+   "input_id": "manifest/17",
+   "task": "manifest"
+  },
+  "J107": {
+   "candidate_is_a": false,
+   "input_id": "manifest/09",
+   "task": "manifest"
+  },
+  "J108": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/29",
+   "task": "report_paragraph"
+  },
+  "J109": {
+   "candidate_is_a": true,
+   "input_id": "manifest/25",
+   "task": "manifest"
+  },
+  "J110": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/10",
+   "task": "weekly_rollup"
+  },
+  "J111": {
+   "candidate_is_a": true,
+   "input_id": "manifest/02",
+   "task": "manifest"
+  },
+  "J112": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/23",
+   "task": "weekly_rollup"
+  },
+  "J113": {
+   "candidate_is_a": true,
+   "input_id": "manifest/15",
+   "task": "manifest"
+  },
+  "J114": {
+   "candidate_is_a": false,
+   "input_id": "manifest/11",
+   "task": "manifest"
+  },
+  "J115": {
+   "candidate_is_a": false,
+   "input_id": "manifest/06",
+   "task": "manifest"
+  },
+  "J116": {
+   "candidate_is_a": false,
+   "input_id": "manifest/29",
+   "task": "manifest"
+  },
+  "J117": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/29",
+   "task": "weekly_rollup"
+  },
+  "J118": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/24",
+   "task": "report_paragraph"
+  },
+  "J119": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/08",
+   "task": "weekly_rollup"
+  },
+  "J120": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/05",
+   "task": "weekly_rollup"
+  },
+  "J121": {
+   "candidate_is_a": true,
+   "input_id": "manifest/19",
+   "task": "manifest"
+  },
+  "J122": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/21",
+   "task": "report_paragraph"
+  },
+  "J123": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/23",
+   "task": "report_paragraph"
+  },
+  "J124": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/02",
+   "task": "weekly_rollup"
+  },
+  "J125": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/26",
+   "task": "weekly_rollup"
+  },
+  "J126": {
+   "candidate_is_a": false,
+   "input_id": "manifest/27",
+   "task": "manifest"
+  },
+  "J127": {
+   "candidate_is_a": true,
+   "input_id": "manifest/16",
+   "task": "manifest"
+  },
+  "J128": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/09",
+   "task": "weekly_rollup"
+  },
+  "J129": {
+   "candidate_is_a": false,
+   "input_id": "manifest/14",
+   "task": "manifest"
+  },
+  "J130": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/05",
+   "task": "weekly_rollup"
+  },
+  "J131": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/08",
+   "task": "report_paragraph"
+  },
+  "J132": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/13",
+   "task": "weekly_rollup"
+  },
+  "J133": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/02",
+   "task": "report_paragraph"
+  },
+  "J134": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/09",
+   "task": "report_paragraph"
+  },
+  "J135": {
+   "candidate_is_a": true,
+   "input_id": "manifest/23",
+   "task": "manifest"
+  },
+  "J136": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/20",
+   "task": "report_paragraph"
+  },
+  "J137": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/06",
+   "task": "report_paragraph"
+  },
+  "J138": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/03",
+   "task": "report_paragraph"
+  },
+  "J139": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/03",
+   "task": "weekly_rollup"
+  },
+  "J140": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/08",
+   "task": "weekly_rollup"
+  },
+  "J141": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/13",
+   "task": "weekly_rollup"
+  },
+  "J142": {
+   "candidate_is_a": false,
+   "input_id": "manifest/04",
+   "task": "manifest"
+  },
+  "J143": {
+   "candidate_is_a": false,
+   "input_id": "manifest/24",
+   "task": "manifest"
+  },
+  "J144": {
+   "candidate_is_a": true,
+   "input_id": "manifest/20",
+   "task": "manifest"
+  },
+  "J145": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/21",
+   "task": "report_paragraph"
+  },
+  "J146": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/30",
+   "task": "weekly_rollup"
+  },
+  "J147": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/18",
+   "task": "report_paragraph"
+  },
+  "J148": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/11",
+   "task": "weekly_rollup"
+  },
+  "J149": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/13",
+   "task": "report_paragraph"
+  },
+  "J150": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/12",
+   "task": "weekly_rollup"
+  },
+  "J151": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/25",
+   "task": "weekly_rollup"
+  },
+  "J152": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/18",
+   "task": "weekly_rollup"
+  },
+  "J153": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/28",
+   "task": "report_paragraph"
+  },
+  "J154": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/03",
+   "task": "weekly_rollup"
+  },
+  "J155": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/26",
+   "task": "report_paragraph"
+  },
+  "J156": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/17",
+   "task": "weekly_rollup"
+  },
+  "J157": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/20",
+   "task": "report_paragraph"
+  },
+  "J158": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/02",
+   "task": "report_paragraph"
+  },
+  "J159": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/29",
+   "task": "report_paragraph"
+  },
+  "J160": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/05",
+   "task": "report_paragraph"
+  },
+  "J161": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/01",
+   "task": "weekly_rollup"
+  },
+  "J162": {
+   "candidate_is_a": false,
+   "input_id": "manifest/08",
+   "task": "manifest"
+  },
+  "J163": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/04",
+   "task": "weekly_rollup"
+  },
+  "J164": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/15",
+   "task": "report_paragraph"
+  },
+  "J165": {
+   "candidate_is_a": true,
+   "input_id": "manifest/30",
+   "task": "manifest"
+  },
+  "J166": {
+   "candidate_is_a": true,
+   "input_id": "manifest/07",
+   "task": "manifest"
+  },
+  "J167": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/21",
+   "task": "weekly_rollup"
+  },
+  "J168": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/22",
+   "task": "weekly_rollup"
+  },
+  "J169": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/21",
+   "task": "weekly_rollup"
+  },
+  "J170": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/11",
+   "task": "weekly_rollup"
+  },
+  "J171": {
+   "candidate_is_a": true,
+   "input_id": "weekly_rollup/22",
+   "task": "weekly_rollup"
+  },
+  "J172": {
+   "candidate_is_a": true,
+   "input_id": "manifest/08",
+   "task": "manifest"
+  },
+  "J173": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/10",
+   "task": "report_paragraph"
+  },
+  "J174": {
+   "candidate_is_a": false,
+   "input_id": "weekly_rollup/10",
+   "task": "weekly_rollup"
+  },
+  "J175": {
+   "candidate_is_a": false,
+   "input_id": "manifest/23",
+   "task": "manifest"
+  },
+  "J176": {
+   "candidate_is_a": false,
+   "input_id": "manifest/07",
+   "task": "manifest"
+  },
+  "J177": {
+   "candidate_is_a": true,
+   "input_id": "report_paragraph/25",
+   "task": "report_paragraph"
+  },
+  "J178": {
+   "candidate_is_a": true,
+   "input_id": "manifest/03",
+   "task": "manifest"
+  },
+  "J179": {
+   "candidate_is_a": false,
+   "input_id": "manifest/12",
+   "task": "manifest"
+  },
+  "J180": {
+   "candidate_is_a": false,
+   "input_id": "report_paragraph/06",
+   "task": "report_paragraph"
+  }
+ }
+}

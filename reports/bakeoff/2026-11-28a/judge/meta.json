@@ -1,0 +1,12 @@
+{
+ "candidate_side_hidden": true,
+ "items": 180,
+ "run": 1,
+ "seed": "20261129",
+ "skipped_inputs": [],
+ "verdict_schema": {
+  "item_id": "J###",
+  "reason": "str",
+  "winner": "A|B|tie"
+ }
+}
