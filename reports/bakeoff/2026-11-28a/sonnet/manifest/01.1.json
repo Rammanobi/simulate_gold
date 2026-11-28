@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/01",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "file": "memory/daily/2026-10-13.md",
+  "line": "Daily note for a flat day: value unchanged at ₹1,00,000, no trades, no engine activity, no market note written."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-10-13.md\", \"line\": \"Daily note for a flat day: value unchanged at ₹1,00,000, no trades, no engine activity, no market note written.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

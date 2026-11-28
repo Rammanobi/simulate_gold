@@ -1,0 +1,112 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "weekly_rollup/07",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:1",
+     "memory/daily/2026-11-23.md:2",
+     "memory/daily/2026-11-23.md:11"
+    ],
+    "text": "On 23 Nov the day P&L was +₹585 (+0.62%), but the close of ₹94,524 left the account still below ₹1,00,000."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:11"
+    ],
+    "text": "On 23 Nov one price-shock block fired at 12:48 on GOLDBEES (+1.53% vs a 1.5% trigger) and there were no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:2",
+     "memory/daily/2026-11-23.md:3",
+     "memory/daily/2026-11-23.md:8"
+    ],
+    "text": "On 23 Nov the 437 GOLDBEES held carried an unrealised -4,457, with the month P&L at -₹5,476 and the drawdown from peak at -6.6%."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:13"
+    ],
+    "text": "A lesson candidate from 23 Nov says threshold-edge blocks may cost little on quiet days, since the day closed +0.68% in GOLDBEES with no trade."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-25.md:1",
+     "memory/daily/2026-11-25.md:12"
+    ],
+    "text": "On 25 Nov all three metals fell at the open (SILVERBEES gap -3.86%, day -5.35%; GOLDBEES day -2.98%) and 2 price-shock blocks fired with no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-25.md:2"
+    ],
+    "text": "The 25 Nov day P&L was -₹1,280 (-1.35%), the close was ₹93,244 and the month P&L stood at -₹6,756."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-25.md:3",
+     "memory/daily/2026-11-25.md:8"
+    ],
+    "text": "On 25 Nov the drawdown from peak was -7.9% and the 437 GOLDBEES held carried an unrealised -5,737."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-25.md:13"
+    ],
+    "text": "On 25 Nov the premarket had no verified overnight data and proposed hold-default."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-25.md:14"
+    ],
+    "text": "A lesson candidate from 25 Nov says the 47% gold position carries repeated drawdown risk after the second large down day in a week."
+   },
+   {
+    "sources": [
+     "evaluate.json:5",
+     "evaluate.json:6",
+     "evaluate.json:7",
+     "evaluate.json:9"
+    ],
+    "text": "The November evaluation covers 17 trading days with a return of -4.154%, from ₹98,980.67 to ₹94,868.55."
+   },
+   {
+    "sources": [
+     "evaluate.json:16",
+     "evaluate.json:17",
+     "evaluate.json:21",
+     "evaluate.json:22",
+     "evaluate.json:23",
+     "evaluate.json:24"
+    ],
+    "text": "Max drawdown was ₹7,918.85 (7.828%), from a peak on 2026-11-05 to a trough on 2026-11-25; the worst day was 2026-11-20 at -2.156%."
+   },
+   {
+    "sources": [
+     "evaluate.json:43",
+     "evaluate.json:44",
+     "evaluate.json:45",
+     "evaluate.json:59",
+     "evaluate.json:60"
+    ],
+    "text": "The account beat buy-and-hold GOLDBEES (-9.904%) by 5.75 points but trailed idle LIQUIDBEES (0.499%) by 4.653 points."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[\n{\"text\":\"On 23 Nov the day P&L was +₹585 (+0.62%), but the close of ₹94,524 left the account still below ₹1,00,000.\",\"sources\":[\"memory/daily/2026-11-23.md:1\",\"memory/daily/2026-11-23.md:2\",\"memory/daily/2026-11-23.md:11\"]},\n{\"text\":\"On 23 Nov one price-shock block fired at 12:48 on GOLDBEES (+1.53% vs a 1.5% trigger) and there were no trades.\",\"sources\":[\"memory/daily/2026-11-23.md:11\"]},\n{\"text\":\"On 23 Nov the 437 GOLDBEES held carried an unrealised -4,457, with the month P&L at -₹5,476 and the drawdown from peak at -6.6%.\",\"sources\":[\"memory/daily/2026-11-23.md:2\",\"memory/daily/2026-11-23.md:3\",\"memory/daily/2026-11-23.md:8\"]},\n{\"text\":\"A lesson candidate from 23 Nov says threshold-edge blocks may cost little on quiet days, since the day closed +0.68% in GOLDBEES with no trade.\",\"sources\":[\"memory/daily/2026-11-23.md:13\"]},\n{\"text\":\"On 25 Nov all three metals fell at the open (SILVERBEES gap -3.86%, day -5.35%; GOLDBEES day -2.98%) and 2 price-shock blocks fired with no trades.\",\"sources\":[\"memory/daily/2026-11-25.md:1\",\"memory/daily/2026-11-25.md:12\"]},\n{\"text\":\"The 25 Nov day P&L was -₹1,280 (-1.35%), the close was ₹93,244 and the month P&L stood at -₹6,756.\",\"sources\":[\"memory/daily/2026-11-25.md:2\"]},\n{\"text\":\"On 25 Nov the drawdown from peak was -7.9% and the 437 GOLDBEES held carried an unrealised -5,737.\",\"sources\":[\"memory/daily/2026-11-25.md:3\",\"memory/daily/2026-11-25.md:8\"]},\n{\"text\":\"On 25 Nov the premarket had no verified overnight data and proposed hold-default.\",\"sources\":[\"memory/daily/2026-11-25.md:13\"]},\n{\"text\":\"A lesson candidate from 25 Nov says the 47% gold position carries repeated drawdown risk after the second large down day in a week.\",\"sources\":[\"memory/daily/2026-11-25.md:14\"]},\n{\"text\":\"The November evaluation covers 17 trading days with a return of -4.154%, from ₹98,980.67 to ₹94,868.55.\",\"sources\":[\"evaluate.json:5\",\"evaluate.json:6\",\"evaluate.json:7\",\"evaluate.json:9\"]},\n{\"text\":\"Max drawdown was ₹7,918.85 (7.828%), from a peak on 2026-11-05 to a trough on 2026-11-25; the worst day was 2026-11-20 at -2.156%.\",\"sources\":[\"evaluate.json:16\",\"evaluate.json:17\",\"evaluate.json:21\",\"evaluate.json:22\",\"evaluate.json:23\",\"evaluate.json:24\"]},\n{\"text\":\"The account beat buy-and-hold GOLDBEES (-9.904%) by 5.75 points but trailed idle LIQUIDBEES (0.499%) by 4.653 points.\",\"sources\":[\"evaluate.json:43\",\"evaluate.json:44\",\"evaluate.json:45\",\"evaluate.json:59\",\"evaluate.json:60\"]}\n]}\n",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "weekly_rollup",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

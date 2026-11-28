@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/28",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "file": "reports/weekly/2026-W46-proposals.md",
+  "line": "Weekly proposals file for 2026-W46: no rule-change proposals this week."
+ },
+ "raw_text": "{\"file\": \"reports/weekly/2026-W46-proposals.md\", \"line\": \"Weekly proposals file for 2026-W46: no rule-change proposals this week.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

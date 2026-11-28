@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/20",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "file": "memory/weekly/2026-W43.md",
+  "line": "Week 43 review: -1.07% against GOLDBEES -3.59%; 423 GOLDBEES bought 21 Oct then stopped out for a -₹1,166 loss."
+ },
+ "raw_text": "{\"file\": \"memory/weekly/2026-W43.md\", \"line\": \"Week 43 review: -1.07% against GOLDBEES -3.59%; 423 GOLDBEES bought 21 Oct then stopped out for a -₹1,166 loss.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "report_paragraph/25",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "paragraph": "Big red day. Portfolio closed at ₹93,938, down ₹2,070, with no trades. Value is ₹18,938 above the ₹75,000 account stop and 7.2% below its peak, with brake level 0."
+ },
+ "raw_text": "{\"paragraph\": \"Big red day. Portfolio closed at ₹93,938, down ₹2,070, with no trades. Value is ₹18,938 above the ₹75,000 account stop and 7.2% below its peak, with brake level 0.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "report_paragraph",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

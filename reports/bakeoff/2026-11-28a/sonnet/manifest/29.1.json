@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/29",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "file": "reports/weekly/2026-W47-proposals.md",
+  "line": "2026-W47 proposal to cut strategy.min_invested from 0.50 to 0.25, citing the loss on the 437 GOLDBEES floor."
+ },
+ "raw_text": "{\"file\": \"reports/weekly/2026-W47-proposals.md\", \"line\": \"2026-W47 proposal to cut strategy.min_invested from 0.50 to 0.25, citing the loss on the 437 GOLDBEES floor.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

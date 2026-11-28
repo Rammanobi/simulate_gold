@@ -1,0 +1,111 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "weekly_rollup/28",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "lines": [
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:1",
+     "memory/daily/2026-11-18.md:2",
+     "memory/daily/2026-11-18.md:12"
+    ],
+    "text": "On 18 Nov all three ETFs gapped down and closed lower, with price-shock blocks at 09:15, 09:23 and 13:31 and a day P&L of -₹904 (-0.93%)."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:2",
+     "memory/daily/2026-11-18.md:3",
+     "memory/daily/2026-11-18.md:8"
+    ],
+    "text": "By 18 Nov the month P&L was -₹3,293 and the drawdown from peak -4.4%, with the 437 GOLDBEES held carrying an unrealised -2,273."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-18.md:14"
+    ],
+    "text": "A lesson candidate from 18 Nov notes that a SILVERBEES fast-lane request at 09:23 (-2.78% vs a 2.7% trigger) did not fire while GOLDBEES at -1.79% did."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:1",
+     "memory/daily/2026-11-20.md:12"
+    ],
+    "text": "On 20 Nov GOLDBEES gapped -5.01% and SILVERBEES -6.69% at the 09:15 open, and price-shock blocks fired 7 times with no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:2",
+     "memory/daily/2026-11-20.md:3",
+     "memory/daily/2026-11-20.md:8"
+    ],
+    "text": "The 20 Nov day P&L was -₹2,070 (-2.16%), with an unrealised -5,042 on the 437 GOLDBEES held and a drawdown from peak of -7.2%."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-20.md:13"
+    ],
+    "text": "On 20 Nov the fast-lane stop tighten to 101.0 was held because all 437 units were already held, and a -5% gold gap with no confirmed news gave no sell."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:1",
+     "memory/daily/2026-11-23.md:2",
+     "memory/daily/2026-11-23.md:11"
+    ],
+    "text": "On 23 Nov the day P&L was +₹585 (+0.62%), but the account was still below ₹1,00,000 at the close of ₹94,524."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:11"
+    ],
+    "text": "On 23 Nov one price-shock block fired at 12:48 on GOLDBEES (+1.53% vs a 1.5% trigger) and there were no trades."
+   },
+   {
+    "sources": [
+     "memory/daily/2026-11-23.md:13"
+    ],
+    "text": "A lesson candidate from 23 Nov says threshold-edge blocks may cost little on quiet days."
+   },
+   {
+    "sources": [
+     "evaluate.json:5",
+     "evaluate.json:6",
+     "evaluate.json:7",
+     "evaluate.json:9"
+    ],
+    "text": "The November evaluation covers 17 trading days with a return of -4.154%, from ₹98,980.67 to ₹94,868.55."
+   },
+   {
+    "sources": [
+     "evaluate.json:18",
+     "evaluate.json:21"
+    ],
+    "text": "The worst day was -₹2,070.34 and max drawdown was ₹7,918.85."
+   },
+   {
+    "sources": [
+     "evaluate.json:43",
+     "evaluate.json:44",
+     "evaluate.json:45",
+     "evaluate.json:59",
+     "evaluate.json:60"
+    ],
+    "text": "The account beat buy-and-hold GOLDBEES (-9.904%) by 5.75 points but trailed idle LIQUIDBEES (0.499%) by 4.653 points."
+   }
+  ]
+ },
+ "raw_text": "{\"lines\":[\n{\"text\":\"On 18 Nov all three ETFs gapped down and closed lower, with price-shock blocks at 09:15, 09:23 and 13:31 and a day P&L of -₹904 (-0.93%).\",\"sources\":[\"memory/daily/2026-11-18.md:1\",\"memory/daily/2026-11-18.md:2\",\"memory/daily/2026-11-18.md:12\"]},\n{\"text\":\"By 18 Nov the month P&L was -₹3,293 and the drawdown from peak -4.4%, with the 437 GOLDBEES held carrying an unrealised -2,273.\",\"sources\":[\"memory/daily/2026-11-18.md:2\",\"memory/daily/2026-11-18.md:3\",\"memory/daily/2026-11-18.md:8\"]},\n{\"text\":\"A lesson candidate from 18 Nov notes that a SILVERBEES fast-lane request at 09:23 (-2.78% vs a 2.7% trigger) did not fire while GOLDBEES at -1.79% did.\",\"sources\":[\"memory/daily/2026-11-18.md:14\"]},\n{\"text\":\"On 20 Nov GOLDBEES gapped -5.01% and SILVERBEES -6.69% at the 09:15 open, and price-shock blocks fired 7 times with no trades.\",\"sources\":[\"memory/daily/2026-11-20.md:1\",\"memory/daily/2026-11-20.md:12\"]},\n{\"text\":\"The 20 Nov day P&L was -₹2,070 (-2.16%), with an unrealised -5,042 on the 437 GOLDBEES held and a drawdown from peak of -7.2%.\",\"sources\":[\"memory/daily/2026-11-20.md:2\",\"memory/daily/2026-11-20.md:3\",\"memory/daily/2026-11-20.md:8\"]},\n{\"text\":\"On 20 Nov the fast-lane stop tighten to 101.0 was held because all 437 units were already held, and a -5% gold gap with no confirmed news gave no sell.\",\"sources\":[\"memory/daily/2026-11-20.md:13\"]},\n{\"text\":\"On 23 Nov the day P&L was +₹585 (+0.62%), but the account was still below ₹1,00,000 at the close of ₹94,524.\",\"sources\":[\"memory/daily/2026-11-23.md:1\",\"memory/daily/2026-11-23.md:2\",\"memory/daily/2026-11-23.md:11\"]},\n{\"text\":\"On 23 Nov one price-shock block fired at 12:48 on GOLDBEES (+1.53% vs a 1.5% trigger) and there were no trades.\",\"sources\":[\"memory/daily/2026-11-23.md:11\"]},\n{\"text\":\"A lesson candidate from 23 Nov says threshold-edge blocks may cost little on quiet days.\",\"sources\":[\"memory/daily/2026-11-23.md:13\"]},\n{\"text\":\"The November evaluation covers 17 trading days with a return of -4.154%, from ₹98,980.67 to ₹94,868.55.\",\"sources\":[\"evaluate.json:5\",\"evaluate.json:6\",\"evaluate.json:7\",\"evaluate.json:9\"]},\n{\"text\":\"The worst day was -₹2,070.34 and max drawdown was ₹7,918.85.\",\"sources\":[\"evaluate.json:18\",\"evaluate.json:21\"]},\n{\"text\":\"The account beat buy-and-hold GOLDBEES (-9.904%) by 5.75 points but trailed idle LIQUIDBEES (0.499%) by 4.653 points.\",\"sources\":[\"evaluate.json:43\",\"evaluate.json:44\",\"evaluate.json:45\",\"evaluate.json:59\",\"evaluate.json:60\"]}\n]}\n",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "weekly_rollup",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

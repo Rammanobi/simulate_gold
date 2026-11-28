@@ -1,0 +1,21 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "report_paragraph/08",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "paragraph": "Small green day. Portfolio closed at ₹99,740, up ₹93, with no trades. Value is ₹24,740 above the ₹75,000 account stop and 0.4% below its peak, with brake level 0."
+ },
+ "raw_text": "{\"paragraph\": \"Small green day. Portfolio closed at ₹99,740, up ₹93, with no trades. Value is ₹24,740 above the ₹75,000 account stop and 0.4% below its peak, with brake level 0.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "report_paragraph",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

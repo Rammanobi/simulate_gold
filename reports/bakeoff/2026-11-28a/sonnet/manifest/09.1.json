@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/09",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "file": "memory/daily/2026-10-30.md",
+  "line": "Daily note: opening gaps tripped price-shock blocks, book stayed cash on a gold -1.73% day, one lesson candidate."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-10-30.md\", \"line\": \"Daily note: opening gaps tripped price-shock blocks, book stayed cash on a gold -1.73% day, one lesson candidate.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

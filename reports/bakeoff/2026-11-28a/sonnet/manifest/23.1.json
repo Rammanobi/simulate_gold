@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/23",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "file": "memory/weekly/2026-W46.md",
+  "line": "Week 46 review: -1.85% against GOLDBEES -3.67%; 437 GOLDBEES held, 12 Nov data gap flagged."
+ },
+ "raw_text": "{\"file\": \"memory/weekly/2026-W46.md\", \"line\": \"Week 46 review: -1.85% against GOLDBEES -3.67%; 437 GOLDBEES held, 12 Nov data gap flagged.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/18",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "file": "memory/daily/2026-11-25.md",
+  "line": "Daily note: day P&L -1,280 as all three metals fell, 2 shock blocks, 437 GOLDBEES held, one lesson candidate."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-11-25.md\", \"line\": \"Daily note: day P&L -1,280 as all three metals fell, 2 shock blocks, 437 GOLDBEES held, one lesson candidate.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

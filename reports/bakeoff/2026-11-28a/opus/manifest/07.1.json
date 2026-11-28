@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/07",
+ "latency_ms": null,
+ "model": "claude-opus-5-5",
+ "output": {
+  "file": "memory/daily/2026-10-26.md",
+  "line": "Daily note for 2026-10-26: flat at ₹98,981 in all cash, no trades; news and safe-mode pauses blocked buys all day."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-10-26.md\", \"line\": \"Daily note for 2026-10-26: flat at ₹98,981 in all cash, no trades; news and safe-mode pauses blocked buys all day.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "opus",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

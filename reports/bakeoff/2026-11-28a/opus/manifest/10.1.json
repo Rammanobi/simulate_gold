@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/10",
+ "latency_ms": null,
+ "model": "claude-opus-5-5",
+ "output": {
+  "file": "memory/daily/2026-11-02.md",
+  "line": "Daily note for 2026-11-02: floor-retry buy of 437 GOLDBEES after a gap-down shock block; day P&L -238, close ₹98,743."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-11-02.md\", \"line\": \"Daily note for 2026-11-02: floor-retry buy of 437 GOLDBEES after a gap-down shock block; day P&L -238, close ₹98,743.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "opus",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

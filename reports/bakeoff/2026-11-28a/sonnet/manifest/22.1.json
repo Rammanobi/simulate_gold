@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/22",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "file": "memory/weekly/2026-W45.md",
+  "line": "Week 45 review: +1.36% against GOLDBEES +0.84%; 437 GOLDBEES bought on 2 Nov, 11 price-shock blocks."
+ },
+ "raw_text": "{\"file\": \"memory/weekly/2026-W45.md\", \"line\": \"Week 45 review: +1.36% against GOLDBEES +0.84%; 437 GOLDBEES bought on 2 Nov, 11 price-shock blocks.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

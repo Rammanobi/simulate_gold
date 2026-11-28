@@ -1,0 +1,21 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "report_paragraph/04",
+ "latency_ms": null,
+ "model": "claude-opus-5-5",
+ "output": {
+  "paragraph": "On 2026-10-16 the portfolio closed at ₹1,00,051.79, up ₹17.27, a small green day with no trades. The floor of ₹99,500 is ₹552 away."
+ },
+ "raw_text": "{\"paragraph\": \"On 2026-10-16 the portfolio closed at ₹1,00,051.79, up ₹17.27, a small green day with no trades. The floor of ₹99,500 is ₹552 away.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "opus",
+ "task": "report_paragraph",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

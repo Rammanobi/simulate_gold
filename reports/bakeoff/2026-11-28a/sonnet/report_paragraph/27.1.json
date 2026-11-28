@@ -1,0 +1,21 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "report_paragraph/27",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "paragraph": "NSE was closed for Guru Nanak Jayanti. No trades were made and the system did nothing. Portfolio stayed at ₹94,524."
+ },
+ "raw_text": "{\"paragraph\": \"NSE was closed for Guru Nanak Jayanti. No trades were made and the system did nothing. Portfolio stayed at ₹94,524.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "report_paragraph",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

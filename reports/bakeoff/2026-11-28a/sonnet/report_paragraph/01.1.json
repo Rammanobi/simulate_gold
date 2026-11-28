@@ -1,0 +1,21 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "report_paragraph/01",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "paragraph": "Flat day. Portfolio closed at ₹1,00,000 with no change in value and no trades. The floor is ₹500 away."
+ },
+ "raw_text": "{\"paragraph\": \"Flat day. Portfolio closed at ₹1,00,000 with no change in value and no trades. The floor is ₹500 away.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "report_paragraph",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

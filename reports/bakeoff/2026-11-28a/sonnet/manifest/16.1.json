@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/16",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "file": "memory/daily/2026-11-18.md",
+  "line": "Daily note: day P&L -904, third red day, 3 shock blocks, 437 GOLDBEES held, one lesson candidate on borderline triggers."
+ },
+ "raw_text": "{\"file\": \"memory/daily/2026-11-18.md\", \"line\": \"Daily note: day P&L -904, third red day, 3 shock blocks, 437 GOLDBEES held, one lesson candidate on borderline triggers.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "report_paragraph/28",
+ "latency_ms": null,
+ "model": "claude-opus-5-5",
+ "output": {
+  "paragraph": "On 2026-11-25 the portfolio closed at ₹93,243.73, down ₹1,279.77, a solid red day with no trades. Value is ₹18,244 above the ₹75,000 account stop and 7.9% below its peak, with the brake at level 0."
+ },
+ "raw_text": "{\"paragraph\": \"On 2026-11-25 the portfolio closed at ₹93,243.73, down ₹1,279.77, a solid red day with no trades. Value is ₹18,244 above the ₹75,000 account stop and 7.9% below its peak, with the brake at level 0.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "opus",
+ "task": "report_paragraph",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

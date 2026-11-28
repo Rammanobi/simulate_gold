@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/25",
+ "latency_ms": null,
+ "model": "claude-opus-5-5",
+ "output": {
+  "file": "reports/weekly/2026-W42-proposals.md",
+  "line": "Rule-change proposals for 2026-W42: no proposals this week."
+ },
+ "raw_text": "{\"file\": \"reports/weekly/2026-W42-proposals.md\", \"line\": \"Rule-change proposals for 2026-W42: no proposals this week.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "opus",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

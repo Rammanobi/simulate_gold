@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/21",
+ "latency_ms": null,
+ "model": "claude-sonnet-5-5",
+ "output": {
+  "file": "memory/weekly/2026-W44.md",
+  "line": "Week 44 review: 0.00% holding all cash against GOLDBEES -0.69%; 42 blocks, no trades."
+ },
+ "raw_text": "{\"file\": \"memory/weekly/2026-W44.md\", \"line\": \"Week 44 review: 0.00% holding all cash against GOLDBEES -0.69%; 42 blocks, no trades.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "sonnet",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "cost_usd": null,
+ "error": null,
+ "finish_reason": null,
+ "input_id": "manifest/22",
+ "latency_ms": null,
+ "model": "claude-opus-5-5",
+ "output": {
+  "file": "memory/weekly/2026-W45.md",
+  "line": "Weekly note for 2026-W45: account +1.36% to ₹1,00,328.32, beating GOLDBEES buy-and-hold; one 437 GOLDBEES floor buy."
+ },
+ "raw_text": "{\"file\": \"memory/weekly/2026-W45.md\", \"line\": \"Weekly note for 2026-W45: account +1.36% to ₹1,00,328.32, beating GOLDBEES buy-and-hold; one 437 GOLDBEES floor buy.\"}",
+ "run": 1,
+ "run_id": "2026-11-28a",
+ "schema": 1,
+ "side": "opus",
+ "task": "manifest",
+ "usage": {
+  "completion_tokens": null,
+  "prompt_tokens": null
+ }
+}
