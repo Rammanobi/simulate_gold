@@ -1,20 +1,20 @@
 {
- "date": "2026-11-20",
+ "date": "2026-11-30",
  "market": [
   {
-   "name": "GOLDBEES (19 Nov close)",
+   "name": "GOLDBEES (30 Nov close)",
    "move_pct": -1.43,
-   "note": "Overnight COMEX data n/a"
+   "note": "Global COMEX, DXY and USD/INR data n/a (not fetched)"
   },
   {
-   "name": "SILVERBEES (19 Nov close)",
-   "move_pct": -1.82,
-   "note": "Overnight COMEX data n/a"
+   "name": "SILVERBEES (30 Nov close)",
+   "move_pct": -2.06,
+   "note": "Overnight COMEX silver n/a"
   },
   {
-   "name": "HINDCOPPER (19 Nov close)",
-   "move_pct": 1.59,
-   "note": "Results out 11 Nov; no overnight copper data"
+   "name": "HINDCOPPER (30 Nov close)",
+   "move_pct": -0.36,
+   "note": "Overnight copper data n/a"
   }
  ]
 }
