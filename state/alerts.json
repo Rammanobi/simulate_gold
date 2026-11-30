@@ -183,9 +183,10 @@
    "issue": null,
    "issue_url": "",
    "last_seen": 1796028442.9127753,
+   "resolved_at": 1796038145.0182784,
    "resolved_emailed": false,
    "severity": "medium",
-   "status": "open",
+   "status": "resolved",
    "step": "guidance_stale"
   },
   "watchdog|routines_silent|": {
@@ -203,9 +204,10 @@
    "issue": null,
    "issue_url": "",
    "last_seen": 1796028442.9127753,
+   "resolved_at": 1796038145.0194278,
    "resolved_emailed": false,
    "severity": "high",
-   "status": "open",
+   "status": "resolved",
    "step": "routines_silent"
   },
   "watchdog|ticks_missing|": {
@@ -265,9 +267,10 @@
    "issue": null,
    "issue_url": "",
    "last_seen": 1796028442.9127753,
+   "resolved_at": 1796038145.0204554,
    "resolved_emailed": false,
    "severity": "medium",
-   "status": "open",
+   "status": "resolved",
    "step": "watchdog_stale"
   }
  },
