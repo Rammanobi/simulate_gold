@@ -1,6 +1,6 @@
 {
- "for_date": "2026-12-01",
- "written": "2026-12-01T08:51:49+05:30",
+ "for_date": "2026-12-02",
+ "written": "2026-12-02T08:51:20+05:30",
  "by": "premarket",
  "phase": "provisional",
  "weights": "default",
@@ -20,10 +20,10 @@
   "HINDCOPPER": 0.0
  },
  "prices_at_update": {
-  "GOLDBEES": 102.3,
-  "SILVERBEES": 144.45,
-  "HINDCOPPER": 417.0
+  "GOLDBEES": 102.6,
+  "SILVERBEES": 145.45,
+  "HINDCOPPER": 415.55
  },
  "budget": "THRIFT",
- "note": "no verified overnight data (1 search, none for 1 Dec); all three metals DOWN, RBI+JOBS 4 Dec; default 100/0/0"
+ "note": "no verified overnight data (1 search, none for 2 Dec); all three metals DOWN, RBI+JOBS 4 Dec, FOMC 9 Dec; default 100/0/0"
 }
