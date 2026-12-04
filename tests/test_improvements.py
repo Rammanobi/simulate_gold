@@ -313,7 +313,7 @@ def playbook(name):
 
 
 def test_hourly_is_one_afternoon_check_and_premarket_runs_on_sonnet():
-    h, pm, fl = playbook("hourly"), playbook("premarket"), playbook("fastlane")
+    h, pm, fl = playbook("hourly"), playbook("premarket") + playbook("premarket_v3"), playbook("fastlane")   # entry + v3 body
     assert "14:40" in h and "once a day" in h.lower()
     assert "Sonnet" in pm and "Opus subagent" not in pm
     assert "held" in fl.lower() and "price shock" in fl.lower()
