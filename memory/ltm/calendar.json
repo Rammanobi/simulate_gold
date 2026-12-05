@@ -1,51 +1,6 @@
 {
- "updated": "2026-11-14T09:52:20+05:30",
+ "updated": "2026-12-05T09:51:49+05:30",
  "events": [
-  {
-   "date": "2026-11-09",
-   "type": "CPI",
-   "metals": [
-    "GOLD",
-    "SILVER"
-   ],
-   "impact": 3,
-   "confirmed": true,
-   "added": "2026-11-06",
-   "by": "premarket",
-   "time": "19:00",
-   "expect": "US Oct CPI Tue 10 Nov 08:30 ET; NSE shut 10 Nov",
-   "source": "bls.gov"
-  },
-  {
-   "date": "2026-11-10",
-   "type": "NSE_HOLIDAY",
-   "metals": [
-    "GOLD",
-    "SILVER",
-    "COPPER"
-   ],
-   "impact": 1,
-   "expect": "NSE closed",
-   "source": "nse",
-   "confirmed": true,
-   "by": "code",
-   "added": "2026-10-19"
-  },
-  {
-   "date": "2026-11-24",
-   "type": "NSE_HOLIDAY",
-   "metals": [
-    "GOLD",
-    "SILVER",
-    "COPPER"
-   ],
-   "impact": 1,
-   "expect": "NSE closed",
-   "source": "nse",
-   "confirmed": true,
-   "by": "code",
-   "added": "2026-10-19"
-  },
   {
    "date": "2026-11-30",
    "type": "MONTH_END",
@@ -151,6 +106,50 @@
    "confirmed": true,
    "by": "code",
    "added": "2026-11-06"
+  },
+  {
+   "date": "2027-01-13",
+   "type": "CPI",
+   "metals": [
+    "GOLD",
+    "SILVER"
+   ],
+   "impact": 3,
+   "confirmed": true,
+   "added": "2026-12-05",
+   "by": "weekly",
+   "time": "19:00",
+   "expect": "December CPI, 08:30 ET",
+   "source": "bls.gov"
+  },
+  {
+   "date": "2027-01-27",
+   "type": "FOMC",
+   "metals": [
+    "GOLD",
+    "SILVER"
+   ],
+   "impact": 3,
+   "confirmed": true,
+   "added": "2026-12-05",
+   "by": "weekly",
+   "expect": "FOMC 26-27 Jan; decision 14:00 ET = 00:30 IST 28 Jan",
+   "source": "federalreserve.gov"
+  },
+  {
+   "date": "2027-01-29",
+   "type": "MONTH_END",
+   "metals": [
+    "GOLD",
+    "SILVER",
+    "COPPER"
+   ],
+   "impact": 2,
+   "expect": "last trading day of the month; green month-end matters",
+   "source": "nse",
+   "confirmed": true,
+   "by": "code",
+   "added": "2026-12-05"
   }
  ]
 }
