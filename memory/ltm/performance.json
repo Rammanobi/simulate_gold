@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T09:51:06+05:30",
+ "updated": "2026-12-07T15:45:54+05:30",
  "months": [
   {
    "month": "2026-10",
@@ -7,13 +7,13 @@
    "end": 98980.67,
    "pct": -1.019,
    "green": false,
-   "bh_goldbees_pct": -3.963,
-   "bh_gold_silver_pct": -9.303,
+   "bh_goldbees_pct": null,
+   "bh_gold_silver_pct": null,
    "liquidbees_pct": null,
-   "excess_vs_goldbees": 2.927,
+   "excess_vs_goldbees": null,
    "max_dd_rs": 1122.94,
-   "trades": 2,
-   "win_rate": 0.0,
+   "trades": 0,
+   "win_rate": null,
    "costs": 46.52,
    "by_alignment": {},
    "core_pnl": null,
@@ -25,10 +25,10 @@
    "end": 94257.06,
    "pct": -4.772,
    "green": false,
-   "bh_goldbees_pct": -11.121,
-   "bh_gold_silver_pct": -13.889,
+   "bh_goldbees_pct": -9.123,
+   "bh_gold_silver_pct": -12.428,
    "liquidbees_pct": null,
-   "excess_vs_goldbees": 6.349,
+   "excess_vs_goldbees": 4.58,
    "max_dd_rs": 7918.85,
    "trades": 1,
    "win_rate": null,
@@ -40,13 +40,13 @@
   {
    "month": "2026-12",
    "start": 94257.06,
-   "end": 94353.15,
-   "pct": 0.102,
+   "end": 95873.15,
+   "pct": 1.715,
    "green": false,
-   "bh_goldbees_pct": 0.215,
-   "bh_gold_silver_pct": -0.36,
+   "bh_goldbees_pct": 3.617,
+   "bh_gold_silver_pct": 3.792,
    "liquidbees_pct": null,
-   "excess_vs_goldbees": -0.113,
+   "excess_vs_goldbees": -1.902,
    "max_dd_rs": 642.07,
    "trades": 0,
    "win_rate": null,
@@ -58,10 +58,10 @@
  ],
  "trial": {
   "start": 100000.0,
-  "end": 94353.15,
-  "pct": -5.647,
+  "end": 95873.15,
+  "pct": -4.127,
   "green": false,
-  "bh_goldbees_pct": -14.46
+  "bh_goldbees_pct": -5.836
  },
  "desk_brier": {
   "synthesis": {

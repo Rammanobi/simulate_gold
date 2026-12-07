@@ -1,0 +1,57 @@
+METALS DAYBOOK · Mon 7 Dec · close
+
+Total value ₹95,873
+Overall loss ↓ −₹4,127 (−4.13%)   |   Today's gain ↑ +₹1,520 (+1.61%)
+Invested ₹49,406   Cash ₹49,574   Booked ↓ −₹1,166
+open −₹3,108 + booked −₹1,166 + interest +₹147 = overall −₹4,127
+Gold 48% · Cash 52%
+GOLDBEES 437 × ₹113.00: ↓ −₹3,108 (−6.29%) · LTP ₹106.00 ↑ +3.35% today
+  437 shares × ₹106.00 = ₹46,322 · ₹46,299 after selling cost
+Cash ₹49,574 (idle, earns nothing)
+
+WHY CASH? TREND CHECK 15:10
+GOLDBEES OFF ₹106.17 / ₹122.46 · needs +15.3% · if ON alone 55% · now 48% / target 50%
+SILVERBEES OFF ₹150.53 / ₹225.00 · needs +49.5% · if ON alone 33% · now 0% / target 0%
+HINDCOPPER OFF ₹408.00 / ₹521.70 · needs +27.9% · if ON alone 35% · now 0% / target 0%
+Rules: min 50% in gold · gold if ON = min(1, 0.14/σ60) · silver cap 70% · copper cap 35% · trades only if gap > 5 pts
+Gold is held at the 50% floor; silver and copper wait for a 55-day breakout.
+
+TODAY: 0 buys · 0 sells · 2 blocked
+09:15  blocked GOLDBEES · price shock +2.73%
+09:15  blocked SILVERBEES · price shock +4.15%
+15:10  No trades · check kept gold at 50%
+
+YOU VS GOLD · since 2 Nov: 2.1 pts ahead
+You ↓ −4.1%   Gold B&H ↓ −6.2%
+
+DEFAULT VS AI VS ENGINE TARGET · phase shadow
+          Default   AI   Engine target
+Gold         100%      –           50%
+Silver         0%      –            0%
+Copper         0%      –            0%
+AI proposal: none (default kept)
+Clamp changed: turnover_limit Gold 100→48%; provisional ALL; ramp_in ALL
+
+PAPER TWINS · since 2026-11-23 · as of 2026-12-07 (value, return, max drawdown)
+Real book  ₹95,971  +1.5%  −1.3%
+Always-invested default  ₹97,754  +3.3%  −0.9%
+Gold+NIFTY sink  ₹96,410  +1.9%  −0.6%
+No silver rule  ₹97,519  +3.1%  −0.8%
+Gold–silver ratio tilt  ₹97,677  +3.3%  −0.8%
+Buy&hold gold  ₹97,394  +3.0%  −2.8%
+Buy&hold gold+NIFTY  ₹96,870  +2.4%  −0.9%
+
+SAFETY · now ₹95,873 · peak ₹1,01,198
+₹20,873 above stop · 5.3% under peak · brake 0
+
+Gold ₹106.00 ↑ +3.35% today   Silver ₹150.18 ↑ +4.99% today   Copper ₹407.20 ↑ +0.51% today
+No further events listed
+
+INDIA PRICE GAP · over India parity (world price in rupees plus 6% duty); alert band 8%; information only, not a trade signal; estimate (US vs NSE close timing can move it 2–4 pts), cause not verified
+Gold +7.3% · 20d median +8.8% · z −0.4
+Silver +5.6% · 20d median +9.6% · z −1.1
+
+Open dashboard: https://claude.ai/artifact/1YVZ1m6rDxCwccPzQtCz73#2026-12-07
+Open in Daybook Inbox: accept or reject: https://claude.ai/artifact/23b6gaJRa2bT4wNyQCKMvh#daily-2026-12-07
+
+Paper trading · no real money · engine 364 checks · thrift
