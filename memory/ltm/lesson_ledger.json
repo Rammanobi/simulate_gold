@@ -145,6 +145,20 @@
     }
    ],
    "contradict": []
+  },
+  {
+   "id": "50451552",
+   "text": "Opening gaps of +3.3% GOLDBEES and +4.8% SILVERBEES on 8 Dec triggered 09:15 price-shock buy blocks while the book held 48% gold and 0% silver",
+   "status": "candidate",
+   "first_seen": "2026-12-08",
+   "source": "daily",
+   "support": [
+    {
+     "date": "2026-12-08",
+     "text": "BLOCK GOLDBEES @105.93 and SILVERBEES @149.94 at 09:15; 0 buys, day P&L -166"
+    }
+   ],
+   "contradict": []
   }
  ]
 }
