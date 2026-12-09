@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-09T12:16:58+05:30",
+ "last_run": "2026-12-09T14:16:25+05:30",
  "results": [
   {
    "check": "holiday_calendar_missing",
@@ -11,13 +11,19 @@
    "check": "routines_silent",
    "severity": "high",
    "category": "routines_silent",
-   "detail": "guidance.json was last written 22.0 h ago (limit 3 h): the Claude routines are not running (usage limit or credits?)"
+   "detail": "guidance.json was last written 24.0 h ago (limit 3 h): the Claude routines are not running (usage limit or credits?)"
+  },
+  {
+   "check": "watchdog_stale",
+   "severity": "medium",
+   "category": "watchdog_stale",
+   "detail": "the last healthcheck ran 119 min ago (limit 75)"
   },
   {
    "check": "guidance_stale",
    "severity": "medium",
    "category": "stale_guidance",
-   "detail": "guidance is 22.0 h old (limit 3 h)"
+   "detail": "guidance is 24.0 h old (limit 3 h)"
   }
  ],
  "all_green": false
