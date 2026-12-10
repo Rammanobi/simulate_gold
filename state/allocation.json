@@ -1,6 +1,6 @@
 {
- "for_date": "2026-12-09",
- "written": "2026-12-09T08:51:04+05:30",
+ "for_date": "2026-12-10",
+ "written": "2026-12-10T08:50:58+05:30",
  "by": "premarket",
  "phase": "provisional",
  "weights": "default",
@@ -20,10 +20,10 @@
   "HINDCOPPER": 0.0
  },
  "prices_at_update": {
-  "GOLDBEES": 105.62,
-  "SILVERBEES": 149.49,
-  "HINDCOPPER": 404.0
+  "GOLDBEES": 105.58,
+  "SILVERBEES": 148.3,
+  "HINDCOPPER": 402.9
  },
  "budget": "THRIFT",
- "note": "THRIFT, no overnight research; FOMC decision 00:30 IST 10 Dec, CPI 10 Dec; all three metals DOWN regime; default 100/0/0"
+ "note": "THRIFT; no usable overnight data (searches returned only older dates); US CPI 10 Dec 19:00 IST, FOMC 00:30 IST; all three metals DOWN regime; default 100/0/0"
 }
