@@ -1,8 +1,8 @@
 {
- "ts": "2026-12-10T15:19:53+05:30",
+ "ts": "2026-12-10T15:25:53+05:30",
  "prices": {
-  "GOLDBEES": 105.49,
-  "SILVERBEES": 148.18,
-  "HINDCOPPER": 399.15
+  "GOLDBEES": 105.33,
+  "SILVERBEES": 148.0,
+  "HINDCOPPER": 399.0
  }
 }
