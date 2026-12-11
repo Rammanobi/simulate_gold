@@ -172,28 +172,27 @@
    "acked": false,
    "category": "stale_guidance",
    "component": "watchdog",
-   "count": 2,
+   "count": 1,
    "deferred": false,
-   "detail": "guidance is 22.0 h old (limit 3 h)",
+   "detail": "guidance is 19.2 h old (limit 3 h)",
    "emails": [],
-   "first_seen": 1796885206.4359534,
+   "first_seen": 1796961560.8510954,
    "fp": "watchdog|guidance_stale|",
    "group": "",
    "incident_id": "",
    "issue": null,
    "issue_url": "",
-   "last_seen": 1796885240.3931808,
-   "resolved_at": 1796892390.5281332,
+   "last_seen": 1796961560.8510954,
    "resolved_emailed": false,
    "severity": "medium",
-   "status": "resolved",
+   "status": "open",
    "step": "guidance_stale"
   },
   "watchdog|holiday_calendar_missing|": {
    "acked": false,
    "category": "invariant_warning",
    "component": "watchdog",
-   "count": 75,
+   "count": 76,
    "deferred": false,
    "detail": "simgold/market.py has no NSE holiday list for 2027; add the official NSE circular dates (month-end and last-3-days rules count holidays as trading days without it)",
    "emails": [],
@@ -203,7 +202,7 @@
    "incident_id": "",
    "issue": null,
    "issue_url": "",
-   "last_seen": 1796959272.7336814,
+   "last_seen": 1796961560.8510954,
    "resolved_emailed": false,
    "severity": "medium",
    "status": "open",
@@ -295,11 +294,10 @@
   }
  },
  "fires": {
-  "date": "2026-12-10",
-  "n": 2,
+  "date": "2026-12-11",
+  "n": 1,
   "ts": [
-   1796885206.4359534,
-   1796892390.2803843
+   1796961560.8510954
   ]
  },
  "last_high_fire": 1796885206.4359534,
