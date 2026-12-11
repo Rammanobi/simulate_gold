@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-10T14:16:03+05:30",
+ "updated": "2026-12-11T14:16:24+05:30",
  "bias": {
   "GOLD": "neutral",
   "SILVER": "block",
   "COPPER": "block"
  },
- "note": "GOLD[DOWNTREND]: LTM down, CPI 19:00 IST tonight, FOMC passed; neutral. SILVER[DOWNTREND]: -0.9% on day, LTM down, CPI tonight; block. COPPER[DEFENSIVE]: -1.1% on day, LTM+STM down; block.",
+ "note": "GOLD[DOWNTREND]: -1.7% on day, LTM down, CPI 19:00 IST tonight, Fed hawkish headline; neutral. SILVER[DOWNTREND]: -3.3% on day, LTM down, CPI tonight; block. COPPER[DEFENSIVE]: -0.7%, LTM down, stm down; block.",
  "prices_at_update": {
-  "GOLDBEES": 105.73,
-  "SILVERBEES": 148.26,
-  "HINDCOPPER": 398.0
+  "GOLDBEES": 103.82,
+  "SILVERBEES": 143.38,
+  "HINDCOPPER": 396.5
  },
  "alignment": {
   "GOLD": "DOWNTREND",
