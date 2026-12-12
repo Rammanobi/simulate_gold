@@ -175,10 +175,7 @@ fixed rules (it never needed Claude), but guidance goes stale and no daily repor
    (`watchdog.yml`, also run at 16:45 IST) opens, or comments on, a GitHub issue **"Claude routines not running (usage limit or
    credits?)"** (label `routines-silent`); GitHub emails you about new issues in your own repo. It closes the issue when the
    check passes again.
-2. **Guidance fallback.** `fallback.yml` runs `tools/fallback_brain.py`: DeepSeek reads `tools/context.py` (at most 25 KB, headlines
-   treated as untrusted) and returns strict JSON with a bias per metal. Invalid answers become neutral, "favour" is downgraded to
-   neutral when an event is today or tomorrow, and the result is applied only through `tools/guidance.py set` (note starts
-   "[fallback: DeepSeek]"). It cannot touch the fast lane, events, sizes or limits. The next Claude run overwrites it.
+2. **Guidance fallback: removed (29 Nov 2026).** DeepSeek no longer sets any bias. Without Claude the engine keeps its safe defaults (stale guidance counts as neutral).
 3. **Report fallback.** At 16:50 IST, if there is no Claude report, `tools/fallback_report.py` builds the normal report files with
    Python (numbers come from the logs), adds a short DeepSeek paragraph (plain text, numbers checked against the facts), commits
    them and opens/updates the issue **"Daily report <date> (fallback mode)"**. If the secrets `SMTP_HOST`, `SMTP_USER`,
