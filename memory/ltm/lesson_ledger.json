@@ -17,34 +17,6 @@
    "drop_reason": "duplicate of 1849585e (same 19 Oct HINDCOPPER fact)"
   },
   {
-   "id": "cb7201b4",
-   "text": "Bias=block on gold kept the 50% GOLDBEES floor target unfilled through news-heavy sessions; book stayed 100% cash",
-   "status": "candidate",
-   "first_seen": "2026-10-28",
-   "source": "daily",
-   "support": [
-    {
-     "date": "2026-10-28",
-     "text": "15:10 GOLDBEES floor target 50% SKIP, bias block, actual 0%"
-    }
-   ],
-   "contradict": []
-  },
-  {
-   "id": "a6d95189",
-   "text": "GOLDBEES 50% floor target at 15:10 was blocked after a -1.54% opening gap; the book stayed cash on a -1.73% gold day",
-   "status": "candidate",
-   "first_seen": "2026-10-30",
-   "source": "daily",
-   "support": [
-    {
-     "date": "2026-10-30",
-     "text": "09:15 gap block -1.54%, 15:10 floor target blocked, actual 0%"
-    }
-   ],
-   "contradict": []
-  },
-  {
    "id": "7f286bf1",
    "text": "A floor-retry buy right after a price-shock block on a -1.9% gap-down was underwater by the close; retries may wait for the gap to settle.",
    "status": "candidate",
@@ -144,7 +116,12 @@
      "text": "09:15 BLOCK GOLDBEES @103.88 gap +1.62%; close 102.52 vs prev 102.22"
     }
    ],
-   "contradict": []
+   "contradict": [
+    {
+     "date": "2026-12-07",
+     "text": "GOLDBEES 09:15 block at a +2.73% gap; close +3.35% vs prev close (gap did not fade)"
+    }
+   ]
   },
   {
    "id": "50451552",
