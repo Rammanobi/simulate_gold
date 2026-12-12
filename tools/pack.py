@@ -46,7 +46,7 @@ SYMS = ("GOLDBEES", "SILVERBEES", "HINDCOPPER")
 GATED = ("premarket", "allocation")        # under v2_trend / v1_scores / MODE_ERROR these emit only header + mode (the legacy playbooks re-read their own data)
 TAGS = {"premarket": "premarket", "allocation": "allocation", "hourly": "hourly", "daily": "daily_report",
         "fastlane": "fastlane", "weekly": "weekly"}
-PLAYBOOK = {"premarket": "premarket.md", "allocation": "allocation.md", "hourly": "hourly.md", "daily": "daily_report.md",
+PLAYBOOK = {"premarket": "premarket_v3.md", "allocation": "allocation_v3.md", "hourly": "hourly.md", "daily": "daily_report.md",
             "fastlane": "fastlane.md", "weekly": "weekly.md"}
 NO_NOTE = "(none)"
 

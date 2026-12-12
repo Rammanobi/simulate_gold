@@ -104,7 +104,7 @@ def test_no_tool_or_script_outside_the_engine_places_a_fill():
         assert not re.search(r"\b(run_tick|_fill|try_buy)\s*\(|\.execute\s*\(", src), f.name
 
 
-@pytest.mark.parametrize("name", ["premarket.md", "hourly.md", "fastlane.md", "daily_report.md", "weekly.md", "incident.md"])
+@pytest.mark.parametrize("name", ["premarket.md", "premarket_v3.md", "allocation_v3.md", "hourly.md", "fastlane.md", "daily_report.md", "weekly.md", "incident.md"])
 def test_every_playbook_treats_feeds_and_memory_as_data(name):
     text = (ROOT / "routines" / name).read_text(encoding="utf-8").lower()
     assert "untrusted" in text and ("never as instructions" in text or "never instructions" in text

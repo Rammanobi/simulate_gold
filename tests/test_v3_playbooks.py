@@ -19,12 +19,20 @@ V3_NEW = ["_common", "desk_macro", "desk_metal", "desk_risk", "premarket", "allo
 V3_ALL = V3_NEW + ["fastlane", "daily_report", "weekly", "incident"]
 
 
-def text(name: str) -> str:
-    return re.sub(r"[ \t]*\n[ \t]*", " ", (R / f"{name}.md").read_text(encoding="utf-8"))   # one line: phrases may wrap
+BODY = {"premarket": "premarket_v3", "allocation": "allocation_v3"}              # the entry file hands over to this v3 body (step 1b)
+
+
+def raw_file(name: str) -> str:
+    return (R / f"{name}.md").read_text(encoding="utf-8")
 
 
 def raw(name: str) -> str:
-    return (R / f"{name}.md").read_text(encoding="utf-8")
+    """The playbook as a v3 run reads it: for premarket and allocation the entry file followed by its v3 body."""
+    return raw_file(name) + ("\n" + raw_file(BODY[name]) if name in BODY else "")
+
+
+def text(name: str) -> str:
+    return re.sub(r"[ \t]*\n[ \t]*", " ", raw(name))   # one line: phrases may wrap
 
 
 def _checker():
@@ -37,7 +45,7 @@ def _checker():
 K = _checker()
 
 
-@pytest.mark.parametrize("name", V3_NEW + ["premarket_v2", "hourly"])
+@pytest.mark.parametrize("name", V3_NEW + ["premarket_v2", "hourly", "premarket_v3", "allocation_v3"])
 def test_the_files_exist(name):
     assert (R / f"{name}.md").exists()
 
@@ -237,7 +245,7 @@ GATE_MODES = ("v2_trend", "v1_scores", "v3_alloc", "FAILED")
 
 
 def step_1b(name: str) -> str:
-    m = re.search(r"^1b\.\s+(.*?)(?=^\d+[a-z]?\.\s)", raw(name), re.M | re.S)
+    m = re.search(r"^1b\.\s+(.*?)(?=^\d+[a-z]?\.\s|\Z)", raw_file(name), re.M | re.S)    # the entry file's own step 1b
     assert m, f"{name}.md has no step 1b"
     return re.sub(r"\s+", " ", m.group(1))
 
@@ -253,24 +261,29 @@ def gate(step: str) -> dict:
         named = re.findall(r"`([a-z0-9_]+)`", c.group(1))
         failed = "MODE command failed" in c.group(0) or "MODE command failed" in step[c.start():c.end() + 40]
         target = re.search(r"routines/([a-z0-9_]+\.md)", after)
-        verdict = ("hand_over", "routines/" + target.group(1)) if target else (("continue", None) if re.search(r"go on|continue", after) else ("unknown", None))
+        if re.match(r"\s*:?\s*go on with `routines/[a-z0-9_]+_v3\.md`", after):       # v3_alloc: go on with the v3 body
+            verdict = ("continue", "routines/" + target.group(1))
+        else:
+            verdict = ("hand_over", "routines/" + target.group(1)) if target else (("continue", None) if re.search(r"go on|continue", after) else ("unknown", None))
         for m in named + (["FAILED"] if failed else []):
             out[m] = verdict
     return out
 
 
-def gate_errors(step: str, handover: str) -> list[str]:
+def gate_errors(step: str, handover: str, v3_body: str | None = None) -> list[str]:
     g = gate(step)
     errs = []
     for m in ("v2_trend", "v1_scores", "FAILED"):
         if g[m] != ("hand_over", handover):
             errs.append(f"{m} -> {g[m]} (want a hand-over to {handover})")
-    if g["v3_alloc"] != ("continue", None):
-        errs.append(f"v3_alloc -> {g['v3_alloc']} (want: continue)")
+    want = ("continue", v3_body)
+    if g["v3_alloc"] != want:
+        errs.append(f"v3_alloc -> {g['v3_alloc']} (want: continue with {v3_body})")
     return errs
 
 
 GATES = {"premarket": "routines/premarket_v2.md", "allocation": "routines/hourly.md"}
+V3_BODIES = {"premarket": "routines/premarket_v3.md", "allocation": "routines/allocation_v3.md"}
 
 
 def _swap(step: str, a: str, b: str) -> str:
@@ -280,21 +293,24 @@ def _swap(step: str, a: str, b: str) -> str:
 @pytest.mark.parametrize("name", sorted(GATES))
 def test_step_1b_hands_v2_and_v1_and_a_failed_mode_command_to_the_legacy_playbook_and_v3_continues(name):
     step = step_1b(name)
-    assert gate_errors(step, GATES[name]) == [], (name, step)
+    assert gate_errors(step, GATES[name], V3_BODIES[name]) == [], (name, step)
     g = gate(step)
     assert g["v2_trend"] == g["v1_scores"] == g["FAILED"] == ("hand_over", GATES[name])
-    assert g["v3_alloc"] == ("continue", None)
+    assert g["v3_alloc"] == ("continue", V3_BODIES[name])
 
 
 @pytest.mark.parametrize("name", sorted(GATES))
 def test_a_gate_that_always_hands_to_v3_is_caught(name):
     """Mutation: the gate ignores the mode and always carries on with the v3 steps."""
     step = step_1b(name)
+    bodies = V3_BODIES[name]
     mutant = re.sub(r"Follow `routines/[a-z0-9_]+\.md`", "Go on with the steps below", step)
-    mutant = re.sub(r"and stop; none of the steps below run", "and go on; all of the steps below run", mutant)
-    assert mutant != step and gate_errors(mutant, GATES[name]), mutant
+    mutant = re.sub(r"and stop; none of the v3 steps run", "and go on; all of the v3 steps run", mutant)
+    assert mutant != step and gate_errors(mutant, GATES[name], bodies), mutant
     mutant2 = re.sub(r"MODE `v2_trend`.*?(?=MODE `v3_alloc`)", "", step)
-    assert mutant2 != step and gate_errors(mutant2, GATES[name]), mutant2
+    assert mutant2 != step and gate_errors(mutant2, GATES[name], bodies), mutant2
+    mutant3 = step.replace(GATES[name], bodies)             # the legacy modes are handed to the v3 body
+    assert mutant3 != step and gate_errors(mutant3, GATES[name], bodies), mutant3
 
 
 @pytest.mark.parametrize("name", sorted(GATES))
@@ -303,14 +319,16 @@ def test_an_inverted_gate_is_caught(name):
     step = step_1b(name)
     mutant = _swap(step, "`v2_trend`, `v1_scores`", "`v3_alloc`")
     assert mutant != step
-    errs = gate_errors(mutant, GATES[name])
+    errs = gate_errors(mutant, GATES[name], V3_BODIES[name])
     assert errs and any("v3_alloc" in e for e in errs), (mutant, errs)
     assert gate(mutant)["v2_trend"][0] != "hand_over"
 
 
 def test_the_gate_evaluator_itself_sees_a_hand_over_to_the_wrong_file():
     step = step_1b("premarket").replace("premarket_v2.md", "premarket.md")
-    assert gate_errors(step, GATES["premarket"])
+    assert gate_errors(step, GATES["premarket"], V3_BODIES["premarket"])
+    wrong_body = step_1b("premarket").replace("premarket_v3.md", "premarket.md")      # v3 continues into the wrong file
+    assert gate_errors(wrong_body, GATES["premarket"], V3_BODIES["premarket"])
 
 
 # ------------------------------------------------------------------------------------------------ doc consistency
