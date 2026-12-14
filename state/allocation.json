@@ -1,6 +1,6 @@
 {
- "for_date": "2026-12-11",
- "written": "2026-12-11T08:50:35+05:30",
+ "for_date": "2026-12-14",
+ "written": "2026-12-14T08:50:40+05:30",
  "by": "premarket",
  "phase": "provisional",
  "weights": "default",
@@ -15,9 +15,9 @@
   "memory": "degraded"
  },
  "prices_at_update": {
-  "GOLDBEES": 105.46,
-  "SILVERBEES": 148.21,
-  "HINDCOPPER": 398.75
+  "GOLDBEES": 104.44,
+  "SILVERBEES": 144.6,
+  "HINDCOPPER": 398.0
  },
  "budget": "THRIFT",
  "note": "THRIFT; yfinance missing so no price history or default preview; no overnight desks; all three metals DOWN regime; propose default"
