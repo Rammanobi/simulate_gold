@@ -1,4 +1,4 @@
-# Brief 2026-12-12 09:52 IST (Sat) | NSE CLOSED (weekend); next session Mon 14 Dec
+# Brief 2026-12-14 09:04 IST (Mon) | NSE CLOSED (pre-open); opens 09:15
 
 ## Portfolio
 value ₹95,192 | account stop ₹75,000 | drawdown from peak -5.9% (peak ₹101,198) | brake level 0 (-15% halves, -25% flat) | best profit ₹1,560 | day P&L n/a
@@ -18,7 +18,7 @@ HINDCOPPER 398.0 (as of 15:29) | vs prev close -0.28% | since last brief +0.00%
 none
 
 ## Guidance
-GOLD=neutral, SILVER=block, COPPER=block | 19.6 h old STALE for the engine
+GOLD=neutral, SILVER=block, COPPER=block | 66.8 h old STALE for the engine
 note: GOLD[DOWNTREND]: -1.7% on day, LTM down, CPI 19:00 IST tonight, Fed hawkish headline; neutral. SILVER[DOWNTRE…
 
 ## Fast-lane requests today
