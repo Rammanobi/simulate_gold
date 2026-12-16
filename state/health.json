@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-16T10:24:00+05:30",
+ "last_run": "2026-12-16T10:30:33+05:30",
  "results": [
   {
    "check": "holiday_calendar_missing",
@@ -8,16 +8,10 @@
    "detail": "simgold/market.py has no NSE holiday list for 2027; add the official NSE circular dates (month-end and last-3-days rules count holidays as trading days without it)"
   },
   {
-   "check": "watchdog_stale",
-   "severity": "medium",
-   "category": "watchdog_stale",
-   "detail": "the last healthcheck ran 93 min ago (limit 75)"
-  },
-  {
    "check": "guidance_stale",
    "severity": "medium",
    "category": "stale_guidance",
-   "detail": "guidance is 20.1 h old (limit 3 h)"
+   "detail": "guidance is 20.2 h old (limit 3 h)"
   }
  ],
  "all_green": false
