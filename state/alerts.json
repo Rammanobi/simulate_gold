@@ -27,19 +27,18 @@
    "component": "engine",
    "count": 1,
    "deferred": false,
-   "detail": "India price gap at or above the 8% band (today and the 20-day median): GOLDBEES +8.0% over India parity (20-day median +8.3%, z -0.0). Information only: nothing is blocked or changed. Constants are estimates; cause not verified.",
+   "detail": "India price gap at or above the 8% band (today and the 20-day median): GOLDBEES +8.2% over India parity (20-day median +8.2%, z +0.1); SILVERBEES +8.1% over India parity (20-day median +9.4%, z -0.3). Information only: nothing is blocked or changed. Constants are estimates; cause not verified.",
    "emails": [],
-   "first_seen": 1797241215.619557,
+   "first_seen": 1797414055.8613744,
    "fp": "engine|price gap|",
    "group": "",
    "incident_id": "",
    "issue": null,
    "issue_url": "",
-   "last_seen": 1797241215.619557,
-   "resolved_at": 1797327630.189215,
+   "last_seen": 1797414055.8613744,
    "resolved_emailed": false,
    "severity": "low",
-   "status": "resolved",
+   "status": "open",
    "step": "price-gap"
   },
   "engine|tick|runtimeerror": {
@@ -304,6 +303,8 @@
   ]
  },
  "last_high_fire": 1797402642.3256757,
- "pending": [],
+ "pending": [
+  "engine|price gap|"
+ ],
  "version": 1
 }
