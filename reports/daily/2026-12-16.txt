@@ -1,0 +1,55 @@
+METALS DAYBOOK · Wed 16 Dec · close
+
+Total value ₹94,288
+Overall loss ↓ −₹5,712 (−5.71%)   |   Today's loss ↓ −₹432 (−0.46%)
+Invested ₹49,406   Cash ₹49,574   Booked ↓ −₹1,166
+open −₹4,693 + booked −₹1,166 + interest +₹147 = overall −₹5,712
+Gold 47% · Cash 53%
+GOLDBEES 437 × ₹113.00: ↓ −₹4,693 (−9.50%) · LTP ₹102.37 ↓ −0.78% today
+  437 shares × ₹102.37 = ₹44,736 · ₹44,713 after selling cost
+Cash ₹49,574 (idle, earns nothing)
+
+WHY CASH? TREND CHECK 15:10
+GOLDBEES OFF ₹102.36 / ₹121.80 · needs +19.0% · if ON alone 61% · now 47% / target 50%
+SILVERBEES OFF ₹138.90 / ₹223.63 · needs +61.0% · if ON alone 36% · now 0% / target 0%
+HINDCOPPER OFF ₹375.90 / ₹507.40 · needs +35.0% · if ON alone 35% · now 0% / target 0%
+Rules: min 50% in gold · gold if ON = min(1, 0.14/σ60) · silver cap 70% · copper cap 35% · trades only if gap > 5 pts
+Gold is held at the 50% floor; silver and copper wait for a 55-day breakout.
+
+TODAY: 0 buys · 0 sells · 0 blocked
+15:10  No trades · check kept gold at 50%
+
+YOU VS GOLD · since 2 Nov: 3.7 pts ahead
+You ↓ −5.7%   Gold B&H ↓ −9.4%
+
+DEFAULT VS AI VS ENGINE TARGET · phase shadow
+          Default   AI   Engine target
+Gold         100%      –           50%
+Silver         0%      –            0%
+Copper         0%      –            0%
+AI proposal: none (default kept)
+Clamp changed: no_add Gold 100→47%; provisional ALL; ramp_in ALL
+
+PAPER TWINS · since 2026-11-23 · as of 2026-12-16 (value, return, max drawdown)
+Real book  ₹94,306  −0.3%  −1.7%
+Always-invested default  ₹94,297  −0.3%  −3.5%
+Gold+NIFTY sink  ₹94,345  −0.3%  −2.1%
+No silver rule  ₹94,027  −0.6%  −3.6%
+Gold–silver ratio tilt  ₹94,199  −0.4%  −3.6%
+Buy&hold gold  ₹93,900  −0.7%  −3.6%
+Buy&hold gold+NIFTY  ₹94,800  +0.2%  −2.1%
+
+SAFETY · now ₹94,288 · peak ₹1,01,198
+₹19,288 above stop · 6.8% under peak · brake 0
+
+Gold ₹102.37 ↓ −0.78% today   Silver ₹139.00 ↓ −1.78% today   Copper ₹377.00 ↓ −1.33% today
+No further events listed
+
+INDIA PRICE GAP · over India parity (world price in rupees plus 6% duty); alert band 8%; information only, not a trade signal; estimate (US vs NSE close timing can move it 2–4 pts), cause not verified
+Gold +8.2% · 20d median +8.2% · z +0.1 (above band)
+Silver +8.1% · 20d median +9.4% · z −0.3 (above band)
+
+Open dashboard: https://claude.ai/artifact/1YVZ1m6rDxCwccPzQtCz73#2026-12-16
+Open in Daybook Inbox: accept or reject: https://claude.ai/artifact/23b6gaJRa2bT4wNyQCKMvh#daily-2026-12-16
+
+Paper trading · no real money · engine 360 checks · thrift
