@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-16T14:16:21+05:30",
+ "updated": "2026-12-17T14:16:35+05:30",
  "bias": {
   "GOLD": "block",
   "SILVER": "block",
   "COPPER": "block"
  },
- "note": "GOLD[DEFENSIVE]: LTM down, STM down, -0.85% since last guidance; block above floor. SILVER[DEFENSIVE]: -1.2% since guidance, m5 -6%; block. COPPER[DEFENSIVE_SHOCK]: -1.6%, shock z-2.5; block. No events in 3 days.",
+ "note": "GOLD[DEFENSIVE]: LTM down, STM down, +0.4% since last guidance; block above floor. SILVER[DEFENSIVE]: +2.0% bounce since guidance but m5 -7.6%, trend OFF; block. COPPER[DEFENSIVE_SHOCK]: shock -3.5z, trend OFF; block. No events in 3 days.",
  "prices_at_update": {
-  "GOLDBEES": 102.52,
-  "SILVERBEES": 139.0,
-  "HINDCOPPER": 379.15
+  "GOLDBEES": 102.97,
+  "SILVERBEES": 141.78,
+  "HINDCOPPER": 380.45
  },
  "alignment": {
   "GOLD": "DEFENSIVE",
