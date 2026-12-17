@@ -192,7 +192,7 @@
    "acked": false,
    "category": "invariant_warning",
    "component": "watchdog",
-   "count": 125,
+   "count": 126,
    "deferred": false,
    "detail": "simgold/market.py has no NSE holiday list for 2027; add the official NSE circular dates (month-end and last-3-days rules count holidays as trading days without it)",
    "emails": [],
@@ -202,7 +202,7 @@
    "incident_id": "",
    "issue": null,
    "issue_url": "",
-   "last_seen": 1797499035.8246815,
+   "last_seen": 1797511995.272302,
    "resolved_emailed": false,
    "severity": "medium",
    "status": "open",
@@ -212,21 +212,20 @@
    "acked": false,
    "category": "routines_silent",
    "component": "watchdog",
-   "count": 2,
+   "count": 1,
    "deferred": false,
-   "detail": "guidance.json was last written 22.0 h ago (limit 3 h): the Claude routines are not running (usage limit or credits?)",
+   "detail": "no daily report reports/daily/2026-12-17.json after 16:30 IST: the Claude routines are not running (usage limit or credits?)",
    "emails": [],
-   "first_seen": 1797490005.4035923,
+   "first_seen": 1797511995.272302,
    "fp": "watchdog|routines_silent|",
    "group": "",
    "incident_id": "",
    "issue": null,
    "issue_url": "",
-   "last_seen": 1797490036.566087,
-   "resolved_at": 1797497221.4171095,
+   "last_seen": 1797511995.272302,
    "resolved_emailed": false,
    "severity": "high",
-   "status": "resolved",
+   "status": "open",
    "step": "routines_silent"
   },
   "watchdog|ticks_missing|": {
@@ -295,14 +294,15 @@
  },
  "fires": {
   "date": "2026-12-17",
-  "n": 3,
+  "n": 4,
   "ts": [
    1797486145.7639232,
    1797490005.4035923,
-   1797497221.2497957
+   1797497221.2497957,
+   1797511995.272302
   ]
  },
- "last_high_fire": 1797490005.4035923,
+ "last_high_fire": 1797511995.272302,
  "pending": [
   "engine|price gap|"
  ],
