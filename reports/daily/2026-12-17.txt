@@ -1,0 +1,53 @@
+METALS DAYBOOK · Thu 17 Dec · close
+Action: check the open alert (routines_silent) and acknowledge it
+
+Total value ₹94,585
+Overall loss ↓ −₹5,415 (−5.42%)   |   Today's gain ↑ +₹297 (+0.32%)
+Invested ₹49,406   Cash ₹49,574   Booked ↓ −₹1,166
+open −₹4,396 + booked −₹1,166 + interest +₹147 = overall −₹5,415
+Gold 48% · Cash 52%
+GOLDBEES 437 × ₹113.00: ↓ −₹4,396 (−8.90%) · LTP ₹103.05 ↓ −0.32% today
+  437 shares × ₹103.05 = ₹45,033 · ₹45,010 after selling cost
+Cash ₹49,574 (idle, earns nothing)
+
+WHY CASH? TREND CHECK 15:10
+GOLDBEES OFF ₹103.13 / ₹121.68 · needs +18.0% · if ON alone 62% · now 48% / target 50%
+SILVERBEES OFF ₹142.50 / ₹219.00 · needs +53.7% · if ON alone 36% · now 0% / target 0%
+HINDCOPPER OFF ₹383.75 / ₹498.65 · needs +29.9% · if ON alone 35% · now 0% / target 0%
+Rules: min 50% in gold · gold if ON = min(1, 0.14/σ60) · silver cap 70% · copper cap 35% · trades only if gap > 5 pts
+Gold is held at the 50% floor; silver and copper wait for a 55-day breakout.
+
+TODAY: 0 buys · 0 sells · 0 blocked
+15:10  No trades · check kept gold at 50%
+
+YOU VS GOLD · since 2 Nov: 3.4 pts ahead
+You ↓ −5.4%   Gold B&H ↓ −8.8%
+
+DEFAULT VS AI VS ENGINE TARGET · phase shadow
+          Default   AI   Engine target
+Gold         100%      –           50%
+Silver         0%      –            0%
+Copper         0%      –            0%
+AI proposal: none (default kept)
+Clamp changed: no_add Gold 100→48%; provisional ALL; ramp_in ALL
+
+PAPER TWINS · since 2026-11-23 · as of 2026-12-17 (value, return, max drawdown)
+Real book  ₹94,642  +0.1%  −1.7%
+Always-invested default  ₹95,006  +0.4%  −3.5%
+Gold+NIFTY sink  ₹94,579  0.0%  −2.1%
+No silver rule  ₹94,833  +0.3%  −3.6%
+Gold–silver ratio tilt  ₹94,959  +0.4%  −3.6%
+Buy&hold gold  ₹94,606  0.0%  −3.6%
+Buy&hold gold+NIFTY  ₹95,033  +0.5%  −2.1%
+
+SAFETY · now ₹94,585 · peak ₹1,01,198
+₹19,585 above stop · 6.5% under peak · brake 0
+
+Gold ₹103.05 ↓ −0.32% today   Silver ₹142.38 ↑ +1.26% today   Copper ₹383.65 ↑ +1.99% today
+No further events listed
+
+INDIA PRICE GAP · over India parity (world price in rupees plus 6% duty); alert band 8%; information only, not a trade signal; estimate (US vs NSE close timing can move it 2–4 pts), cause not verified
+Gold +8.1% · 20d median +8.2% · z −0.1 (above band)
+Silver +6.8% · 20d median +9.7% · z −0.8
+
+Paper trading · no real money · engine 369 checks · thrift
