@@ -1,16 +1,13 @@
-# Brief 2026-12-17 15:30 IST (Thu) | NSE CLOSED (session over)
+# Brief 2026-12-18 09:05 IST (Fri) | NSE CLOSED (pre-open); opens 09:15
 
 ## Portfolio
-value ₹94,585 | account stop ₹75,000 | drawdown from peak -6.5% (peak ₹101,198) | brake level 0 (-15% halves, -25% flat) | best profit ₹1,560 | day P&L +₹131
+value ₹94,585 | account stop ₹75,000 | drawdown from peak -6.5% (peak ₹101,198) | brake level 0 (-15% halves, -25% flat) | best profit ₹1,560 | day P&L n/a
 
 ## Open positions
 GOLDBEES qty 437 avg 113.00 last 103.05 no AI stop, trend turns OFF at 0.00 (checked daily) unreal -₹4,347
 
 ## Today's decisions (time action symbol - reason)
-15:10 TARGET GOLDBEES @103.13 - GOLDBEES floor: metals 0% < min_invested 50% → target 50% gold (trend OFF, floo…
-15:10 TARGET SILVERBEES @142.5 - SILVERBEES trend OFF (close 142.50 is not above the 55-day high 219.00); sigma6…
-15:10 TARGET HINDCOPPER @383.75 - HINDCOPPER trend OFF (close 383.75 is not above the 55-day high 498.65); sigma6…
-15:10 ALLOC ALL - Allocation check (shadow_v2_trades): default G/S/C 100/0/0%, final 48/0/0%, adv…
+(no decision log yet)
 
 ## Prices
 GOLDBEES 103.05 (as of 15:29) | vs prev close -0.32% | since last brief +0.00%
@@ -21,7 +18,7 @@ HINDCOPPER 383.65 (as of 15:29) | vs prev close +1.99% | since last brief +0.00%
 none
 
 ## Guidance
-GOLD=block, SILVER=block, COPPER=block | 74 min old
+GOLD=block, SILVER=block, COPPER=block | 18.8 h old STALE for the engine
 note: GOLD[DEFENSIVE]: LTM down, STM down, +0.4% since last guidance; block above floor. SILVER[DEFENSIVE]: +2.0% b…
 
 ## Fast-lane requests today
