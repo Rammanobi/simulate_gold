@@ -17,34 +17,6 @@
    "drop_reason": "duplicate of 1849585e (same 19 Oct HINDCOPPER fact)"
   },
   {
-   "id": "7f286bf1",
-   "text": "A floor-retry buy right after a price-shock block on a -1.9% gap-down was underwater by the close; retries may wait for the gap to settle.",
-   "status": "candidate",
-   "first_seen": "2026-11-02",
-   "source": "daily",
-   "support": [
-    {
-     "date": "2026-11-02",
-     "text": "437 GOLDBEES bought @112.9965 at 09:45, close 112.57, day -2.31%"
-    }
-   ],
-   "contradict": []
-  },
-  {
-   "id": "09065372",
-   "text": "A +3% gold ETF day with trend OFF still lifted the 50% floor holding; the floor holding can carry a rally while buys are blocked",
-   "status": "candidate",
-   "first_seen": "2026-11-04",
-   "source": "daily",
-   "support": [
-    {
-     "date": "2026-11-04",
-     "text": "437 GOLDBEES unreal +1,479 at close, all buys price-shock blocked"
-    }
-   ],
-   "contradict": []
-  },
-  {
    "id": "94eb8d4e",
    "text": "A fast-lane request just past its trigger (SILVERBEES -2.78% vs 2.7%) did not fire the routine while a larger one did; near-threshold requests may be skipped",
    "status": "candidate",

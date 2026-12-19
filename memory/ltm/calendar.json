@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-12T09:52:21+05:30",
+ "updated": "2026-12-19T09:51:34+05:30",
  "events": [
-  {
-   "date": "2026-12-09",
-   "type": "FOMC",
-   "metals": [
-    "GOLD",
-    "SILVER",
-    "COPPER"
-   ],
-   "impact": 3,
-   "confirmed": false,
-   "added": "2026-10-31",
-   "by": "weekly",
-   "expect": "FOMC 8-9 Dec with projections; decision 9 Dec 14:00 ET = 00:30 IST 10 Dec; third-party calendars",
-   "source": "fedratecalc.com"
-  },
-  {
-   "date": "2026-12-10",
-   "type": "CPI",
-   "metals": [
-    "GOLD",
-    "SILVER"
-   ],
-   "impact": 3,
-   "confirmed": true,
-   "added": "2026-11-14",
-   "by": "weekly",
-   "time": "19:00",
-   "expect": "November CPI, 08:30 ET",
-   "source": "bls.gov"
-  },
   {
    "date": "2026-12-25",
    "type": "NSE_HOLIDAY",
@@ -70,7 +40,7 @@
    ],
    "impact": 3,
    "confirmed": true,
-   "added": "2026-12-12",
+   "added": "2026-12-19",
    "by": "weekly",
    "time": "19:00",
    "expect": "Dec 2026 payrolls, 08:30 ET",

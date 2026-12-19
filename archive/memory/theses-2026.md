@@ -468,3 +468,66 @@ Regime DOWN since 2026-10-26 (votes 1/6, r63 -23.0%). Vol LOW.
 Evidence: COPPER regime DOWN since 26 Oct, votes 1/6, r21 -4.4%, r63 -23.0%, r126 -17.8% (code regime, 4 Dec); HINDCOPPER 405.50 on 4 Dec, -3.1% on the week (Yahoo 27 Nov close 418.50)
 Risk: HINDCOPPER results timing unconfirmed; FOMC 9 Dec
 Invalidated if: HINDCOPPER closes above 460.
+
+<!-- replaced 2026-12-19T09:51:40+05:30 -->
+# Theses (tool-written; facts + sources only)
+
+## GOLD - cautious (written 2026-12-12, review by 2026-12-26)
+Regime DOWN since 2026-11-18 (votes 0/6, r63 -14.7%). Vol NORMAL.
+Evidence: GOLD regime DOWN since 18 Nov, votes 0/6, r21 -6.4%, r63 -14.7%, r126 -13.7% (code regime, 11 Dec); GOLDBEES 104.44 on 11 Dec, +1.8% on the week (Yahoo 4 Dec close 102.56)
+Risk: US CPI 13 Jan; FOMC 27 Jan
+Invalidated if: GOLDBEES closes above 112.
+
+## SILVER - cautious (written 2026-12-12, review by 2026-12-26)
+Regime DOWN since 2026-10-26 (votes 0/6, r63 -31.0%). Vol NORMAL.
+Evidence: SILVER regime DOWN since 26 Oct, votes 0/6, r21 -13.5%, r63 -31.0%, r126 -35.6% (code regime, 11 Dec); SILVERBEES 144.60 on 11 Dec, +1.1% on the week (Yahoo 4 Dec close 143.04)
+Risk: US CPI 13 Jan; FOMC 27 Jan
+Invalidated if: SILVERBEES closes above 170.
+
+## COPPER - cautious (written 2026-12-12, review by 2026-12-26)
+Regime DOWN since 2026-10-26 (votes 0/6, r63 -18.6%). Vol LOW.
+Evidence: COPPER regime DOWN since 26 Oct, votes 0/6, r21 -10.6%, r63 -18.6%, r126 -21.4% (code regime, 11 Dec); HINDCOPPER 398.00 on 11 Dec, -1.8% on the week (Yahoo 4 Dec close 405.15)
+Risk: HINDCOPPER results timing unconfirmed; FOMC 27 Jan
+Invalidated if: HINDCOPPER closes above 460.
+
+<!-- replaced 2026-12-19T09:51:40+05:30 -->
+# Theses (tool-written; facts + sources only)
+
+## GOLD - cautious (written 2026-12-19, review by 2027-01-02)
+Regime DOWN since 2026-11-18 (votes 0/6, r63 -17.6%). Vol NORMAL.
+Evidence: GOLD regime DOWN since 18 Nov, votes 0/6, r21 -3.1%, r63 -17.6%, r126 -10.4% (code regime, 18 Dec); GOLDBEES 102.45 on 18 Dec, -1.8% on the week (Yahoo 11 Dec close 104.37)
+Risk: US JOBS 8 Jan; CPI 13 Jan; FOMC 27 Jan
+Invalidated if: GOLDBEES closes above 112.
+
+## SILVER - cautious (written 2026-12-12, review by 2026-12-26)
+Regime DOWN since 2026-10-26 (votes 0/6, r63 -31.0%). Vol NORMAL.
+Evidence: SILVER regime DOWN since 26 Oct, votes 0/6, r21 -13.5%, r63 -31.0%, r126 -35.6% (code regime, 11 Dec); SILVERBEES 144.60 on 11 Dec, +1.1% on the week (Yahoo 4 Dec close 143.04)
+Risk: US CPI 13 Jan; FOMC 27 Jan
+Invalidated if: SILVERBEES closes above 170.
+
+## COPPER - cautious (written 2026-12-12, review by 2026-12-26)
+Regime DOWN since 2026-10-26 (votes 0/6, r63 -18.6%). Vol LOW.
+Evidence: COPPER regime DOWN since 26 Oct, votes 0/6, r21 -10.6%, r63 -18.6%, r126 -21.4% (code regime, 11 Dec); HINDCOPPER 398.00 on 11 Dec, -1.8% on the week (Yahoo 4 Dec close 405.15)
+Risk: HINDCOPPER results timing unconfirmed; FOMC 27 Jan
+Invalidated if: HINDCOPPER closes above 460.
+
+<!-- replaced 2026-12-19T09:51:41+05:30 -->
+# Theses (tool-written; facts + sources only)
+
+## GOLD - cautious (written 2026-12-19, review by 2027-01-02)
+Regime DOWN since 2026-11-18 (votes 0/6, r63 -17.6%). Vol NORMAL.
+Evidence: GOLD regime DOWN since 18 Nov, votes 0/6, r21 -3.1%, r63 -17.6%, r126 -10.4% (code regime, 18 Dec); GOLDBEES 102.45 on 18 Dec, -1.8% on the week (Yahoo 11 Dec close 104.37)
+Risk: US JOBS 8 Jan; CPI 13 Jan; FOMC 27 Jan
+Invalidated if: GOLDBEES closes above 112.
+
+## SILVER - cautious (written 2026-12-19, review by 2027-01-02)
+Regime DOWN since 2026-10-26 (votes 0/6, r63 -35.3%). Vol NORMAL.
+Evidence: SILVER regime DOWN since 26 Oct, votes 0/6, r21 -6.8%, r63 -35.3%, r126 -31.1% (code regime, 18 Dec); SILVERBEES 140.56 on 18 Dec, -2.6% on the week (Yahoo 11 Dec close 144.28)
+Risk: US JOBS 8 Jan; CPI 13 Jan; FOMC 27 Jan
+Invalidated if: SILVERBEES closes above 170.
+
+## COPPER - cautious (written 2026-12-12, review by 2026-12-26)
+Regime DOWN since 2026-10-26 (votes 0/6, r63 -18.6%). Vol LOW.
+Evidence: COPPER regime DOWN since 26 Oct, votes 0/6, r21 -10.6%, r63 -18.6%, r126 -21.4% (code regime, 11 Dec); HINDCOPPER 398.00 on 11 Dec, -1.8% on the week (Yahoo 4 Dec close 405.15)
+Risk: HINDCOPPER results timing unconfirmed; FOMC 27 Jan
+Invalidated if: HINDCOPPER closes above 460.
