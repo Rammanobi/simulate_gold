@@ -192,7 +192,7 @@
    "acked": false,
    "category": "invariant_warning",
    "component": "watchdog",
-   "count": 171,
+   "count": 172,
    "deferred": false,
    "detail": "simgold/market.py has no NSE holiday list for 2027; add the official NSE circular dates (month-end and last-3-days rules count holidays as trading days without it)",
    "emails": [],
@@ -202,31 +202,50 @@
    "incident_id": "",
    "issue": null,
    "issue_url": "",
-   "last_seen": 1797933076.6461322,
+   "last_seen": 1797957658.9201481,
    "resolved_emailed": false,
    "severity": "medium",
    "status": "open",
    "step": "holiday_calendar_missing"
   },
+  "watchdog|relay_check_unknown|": {
+   "acked": false,
+   "category": "relay_check_unknown",
+   "component": "watchdog",
+   "count": 1,
+   "deferred": false,
+   "detail": "could not query engine-relay runs: Command '['gh', 'api', 'repos/Rammanobi/simulate_gold/actions/workflows/engine-relay.yml/runs?per_page=10']' returned non-zero exit status 1.",
+   "emails": [],
+   "first_seen": 1797957658.9201481,
+   "fp": "watchdog|relay_check_unknown|",
+   "group": "",
+   "incident_id": "",
+   "issue": null,
+   "issue_url": "",
+   "last_seen": 1797957658.9201481,
+   "resolved_emailed": false,
+   "severity": "low",
+   "status": "open",
+   "step": "relay_check_unknown"
+  },
   "watchdog|routines_silent|": {
    "acked": false,
    "category": "routines_silent",
    "component": "watchdog",
-   "count": 3,
+   "count": 1,
    "deferred": false,
-   "detail": "guidance.json was last written 96.0 h ago (limit 3 h): the Claude routines are not running (usage limit or credits?)",
+   "detail": "no daily report reports/daily/2026-12-22.json after 16:30 IST: the Claude routines are not running (usage limit or credits?)",
    "emails": [],
-   "first_seen": 1797922006.221768,
+   "first_seen": 1797957658.9201481,
    "fp": "watchdog|routines_silent|",
    "group": "",
    "incident_id": "",
    "issue": null,
    "issue_url": "",
-   "last_seen": 1797929200.9235833,
-   "resolved_at": 1797929259.1701045,
+   "last_seen": 1797957658.9201481,
    "resolved_emailed": false,
    "severity": "high",
-   "status": "resolved",
+   "status": "open",
    "step": "routines_silent"
   },
   "watchdog|ticks_missing|": {
@@ -295,15 +314,17 @@
  },
  "fires": {
   "date": "2026-12-22",
-  "n": 2,
+  "n": 3,
   "ts": [
    1797922006.221768,
-   1797929200.9235833
+   1797929200.9235833,
+   1797957658.9201481
   ]
  },
- "last_high_fire": 1797922006.221768,
+ "last_high_fire": 1797957658.9201481,
  "pending": [
-  "engine|price gap|"
+  "engine|price gap|",
+  "watchdog|relay_check_unknown|"
  ],
  "version": 1
 }
