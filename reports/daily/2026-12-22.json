@@ -1,0 +1,684 @@
+{
+ "date": "2026-12-22",
+ "weekday": "Tuesday",
+ "day_of_month_run": 16,
+ "start_capital": 100000.0,
+ "portfolio": {
+  "open": 94340.05,
+  "prev_close_date": "2026-12-21",
+  "close": 93776.6,
+  "day_pnl": -563.45,
+  "day_pnl_pct": -0.6,
+  "month_pnl": -6223.4,
+  "month_pnl_pct": -6.22,
+  "floor": 75000.0,
+  "floor_next_step": "Brake level 0: full size. Value is 7.3% below its peak ₹1,01,198. At -15% every target is halved, at -25% everything is sold, and at ₹75,000 the hard account stop sells everything and halts buys.",
+  "next_value": 101197.51978147001,
+  "floor_after_next": 75000.0,
+  "distance_to_floor": 18776.6,
+  "cash_in_liquidbees": 49574.31,
+  "liquidbees_income": 0.0,
+  "costs_paid": 0.0,
+  "v2": true,
+  "account_stop": 75000.0,
+  "drawdown_from_peak": -0.0733,
+  "brake_level": 0,
+  "peak": 101197.52
+ },
+ "pnl_breakdown": {
+  "realized_trades": 0,
+  "unrealized_open": -563.45,
+  "liquidbees_income": 0.0
+ },
+ "market": [
+  {
+   "name": "GOLDBEES (prev close)",
+   "move_pct": -0.53,
+   "note": "Last close 102.49, gold regime DOWN",
+   "neutral": false
+  },
+  {
+   "name": "SILVERBEES (prev close)",
+   "move_pct": -0.98,
+   "note": "Last close 141.04, silver regime DOWN",
+   "neutral": false
+  },
+  {
+   "name": "HINDCOPPER (prev close)",
+   "move_pct": -1.03,
+   "note": "Last close 380.0, copper regime DOWN",
+   "neutral": false
+  }
+ ],
+ "holdings_close": [
+  {
+   "symbol": "GOLDBEES",
+   "qty": 437,
+   "avg": 112.99647244262695,
+   "close": 101.2,
+   "value": 44202.29,
+   "gross_value": 44224.4,
+   "unrealized": -5204.07,
+   "stop": 0.0,
+   "exit_level": 0.0
+  }
+ ],
+ "decisions": [
+  {
+   "time": "09:15",
+   "action": "BLOCK",
+   "symbol": "SILVERBEES",
+   "qty": 0,
+   "price": 138.55,
+   "amount": 0.0,
+   "pnl": null,
+   "reason": "SILVERBEES is -2.72% from yesterday's close (trigger is 2.7%). New buys in SILVERBEES are paused for 30 minutes while the AI reviews it.",
+   "trigger": "Price shock"
+  },
+  {
+   "time": "09:39",
+   "action": "BLOCK",
+   "symbol": "GOLDBEES",
+   "qty": 0,
+   "price": 101.45,
+   "amount": 0.0,
+   "pnl": null,
+   "reason": "GOLDBEES is -1.54% from yesterday's close (trigger is 1.5%). New buys in GOLDBEES are paused for 30 minutes while the AI reviews it.",
+   "trigger": "Price shock"
+  },
+  {
+   "time": "15:10",
+   "action": "TARGET",
+   "symbol": "GOLDBEES",
+   "qty": 0,
+   "price": 101.25,
+   "amount": 0.0,
+   "pnl": null,
+   "reason": "GOLDBEES floor: metals 0% < min_invested 50% → target 50% gold (trend OFF, floor holding; close 101.25 < SMA200 120.78); sigma60 0.226; target 50%, actual 47%",
+   "trigger": "Trend check"
+  },
+  {
+   "time": "15:10",
+   "action": "TARGET",
+   "symbol": "SILVERBEES",
+   "qty": 0,
+   "price": 137.31,
+   "amount": 0.0,
+   "pnl": null,
+   "reason": "SILVERBEES trend OFF (close 137.31 is not above the 55-day high 214.12); sigma60 0.388; target 0%, actual 0%",
+   "trigger": "Trend check"
+  },
+  {
+   "time": "15:10",
+   "action": "TARGET",
+   "symbol": "HINDCOPPER",
+   "qty": 0,
+   "price": 374.65,
+   "amount": 0.0,
+   "pnl": null,
+   "reason": "HINDCOPPER trend OFF (close 374.65 is not above the 55-day high 487.60); sigma60 0.312; target 0%, actual 0%",
+   "trigger": "Trend check"
+  },
+  {
+   "time": "15:10",
+   "action": "ALLOC",
+   "symbol": "All metals",
+   "qty": 0,
+   "price": 0.0,
+   "amount": 0.0,
+   "pnl": null,
+   "reason": "Allocation check (shadow_v2_trades): default G/S/C 100/0/0%, final 47/0/0%, advice hold_default, tilt strength 0.00, 3 clamp note(s); the v2 decision trades, this is only logged.",
+   "trigger": "Allocation"
+  }
+ ],
+ "counts": {
+  "buys": 0,
+  "sells": 0,
+  "skips": 0,
+  "blocks": 2,
+  "holds": 0,
+  "fast_lane_runs": 0
+ },
+ "intraday": [
+  [
+   "09:15",
+   93999
+  ],
+  [
+   "09:30",
+   93964
+  ],
+  [
+   "10:00",
+   93768
+  ],
+  [
+   "10:30",
+   93777
+  ],
+  [
+   "11:00",
+   93868
+  ],
+  [
+   "11:30",
+   93873
+  ],
+  [
+   "12:00",
+   93803
+  ],
+  [
+   "12:20",
+   93790
+  ],
+  [
+   "13:00",
+   93790
+  ],
+  [
+   "13:30",
+   93768
+  ],
+  [
+   "14:00",
+   93825
+  ],
+  [
+   "14:30",
+   93895
+  ],
+  [
+   "15:00",
+   93855
+  ],
+  [
+   "15:29",
+   93777
+  ]
+ ],
+ "tomorrow": "Wednesday 16 Dec has no scheduled events in the calendar; all three metals are in a downtrend and the account is near Rs 94,700 with about half in cash.",
+ "warnings": [],
+ "targets": [
+  {
+   "symbol": "GOLDBEES",
+   "state": "OFF",
+   "sigma": 0.2263,
+   "target_pct": 50.0,
+   "actual_pct": 47.2,
+   "reason": "GOLDBEES floor: metals 0% < min_invested 50% → target 50% gold (trend OFF, floor holding; close 101.25 < SMA200 120.78); sigma60 0.226; target 50%, actual 47%",
+   "level_kind": "sma200",
+   "level_raw": 120.78,
+   "level": 121.39,
+   "level_side": "on",
+   "close": 101.25,
+   "gap_pct": 19.89,
+   "weight_if_on": 61.9
+  },
+  {
+   "symbol": "SILVERBEES",
+   "state": "OFF",
+   "sigma": 0.3876,
+   "target_pct": 0.0,
+   "actual_pct": 0.0,
+   "reason": "SILVERBEES trend OFF (close 137.31 is not above the 55-day high 214.12); sigma60 0.388; target 0%, actual 0%",
+   "level_kind": "donchian55",
+   "level_raw": 214.12,
+   "level": 214.12,
+   "level_side": "on",
+   "close": 137.31,
+   "gap_pct": 55.94,
+   "weight_if_on": 36.1
+  },
+  {
+   "symbol": "HINDCOPPER",
+   "state": "OFF",
+   "sigma": 0.3116,
+   "target_pct": 0.0,
+   "actual_pct": 0.0,
+   "reason": "HINDCOPPER trend OFF (close 374.65 is not above the 55-day high 487.60); sigma60 0.312; target 0%, actual 0%",
+   "level_kind": "donchian55",
+   "level_raw": 487.6,
+   "level": 487.6,
+   "level_side": "on",
+   "close": 374.65,
+   "gap_pct": 30.15,
+   "weight_if_on": 35.0
+  }
+ ],
+ "no_trade_note": "No trades today. The system waited because SILVERBEES is -2.72% from yesterday's close (trigger is 2.7%). New buys in SILVERBEES are paused for 30 minutes while the AI reviews it; GOLDBEES is -1.54% from yesterday's close (trigger is 1.5%). New buys in GOLDBEES are paused for 30 minutes while the AI reviews it.",
+ "one_line_summary": "Solid red day: −₹563. No trades. Value is ₹18,777 above the ₹75,000 account stop, 7.3% below its peak (brake level 0).",
+ "subject": "Metals Daybook · 📉 Tue 22 Dec · −₹563 (red)",
+ "glance": {
+  "engine": {
+   "first": "09:15",
+   "last": "15:29",
+   "count": 365,
+   "source": "checks",
+   "late": false
+  },
+  "decisions": {
+   "allowed": 0,
+   "buys": 0,
+   "sells": 0,
+   "blocked": 2,
+   "blocked_by": {
+    "price shock": 2
+   },
+   "skipped": 0,
+   "held": 0
+  },
+  "instruments": [
+   {
+    "symbol": "GOLDBEES",
+    "open": 101.71,
+    "close": 101.2,
+    "change_pct": -0.5,
+    "low": 101.0,
+    "high": 101.76
+   },
+   {
+    "symbol": "SILVERBEES",
+    "open": 138.55,
+    "close": 137.0,
+    "change_pct": -1.12,
+    "low": 136.75,
+    "high": 138.73
+   },
+   {
+    "symbol": "HINDCOPPER",
+    "open": 378.8,
+    "close": 376.45,
+    "change_pct": -0.62,
+    "low": 371.25,
+    "high": 378.8
+   }
+  ],
+  "money": {
+   "value": 93776.6,
+   "day_pnl": -563.45,
+   "split": [
+    {
+     "name": "GOLDBEES",
+     "pct": 47
+    },
+    {
+     "name": "Cash",
+     "pct": 53
+    }
+   ]
+  },
+  "why_no_trades": "No trades today. The system waited because SILVERBEES is -2.72% from yesterday's close (trigger is 2.7%). New buys in SILVERBEES are paused for 30 minutes while the AI reviews it; more reasons under What I did."
+ },
+ "pnl_story": {
+  "pnl": -563.45,
+  "headline": "Today's loss: −₹563.45",
+  "source": "Today's −₹563: −₹563 from open positions; no trades were made."
+ },
+ "holdings_view": {
+  "date": "2026-12-22",
+  "rows": [
+   {
+    "symbol": "GOLDBEES",
+    "name": "Gold",
+    "units": 437,
+    "avg_price": 112.9965,
+    "invested": 49406.36,
+    "price": 101.2,
+    "value": 44202.29,
+    "gross_value": 44224.4,
+    "gain": -5204.07,
+    "gain_pct": -10.53,
+    "share_pct": 47.1,
+    "first_buy": "2026-11-02",
+    "realised": -1166.15,
+    "qty": 437,
+    "avg": 112.9965,
+    "close": 101.2,
+    "unrealized": -5204.07
+   },
+   {
+    "symbol": "SILVERBEES",
+    "name": "Silver",
+    "units": 0,
+    "avg_price": 0.0,
+    "invested": 0.0,
+    "price": 137.0,
+    "value": 0.0,
+    "gross_value": 0.0,
+    "gain": 0.0,
+    "gain_pct": 0.0,
+    "share_pct": 0.0,
+    "first_buy": "",
+    "realised": 0.0,
+    "qty": 0,
+    "avg": 0.0,
+    "close": 137.0,
+    "unrealized": 0.0
+   },
+   {
+    "symbol": "HINDCOPPER",
+    "name": "Copper",
+    "units": 0,
+    "avg_price": 0.0,
+    "invested": 0.0,
+    "price": 376.45,
+    "value": 0.0,
+    "gross_value": 0.0,
+    "gain": 0.0,
+    "gain_pct": 0.0,
+    "share_pct": 0.0,
+    "first_buy": "",
+    "realised": 0.0,
+    "qty": 0,
+    "avg": 0.0,
+    "close": 376.45,
+    "unrealized": 0.0
+   },
+   {
+    "symbol": "LIQUIDBEES",
+    "name": "Cash (idle money)",
+    "value": 49574.31,
+    "share_pct": 52.9,
+    "units": null,
+    "price": null,
+    "approx": false,
+    "cash": true,
+    "note": "plain cash in the account, earns nothing"
+   }
+  ],
+  "ledger": [
+   {
+    "date": "2026-11-02",
+    "time": "09:45",
+    "ts": "2026-11-02T09:45:44+05:30",
+    "symbol": "GOLDBEES",
+    "side": "BUY",
+    "units": 437,
+    "price": 112.9965,
+    "amount": 49379.46,
+    "costs": 26.8975,
+    "pnl": null,
+    "reason": "Retry of the buy that the 2026-10-30 check could not make: GOLDBEES floor: metals 0% < min_invested 50% → target 50% gold (trend OFF, floor holding; close 112.…"
+   },
+   {
+    "date": "2026-10-23",
+    "time": "09:16",
+    "ts": "2026-10-23T09:16:00+05:30",
+    "symbol": "GOLDBEES",
+    "side": "SELL",
+    "units": 423,
+    "price": 115.5422,
+    "amount": 48874.35,
+    "costs": 19.29,
+    "pnl": -1166.15,
+    "reason": "GOLDBEES price ₹115.60 is at or under the stop ₹116.40 (set by the AI fast lane or inherited from v1), so it was sold. [price age 0 min]"
+   },
+   {
+    "date": "2026-10-21",
+    "time": "15:10",
+    "ts": "2026-10-21T15:10:20+05:30",
+    "symbol": "GOLDBEES",
+    "side": "BUY",
+    "units": 423,
+    "price": 118.1891,
+    "amount": 49993.97,
+    "costs": 27.23,
+    "pnl": null,
+    "reason": "GOLDBEES floor: metals 0% < min_invested 50% → target 50% gold (trend OFF, floor holding; close 118.13 < SMA200 123.71); buying 423 units to reach target (tren…"
+   }
+  ],
+  "ledger_total": 3,
+  "ledger_shown": 3,
+  "total_value": 93776.6
+ },
+ "owner_top": {
+  "vs_hold": "You vs simply holding gold: account −6.2% vs GOLDBEES buy-and-hold −10.5% since 2 Nov start (4.3 pts ahead)",
+  "action": "Action for you: check the open alert (routines_silent) and acknowledge it"
+ },
+ "money_summary": {
+  "day": "2026-12-22",
+  "idle_cash": true,
+  "start_capital": 100000.0,
+  "idle_label": "Cash",
+  "total_now": 93776.6,
+  "metals": [
+   {
+    "symbol": "GOLDBEES",
+    "qty": 437,
+    "price": 101.2,
+    "avg_price": 112.9965,
+    "value": 44202.29,
+    "gross_value": 44224.4,
+    "invested": 49406.36,
+    "open_gain": -5204.07
+   }
+  ],
+  "metals_value": 44202.29,
+  "metals_gross_value": 44224.4,
+  "exit_cost": 22.11,
+  "cash": 49574.31,
+  "today_buys": [],
+  "today_sells": [],
+  "today_buys_more": 0,
+  "today_sells_more": 0,
+  "today_bought": 0.0,
+  "today_sold": 0.0,
+  "bought_total": 99373.43,
+  "sold_total": 48874.35,
+  "prev_close": 94340.05,
+  "prev_close_date": "2026-12-21",
+  "today_profit": -563.45,
+  "today_pct": -0.597,
+  "overall_profit": -6223.4,
+  "overall_pct": -6.223,
+  "live_profit": -5204.07,
+  "held": true,
+  "funds": {
+   "rows": [
+    {
+     "symbol": "GOLDBEES",
+     "metal": "gold",
+     "label": "Gold ETF",
+     "kind": "fund",
+     "held": true,
+     "units": 437,
+     "avg_price": 112.9965,
+     "invested": 49406.36,
+     "price": 101.2,
+     "value": 44202.29,
+     "gross_value": 44224.4,
+     "profit": -5204.07,
+     "profit_pct": -10.53,
+     "share_pct": 47.1
+    },
+    {
+     "symbol": "SILVERBEES",
+     "metal": "silver",
+     "label": "Silver ETF",
+     "kind": "fund",
+     "held": false,
+     "units": 0,
+     "avg_price": null,
+     "invested": 0.0,
+     "price": 137.0,
+     "value": 0.0,
+     "profit": 0.0,
+     "profit_pct": 0.0,
+     "share_pct": 0.0
+    },
+    {
+     "symbol": "HINDCOPPER",
+     "metal": "copper",
+     "label": "Copper share",
+     "kind": "fund",
+     "held": false,
+     "units": 0,
+     "avg_price": null,
+     "invested": 0.0,
+     "price": 376.45,
+     "value": 0.0,
+     "profit": 0.0,
+     "profit_pct": 0.0,
+     "share_pct": 0.0
+    },
+    {
+     "symbol": "CASH",
+     "metal": "cash",
+     "label": "Idle money, earns nothing",
+     "kind": "cash",
+     "held": true,
+     "units": null,
+     "avg_price": null,
+     "invested": null,
+     "price": null,
+     "value": 49574.31,
+     "profit": null,
+     "profit_pct": null,
+     "share_pct": 52.9
+    }
+   ],
+   "total": {
+    "invested": 49406.36,
+    "value": 93776.6,
+    "profit": -5204.07,
+    "profit_pct": -10.53,
+    "share_pct": 100.0,
+    "exit_cost": 22.11,
+    "overall_profit": -6223.4
+   },
+   "sentence": "₹44,202 (47%) is in gold, ₹0 in silver, ₹0 in copper, ₹49,574 (53%) is cash. Overall −₹6,223 since start.",
+   "style": "COMPACT"
+  },
+  "breakdown": {
+   "booked": -1166.15,
+   "open": -5204.07,
+   "interest": 146.82,
+   "sum": -6223.4,
+   "costs_in_booked": -46.52
+  }
+ },
+ "vs_gold": {
+  "since": "2 Nov",
+  "you": -6.223,
+  "gold": -10.474,
+  "diff": 4.3
+ },
+ "safety": {
+  "stop": 75000.0,
+  "peak": 101197.52,
+  "level": 0,
+  "dd1": 0.15,
+  "dd2": 0.25
+ },
+ "prev_closes": {
+  "GOLDBEES": 103.04,
+  "SILVERBEES": 142.43,
+  "HINDCOPPER": 379.25
+ },
+ "next_event": "JOBS Fri 8 Jan 19:00",
+ "engine_checks": 365,
+ "pricegap_view": {
+  "date": "2026-12-22",
+  "warn_pct": 8.0,
+  "duty_pct": 6.0,
+  "gaps": {
+   "GOLDBEES": {
+    "premium_pct": 8.32,
+    "median20_pct": 8.11,
+    "z": 0.1,
+    "warn": true
+   },
+   "SILVERBEES": {
+    "premium_pct": 7.44,
+    "median20_pct": 9.38,
+    "z": -0.62,
+    "warn": false
+   }
+  }
+ },
+ "alloc_view": {
+  "source": "alloc",
+  "phase": "shadow",
+  "conf": 0.0,
+  "advice": "hold_default",
+  "weights": {
+   "default": {
+    "GOLDBEES": 100,
+    "SILVERBEES": 0,
+    "HINDCOPPER": 0
+   },
+   "ai": null,
+   "executed": {
+    "GOLDBEES": 50,
+    "SILVERBEES": 0,
+    "HINDCOPPER": 0
+   }
+  },
+  "clamps": [
+   "no_add Gold 100→47%",
+   "provisional ALL",
+   "ramp_in ALL"
+  ]
+ },
+ "twins_view": {
+  "since": "2026-11-23",
+  "asof": "2026-12-22",
+  "rows": [
+   {
+    "name": "Real book",
+    "value": 93820.56,
+    "ret_pct": -0.818,
+    "dd_pct": -2.24
+   },
+   {
+    "name": "Always-invested default",
+    "value": 93274.54,
+    "ret_pct": -1.395,
+    "dd_pct": -4.582
+   },
+   {
+    "name": "Gold+NIFTY sink",
+    "value": 93379.6,
+    "ret_pct": -1.284,
+    "dd_pct": -3.143
+   },
+   {
+    "name": "No silver rule",
+    "value": 92890.75,
+    "ret_pct": -1.801,
+    "dd_pct": -4.746
+   },
+   {
+    "name": "Gold–silver ratio tilt",
+    "value": 93176.08,
+    "ret_pct": -1.499,
+    "dd_pct": -4.608
+   },
+   {
+    "name": "Buy&hold gold",
+    "value": 92882.1,
+    "ret_pct": -1.81,
+    "dd_pct": -4.632
+   },
+   {
+    "name": "Buy&hold gold+NIFTY",
+    "value": 93829.84,
+    "ret_pct": -0.808,
+    "dd_pct": -3.139
+   }
+  ]
+ },
+ "fixed_today": [],
+ "system_health": "Watchdog: 13 checks today, 5 problems, see incidents",
+ "thrift": true,
+ "fallback_dates": [
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-12-03",
+  "2026-12-17"
+ ],
+ "fallback": true,
+ "fallback_summary": "On 22 December 2026, the market was open and no trades were made. The portfolio closed at 93,776.6, down 563.45 for the day. It finished 18,777 above the 75,000 account stop and 7.3% below its peak, with brake level 0 and no warnings."
+}
