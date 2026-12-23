@@ -607,7 +607,7 @@ def test_invalidate_wording_is_close_below_only_in_the_playbooks_and_docs():
     c = flat("routines/_common.md")
     assert "only `close_below:SYMBOL:price`" in c and "up to 8" in c and "`close_above`, `regime_is`, `date`" in c and "are refused" in c
     assert "`close_below:SYMBOL:price` or `close_above" not in c and "also `regime_is" not in c
-    for name in ("routines/premarket.md", "routines/allocation.md", "routines/fastlane.md"):
+    for name in ("routines/premarket.md", "routines/premarket_v3.md", "routines/allocation.md", "routines/allocation_v3.md", "routines/fastlane.md"):
         s = read(name)
         assert "close_above" not in s and "regime_is" not in s, name
     d = flat("docs/v3/ALLOCATION_SCHEMA.md")
@@ -615,11 +615,11 @@ def test_invalidate_wording_is_close_below_only_in_the_playbooks_and_docs():
 
 
 def test_weight_window_wording_everywhere():
-    for name in ("routines/_common.md", "routines/premarket.md", "routines/allocation.md", "docs/v3/CLAUDE_INVARIANTS_DRAFT.md"):
+    for name in ("routines/_common.md", "routines/premarket_v3.md", "routines/allocation_v3.md", "docs/v3/CLAUDE_INVARIANTS_DRAFT.md"):
         s = flat(name)
         assert "within 0.01" not in s and "0.99 to 1.01" not in s, name
     assert "total 1.00 within 0.02" in flat("routines/_common.md")
-    assert "0.98 to 1.02" in flat("routines/premarket.md") and "below 0.98 and above 1.02" in flat("routines/allocation.md")
+    assert "0.98 to 1.02" in flat("routines/premarket_v3.md") and "below 0.98 and above 1.02" in flat("routines/allocation_v3.md")
     assert "(within 0.02; aim for exactly 1.00)" in flat("docs/v3/CLAUDE_INVARIANTS_DRAFT.md")
     assert "tolerates float rounding" in flat("routines/_common.md") and "0.70 + 0.20 + 0.08" in flat("routines/_common.md")
 
@@ -635,7 +635,7 @@ def test_quorum_wording():
     c = flat("routines/_common.md")
     assert "WITH price history" in c and "`degraded`" in c and "`desks.quorum` (2) of macro, gold, silver and copper" in c
     assert "at least 2 LLM desks exist" not in c
-    pm = flat("routines/premarket.md")
+    pm = flat("routines/premarket_v3.md")
     assert "at least 2 of macro, gold, silver and copper with status `ok`" in pm and "abstain and risk do not count" in pm and "`degraded`" in pm
     assert "fewer than 2 of macro, gold, silver and copper with status `ok`" in flat("routines/desk_risk.md")
     d = flat("tools/desk.py")
@@ -643,13 +643,13 @@ def test_quorum_wording():
 
 
 def test_premarket_hold_default_is_provisional():
-    pm = read("routines/premarket.md")
+    pm = read("routines/premarket_v3.md")
     forms = re.findall(r"allocation hold-default[^`\n]*", pm)
     assert len(forms) >= 2 and all("--phase provisional" in f for f in forms), forms
     step7 = pm[pm.index("7. **Write.**"):pm.index("8. **Notes.**")]
     assert "hold-default --phase provisional --note" in step7
     assert "No research possible: `python tools/guidance.py allocation hold-default --phase provisional --note" in pm
-    assert "hold-default --phase final --note" in read("routines/allocation.md")
+    assert "hold-default --phase final --note" in read("routines/allocation_v3.md")
     assert "`--phase` defaults to `final`" in flat("routines/_common.md")
 
 
@@ -686,9 +686,9 @@ def test_desk_metal_uses_lowercase_who_and_commit_message():
 
 def test_only_the_three_synthesis_sessions_stage_the_ledger():
     path = "memory/ltm/calibration.json"
-    assert path in read("routines/allocation.md").split("7. **Memory note and push.**")[1].split("## Output contract")[0]
+    assert path in read("routines/allocation_v3.md").split("7. **Memory note and push.**")[1].split("## Output contract")[0]
     assert re.search(r"git add state/allocation\.json state/guidance\.json memory/ltm/calibration\.json", read("routines/fastlane.md"))
-    pm = read("routines/premarket.md")
+    pm = read("routines/premarket_v3.md")
     assert "analysis memory)" in pm and path in pm                       # premarket stages the `memory` tree, which holds the ledger
     for name in ("desk_metal", "desk_risk", "desk_macro"):
         s = read(f"routines/{name}.md")

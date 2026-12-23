@@ -102,7 +102,8 @@ def test_report_notes_fallback_dates(tmp_path):
 
 @pytest.mark.parametrize("name", ["hourly", "premarket", "weekly", "incident", "fastlane", "daily_report"])
 def test_every_playbook_has_step_zero(name):
-    s = (ROOT / "routines" / f"{name}.md").read_text(encoding="utf-8")
+    body = {"premarket": "premarket_v3"}.get(name, name)             # premarket.md is the entry file; its step 0 lives in the v3 body
+    s = (ROOT / "routines" / f"{body}.md").read_text(encoding="utf-8")
     assert "## 0. Budget check" in s and "get_session" in s and "tools/budget.py mode" in s
     assert s.index("## 0. Budget check") < s.index("## Steps" if name != "incident" else "## 1. Context")
     assert "unavailable" in s and "THRIFT" in s
