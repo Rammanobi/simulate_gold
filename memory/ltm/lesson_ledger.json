@@ -108,6 +108,20 @@
     }
    ],
    "contradict": []
+  },
+  {
+   "id": "cf119ba5",
+   "text": "Price-shock buy blocks on 23 Dec (silver -3.57% gap, gold -1.52%) preceded lower closes, so the blocks avoided buying into a falling tape",
+   "status": "candidate",
+   "first_seen": "2026-12-23",
+   "source": "daily",
+   "support": [
+    {
+     "date": "2026-12-23",
+     "text": "SILVERBEES closed -3.59%, GOLDBEES -1.31% after 09:15 and 09:46 blocks"
+    }
+   ],
+   "contradict": []
   }
  ]
 }
