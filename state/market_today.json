@@ -1,20 +1,20 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "market": [
   {
-   "name": "GOLDBEES (prev close)",
-   "move_pct": -0.53,
-   "note": "Last close 102.49, gold regime DOWN"
+   "name": "GOLDBEES (NSE, 22 Dec)",
+   "move_pct": -1.79,
+   "note": "Closed 101.2; no overnight web research (THRIFT)"
   },
   {
-   "name": "SILVERBEES (prev close)",
-   "move_pct": -0.98,
-   "note": "Last close 141.04, silver regime DOWN"
+   "name": "SILVERBEES (NSE, 22 Dec)",
+   "move_pct": -3.81,
+   "note": "Closed 137.0"
   },
   {
-   "name": "HINDCOPPER (prev close)",
-   "move_pct": -1.03,
-   "note": "Last close 380.0, copper regime DOWN"
+   "name": "HINDCOPPER (NSE, 22 Dec)",
+   "move_pct": -0.74,
+   "note": "Closed 376.45"
   }
  ]
 }
