@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-22T14:16:35+05:30",
+ "updated": "2026-12-23T14:16:39+05:30",
  "bias": {
-  "GOLD": "block",
+  "GOLD": "neutral",
   "SILVER": "block",
   "COPPER": "block"
  },
- "note": "GOLD[DEFENSIVE]: LTM down, STM down, 101.30 -1.69% on day; block above floor. SILVER[DEFENSIVE]: 137.20 -3.67% on day, trend OFF; block. COPPER[DEFENSIVE]: 373.65 -1.48% on day, trend OFF; block.",
+ "note": "GOLD[DOWNTREND]: 101.64 -1.4% on day, LTM down; neutral (ceiling). SILVER[DEFENSIVE]: 137.01 -3.8% on day, trend OFF; block. COPPER[DEFENSIVE]: 378.15 +0.8% but LTM/STM down, results risk; block.",
  "prices_at_update": {
-  "GOLDBEES": 101.3,
-  "SILVERBEES": 137.2,
-  "HINDCOPPER": 373.65
+  "GOLDBEES": 101.64,
+  "SILVERBEES": 137.01,
+  "HINDCOPPER": 378.15
  },
  "alignment": {
-  "GOLD": "DEFENSIVE",
+  "GOLD": "DOWNTREND",
   "SILVER": "DEFENSIVE",
   "COPPER": "DEFENSIVE"
  }
