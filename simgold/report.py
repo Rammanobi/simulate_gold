@@ -787,7 +787,7 @@ THRIFT_LINE = "\U0001F4A1 Thrift mode: running on plan limits"
 
 
 def fallback_dates(root) -> list[str]:
-    """Days the DeepSeek fallback was used (state/fallback.json, written by tools/fallback_brain.py), newest last."""
+    """Days the DeepSeek fallback was used (state/fallback.json, written by the fallback report), newest last."""
     try:
         d = json.loads((Path(root) / "state" / "fallback.json").read_text(encoding="utf-8"))
         return [str(x)[:10] for x in (d.get("dates") or [])][-5:] if isinstance(d, dict) else []

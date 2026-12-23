@@ -1,9 +1,8 @@
 name: fallback
 
 # DeepSeek fallback for when the Claude routines cannot run (usage limit / credits used up). It does nothing unless
-# the watchdog says so. Two jobs of work:
-#   before 16:30 IST  tools/fallback_brain.py   SWITCHED OFF (owner decision 29 Nov 2026, fallback.brain_enabled: false in params.yaml):
-#                                               it prints 'switched off' and changes nothing; DeepSeek never sets a bias
+# the watchdog says so. One job of work (owner decision 29 Nov 2026: DeepSeek never sets a bias; the bias brain and the
+# bake-off harness are removed, DeepSeek only drafts the report message):
 #   after 16:30 IST   tools/fallback_report.py  builds the daily report and opens/updates a GitHub issue (GitHub emails
 #                                               the owner); optional SMTP email when the SMTP_* secrets exist
 # Triggers: watchdog.yml dispatches this when routines_silent is detected; 16:50 IST on weekdays as a catch-all.
@@ -71,10 +70,10 @@ jobs:
           if ! grep -q routines_silent "$RUNNER_TEMP/hc.txt"; then
             echo "Claude routines are running; fallback not needed" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
           fi
-          if [ "$(date +%H%M)" -lt 1630 ]; then
-            python tools/fallback_brain.py | tee -a "$GITHUB_STEP_SUMMARY"
-          else
+          if [ "$(date +%H%M)" -ge 1630 ]; then
             python tools/fallback_report.py --date "$TODAY" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "DeepSeek only drafts the daily report (after 16:30 IST); it never sets guidance" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           exit 0
       - name: Commit
