@@ -1,6 +1,6 @@
 {
- "for_date": "2026-12-23",
- "written": "2026-12-23T08:50:42+05:30",
+ "for_date": "2026-12-24",
+ "written": "2026-12-24T08:50:54+05:30",
  "by": "premarket",
  "phase": "provisional",
  "weights": "default",
@@ -12,13 +12,18 @@
   "silver": "missing",
   "copper": "missing",
   "risk": "missing",
-  "memory": "degraded"
+  "memory": "ok"
+ },
+ "default_at_write": {
+  "GOLDBEES": 1.0,
+  "SILVERBEES": 0.0,
+  "HINDCOPPER": 0.0
  },
  "prices_at_update": {
-  "GOLDBEES": 101.2,
-  "SILVERBEES": 137.0,
-  "HINDCOPPER": 376.45
+  "GOLDBEES": 101.69,
+  "SILVERBEES": 137.31,
+  "HINDCOPPER": 377.9
  },
  "budget": "THRIFT",
- "note": "THRIFT; yfinance missing so no price history/default preview; all three metals DOWN regime, theses cautious; default held"
+ "note": "THRIFT, no overnight research; all three metals DOWN regime, theses cautious, evidence mixed; default 100/0/0 held"
 }
