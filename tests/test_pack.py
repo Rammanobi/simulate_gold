@@ -461,6 +461,9 @@ def test_legacy_playbook_is_untouched_and_v2_handover_still_points_at_it():
     # (memory step 4 legitimately changed premarket_v2.md's web step to the narrow-prompt template; the rule steps are pinned by
     # tests/test_v3_playbooks.py and tests/test_web_budget.py, so the old byte-for-byte diff against origin/main no longer applies)
     assert "tools/guidance.py set --bias" in (PLAY / "premarket_v2.md").read_text()
+    # pinned: any later edit to the live v2 playbook must update this hash on purpose (owner reviews it)
+    import hashlib
+    assert hashlib.sha256((PLAY / "premarket_v2.md").read_bytes()).hexdigest() == "3ed5d8a214c447f2f2987f1fc3865ad2594be0b5b6f9f25aba41ed64a7ae5c02"
     assert "routines/premarket_v2.md" in (PLAY / "premarket.md").read_text() and "routines/hourly.md" in (PLAY / "allocation.md").read_text()
 
 

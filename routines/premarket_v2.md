@@ -1,6 +1,6 @@
-> **Legacy playbook (strategy v2/v1), kept verbatim.** Used while `strategy.mode` is `v2_trend` or `v1_scores`: `routines/premarket.md`
+> **Legacy playbook (strategy v2/v1), kept as the pre-v3 rules.** Used while `strategy.mode` is `v2_trend` or `v1_scores`: `routines/premarket.md`
 > hands over to this file in its step 1b. Under `v3_alloc` it is not used (rollback only). Content below is the premarket
-> playbook as it was before v3, unchanged.
+> playbook as it was before v3, apart from the narrow web-search step (memory step 4).
 
 # Routine: premarket (08:50 IST, Mon–Fri)
 

@@ -4,7 +4,7 @@ Paper trading only, no real money. Status: **dormant.** This branch adds the pla
 `desk_metal.md`, `desk_risk.md`, `premarket.md`, `allocation.md`, `-v3` steps in `fastlane.md`, `daily_report.md`, `weekly.md`), the
 draft invariants (`docs/v3/CLAUDE_INVARIANTS_DRAFT.md`) and AI-output eval assets (`tests/evals/v3/`). The engine code and the
 `tools/guidance.py allocation` and `tools/desk.py` tools are built in a parallel branch. Nothing changes while `strategy.mode`
-is `v2_trend`: `premarket.md` hands over to `premarket_v2.md` (the old playbook, verbatim) and `allocation.md` hands over to
+is `v2_trend`: `premarket.md` hands over to `premarket_v2.md` (the old playbook; only its web-search step was narrowed) and `allocation.md` hands over to
 `hourly.md`; every desk or allocation file written anyway is logged only.
 
 **Objective (owner, 17-18 Nov 2026): profit.** The account is always invested across GOLDBEES, SILVERBEES and HINDCOPPER; the
