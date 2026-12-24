@@ -15,6 +15,9 @@
   exists from 08:55 to the next morning. A run that starts late catches up with one immediate check.
 - At the on-time 08:55 event it also dispatches `morning-email.yml`, only if that file exists and `report.morning_email` is true
   (default false). A catch-up start (a later hop, a restart) never sends it, so the chain cannot mail twice.
+- **Daily report check (16:35 IST, trading days):** the relay started at the 15:20 hand-over waits and dispatches
+  `report-retry.yml` if `reports/daily/D.sent.json` is not on main. No catch-up after 16:35 (at most once a day); test runs with
+  `--until` never do it. The `report-retry` crons remain the fallback.
 - **Hand-over:** after 15:25 IST (or on a day with no more sessions) the last step of `market-hours.yml` dispatches the relay.
 
 ## Restart sources (one broken hop must not kill the chain)

@@ -136,7 +136,7 @@ def test_report_retry_backup_email_step_is_gated_and_uses_the_right_secrets():
     run = b["run"]
     assert 'status --date "$DAY")" = "backup_sent"' in run and '"$VERDICT" != "FORCE_BACKUP"' in run                      # never twice
     assert "Backup email not configured: add SMTP_USER, SMTP_APP_PASSWORD, REPORT_EMAIL secrets" in run
-    assert run.index("tools/backup_email.py") < run.index("mark-backup")
+    assert run.index("mark-backup") < run.index("tools/backup_email.py")
     assert "--dry-run" not in run and "echo \"$SMTP" not in run and "echo \"$REPORT_EMAIL" not in run
     # the secrets live only on that step, not on the job (the incident wake step never sees them)
     assert "SMTP_APP_PASSWORD" not in str(doc["jobs"]["retry"]["env"])
@@ -172,6 +172,16 @@ def test_market_hours_dispatches_its_own_next_session_safely():
     assert "actions/workflows/market-hours.yml/dispatches" in run and "-f ref=main" in run
     assert run.count("GITHUB_STEP_SUMMARY") >= 4                                      # every decision is logged
     assert "secrets." not in run
+
+
+def test_report_retry_claims_before_sending_so_a_failed_push_cannot_duplicate():
+    text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "report-retry.yml").read_text(encoding="utf-8")
+    run = next(s["run"] for s in yaml.safe_load(text)["jobs"]["retry"]["steps"] if s.get("name", "").startswith("Backup email"))
+    send = run.index("python tools/backup_email.py")
+    assert run.index("mark-backup") < run.index('publish "backup claim $DAY"') < send and run.count("mark-backup") == 1
+    assert run.index("git reset -q --hard origin/main") < send          # an unpushed claim is dropped, nothing sent
+    assert run.index('report_retry.py check --date "$DAY"') < send      # Claude may have sent meanwhile
+    assert "release; echo \"Backup email failed" in run
 
 
 def test_report_retry_has_the_1630_backup_crons():

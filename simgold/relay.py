@@ -26,6 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ENGINE_WF = "market-hours.yml"
 RELAY_WF = "engine-relay.yml"
 MORNING_EMAIL_WF = "morning-email.yml"
+REPORT_WF = "report-retry.yml"
+REPORT_CHECK = dtime(16, 35)            # just after report.backup_after (16:30); GitHub crons can run hours late
 START = dtime(8, 55)                     # first dispatch of the engine
 # Re-checks after the 08:55 start. 12:20/12:30 cover the morning run ending and the afternoon hand-over; the hourly ones keep a
 # relay alive until the last engine start (15:20), so there is always a relay or an engine run from 08:55 to the next morning.
@@ -225,6 +227,24 @@ class Relay:
             return None
 
     # -- steps
+    def report_check(self, now0: datetime, deadline: datetime) -> str:
+        """At 16:35 IST of a trading day, dispatch report-retry.yml unless today's sent marker is on main. Only the run that
+        began between the last engine check (15:20) and 16:35 does it: no catch-up later, so at most once a day. report-retry
+        itself decides whether anything is sent (SENT / BACKUP_SENT), and its crons remain the fallback."""
+        now0 = now0.astimezone(IST)
+        day = now0.date()
+        at = datetime.combine(day, REPORT_CHECK, IST)
+        if self.until is not None or not is_trading_day(day) or not (CHECKS[-1] <= now0.time() < REPORT_CHECK) or at > deadline:
+            return "not-due"
+        self._sleep_until(at)
+        try:
+            self.api("GET", f"repos/{self.repo}/contents/reports/daily/{day.isoformat()}.sent.json?ref=main")
+            self.log(f"report check: the report for {day} is sent, no dispatch")
+            return "sent"
+        except Exception as e:  # noqa: BLE001 - 404 = not sent; on any other error report-retry re-checks the marker itself
+            self.log(f"report check: no sent marker for {day} ({e})")
+        return "dispatched" if self._dispatch(REPORT_WF) else "failed"
+
     def duplicate_running(self) -> bool:
         """Another relay already IN PROGRESS (own run id excluded). The concurrency group queues a second one, so this is a safety net."""
         if self.test:
@@ -269,6 +289,7 @@ class Relay:
             return "duplicate"
         now0 = self.clock.now()
         deadline = now0 + HOP_MAX
+        self.report_check(now0, deadline)
         if self.until is not None:
             events = day_events(self.until, shift=True)
         else:

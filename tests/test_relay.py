@@ -27,6 +27,8 @@ class FakeApi:
         self.fail_list, self.fail_post = fail_list, fail_post
 
     def __call__(self, method, path, body=None):
+        if "/contents/" in path:
+            return {"name": "sent marker"}     # report already sent: the 16:35 check stays quiet
         if method == "GET":
             if self.fail_list:
                 raise OSError("api down")
@@ -53,6 +55,50 @@ def make(api, now, **kw):
     r = relay.Relay(api, "o/r", kw.pop("run_id", "100"), relay.VirtualClock(now), kw.pop("dry_run", False), out=out.append, **kw)
     r.lines = out
     return r
+
+
+# ---------------------------------------------------------------- 16:35 report check
+class ReportApi(FakeApi):
+    def __init__(self, sent=False, **kw):
+        super().__init__(**kw)
+        self.sent, self.asked = sent, []
+
+    def __call__(self, method, path, body=None):
+        if "/contents/" in path:
+            self.asked.append(path)
+            if self.sent:
+                return {"name": "marker"}
+            raise OSError("404")
+        return super().__call__(method, path, body)
+
+
+def test_report_check_dispatches_report_retry_at_1635_when_unsent():
+    api = ReportApi()
+    r = make(api, at(2026, 11, 13, 15, 20))
+    r.run()
+    assert api.asked[0] == "repos/o/r/contents/reports/daily/2026-11-13.sent.json?ref=main"
+    assert api.posts[0] == ("report-retry.yml", {"ref": "main"})          # no inputs: never force_backup
+    assert r.timeline[0][0] == at(2026, 11, 13, 16, 35) and api.dispatched().count("report-retry.yml") == 1
+
+
+def test_report_check_does_nothing_when_the_report_is_sent():
+    api = ReportApi(sent=True)
+    make(api, at(2026, 11, 13, 15, 21)).run()
+    assert api.asked and "report-retry.yml" not in api.dispatched()
+
+
+@pytest.mark.parametrize("now,kw", [
+    (at(2026, 11, 13, 16, 35), {}),                                   # already past: no catch-up, at most once a day
+    (at(2026, 11, 13, 21, 0), {}),
+    (at(2026, 11, 13, 10, 0), {}),                                    # before 15:20: the hand-over run does it
+    (at(2026, 11, 14, 15, 30), {}),                                   # Saturday
+    (at(2026, 11, 24, 15, 30), {}),                                   # holiday
+    (at(2026, 11, 13, 15, 30), {"until": at(2026, 11, 13, 15, 31)}),  # test run
+])
+def test_report_check_not_due(now, kw):
+    api = ReportApi()
+    make(api, now, **kw).run()
+    assert not api.asked and "report-retry.yml" not in api.dispatched()
 
 
 # ---------------------------------------------------------------- next start
