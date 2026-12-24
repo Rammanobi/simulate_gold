@@ -147,9 +147,37 @@ details.sub>summary{cursor:pointer;color:var(--muted);font-size:13px}
  body.dopen #scrim{display:block}
  .hero2 .pill{margin-left:0}
 }
+/* daily view */
+#daily{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:start}
+#daily:empty{display:none}
+.dv-col{display:grid;gap:10px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.dv-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;grid-column:1/-1}
+.dv-head h1{margin:0;font-size:22px;letter-spacing:-.015em}
+.dv h3{margin:6px 2px 0;font-size:16px}
+.dv .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:0}
+.dv .status{border:2px solid var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--card))}
+.dv .todo{border:2px solid var(--muted)}
+.dv .t{font-weight:700;font-size:15.5px}.dv .big2{font-weight:750;font-size:20px}
+.dv .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dv .m{color:var(--muted)}
+.dv .ln{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+.rm{color:#c62828;font-weight:700;background:none;border:0;padding:2px 0;white-space:nowrap}
+.dv-metals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px}
+@media(min-width:900px){#daily{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:12px 20px}}
+@media(max-width:899px){#daily .dv-col{display:contents}#daily .dv-head,#daily .status{order:-2}#daily .money,#daily .dv-metals{order:-1}#daily .cmp{order:1}}
+.read{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto}
+.read[hidden]{display:none}
+.read .sheet{max-width:640px;margin:0 auto;padding:16px 20px 32px}
+.read h2{font-size:22px;text-transform:none;letter-spacing:-.01em;color:var(--ink);margin:8px 0}
+.read h4{margin:16px 0 4px;font-size:15px}
+.read table{width:100%;border-collapse:collapse}
+.read td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.read td+td{text-align:right;font-weight:650;padding-left:12px}
+.read p{margin:0}.read a{color:var(--cash)}
 </style></head><body>
 <div class="bar"><div class="brand">Metals Daybook <small>paper money</small></div><button class="ibtn" id="theme" title="Theme: auto" aria-label="Toggle theme">◐</button></div>
 <main id="app">
+<div id="daily"></div>
 <div id="top"></div>
 <section class="card map" id="map-card"><div class="dwrap-slot" style="display:contents" id="map"></div></section>
 <section class="card" id="hold"></section>
@@ -157,6 +185,7 @@ details.sub>summary{cursor:pointer;color:var(--muted);font-size:13px}
 <section class="card" id="trades"></section>
 </main>
 <div id="scrim"></div>
+<div id="read" class="read" role="dialog" aria-modal="true" aria-label="Read more" hidden></div>
 <aside id="drawer" aria-hidden="true" aria-label="Day detail"></aside>
 <script>
 /* ===== Metals Daybook: Money map. Paper money only. No external libraries. ===== */
@@ -229,7 +258,7 @@ function normalise(r) {
     alloc: normAlloc(n.alloc || last.alloc), dayProfit: n.day_profit != null ? n.day_profit : last.dayProfit, idle: n.idle_instrument || last.idle, live: false};
   now.overall = now.total - start; now.overallPct = (now.total / start - 1) * 100;
   now.dayPct = now.total - now.dayProfit ? now.dayProfit / (now.total - now.dayProfit) * 100 : 0;
-  return {start: start, days: days, tradesAll: tradesAll, now: now, byDate: Object.fromEntries(days.map((d, i) => [d.date, i]))};
+  return {start: start, days: days, tradesAll: tradesAll, now: now, daily: r.daily || null, byDate: Object.fromEntries(days.map((d, i) => [d.date, i]))};
 }
 
 /* ---------- live overlay: now.json (contract v:1) on top of the last day ---------- */
@@ -394,8 +423,48 @@ async function loadDetails(date) { const body = $('#detbody'); if (!body) return
     if (sel !== date) return; body.innerHTML = detailsHtml(e.doc); }
   catch (err) { if (sel === date) body.innerHTML = '<div class="empty">Could not load the decisions of this day (offline, or not pushed yet). Open the page with a connection to see them.</div>'; } }
 
+/* ---------- daily view (words and checks from data.daily; money from the live "now") ---------- */
+const RM = k => '<button class="rm" data-read="' + esc(k) + '">Read more \u2192</button>';
+function dvMoney(n) { /* rounded lines that add up to the rounded account value: the rounding sits in cash */
+  const by = Object.fromEntries(n.holdings.map(h => [h.symbol, h])), total = Math.round(n.total); let sum2 = 0;
+  const rows = FUNDS.map((f, i) => { const h = by[f.sym], px = n.prices[f.sym], meta = (D.daily.metals[i] || {}), unit = f.sym === 'HINDCOPPER' ? 'share' : 'unit';
+    const head = '<div class="r ln"><span class="t">' + f.name + ' <span class="m">' + esc(meta.arrow) + ' ' + esc(meta.trend) + '</span></span><span class="t">';
+    if (!h || !h.units) return head + 'Nothing invested</span></div><div class="r m"><span>' + (px != null ? 'Now ' + fmtINR(px, 2) + ' a ' + unit : 'No price saved') + '</span></div>';
+    const worth = Math.round(h.value), put = Math.round(h.invested), g = worth - put; sum2 += worth;
+    return head + 'Worth ' + fmtINR(worth) + '</span></div><div class="r m"><span>' + h.units + ' ' + unit + (h.units === 1 ? '' : 's') + (px != null ? ', now ' + fmtINR(px, 2) + ' each' : '') + '</span><span>You put in ' + fmtINR(put) + '</span></div>' +
+      '<div class="r"><span></span><b>' + (g > 0 ? '\u2191 Gain ' : g < 0 ? '\u2193 Loss ' : '\u2192 No gain or loss ') + (g ? fmtINR(Math.abs(g)) : '') + '</b></div>'; }).join('');
+  return rows + '<div class="r ln t"><span>Cash</span><span>' + fmtINR(total - sum2) + '</span></div><div class="r ln t"><span>Account value</span><span>' + fmtINR(total) + '</span></div>'; }
+function dvChart(c) { const w = 520, h = 200, pt = 16, pb = 20, rows = c.rows, n = rows.length;
+  const all = rows.flatMap(r => [r[1], r[2]]).concat([D.start]), lo = Math.min.apply(null, all) * .995, hi = Math.max.apply(null, all) * 1.003;
+  const X = i => 4 + i / (n - 1) * (w - 12), Y = v => pt + (hi - v) / (hi - lo) * (h - pt - pb);
+  const path = k => 'M' + rows.map((r, i) => X(i).toFixed(1) + ',' + Y(r[k]).toFixed(1)).join('L');
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block" role="img" aria-label="Your account ' + fmtINR(c.you) + '; only gold ' + fmtINR(c.gold) + '">' +
+    '<line x1="4" x2="' + (w - 8) + '" y1="' + Y(D.start) + '" y2="' + Y(D.start) + '" stroke="var(--line)" stroke-width="1.5"/><text x="' + (w - 8) + '" y="' + (Y(D.start) - 5) + '" text-anchor="end" font-size="13" fill="var(--muted)">' + fmtINR(D.start) + ' start</text>' +
+    '<path d="' + path(2) + '" fill="none" stroke="var(--flat)" stroke-width="2" stroke-dasharray="5 4"/><path d="' + path(1) + '" fill="none" stroke="#257de0" stroke-width="3"/>' +
+    '<text x="4" y="' + (h - 4) + '" font-size="13" fill="var(--muted)">' + fmtDate(c.since) + '</text></svg>' +
+    '<div class="r" style="font-size:13px"><b style="color:#257de0">Your account ' + fmtINR(c.you) + ' (solid)</b><span class="m">Only gold ' + fmtINR(c.gold) + ' (dashed)</span></div>'; }
+function dailyHtml(n) { const d = D.daily; if (!d) return '';
+  const total = Math.round(n.total), diff = total - D.start, move = Math.round(n.dayProfit || 0), stale = d.date !== n.date;
+  const headline = (diff > 0 ? 'Above' : diff < 0 ? 'Below' : 'At') + ' your start of ' + fmtINR(D.start);
+  const change = move > 0 ? '\u2191 Up ' + fmtINR(move) + ' today' : move < 0 ? '\u2193 Down ' + fmtINR(-move) + ' today' : '\u2192 No change today';
+  const points = d.points.length ? d.points.map((p, i) => '<div class="box"><div class="t">' + (i + 1) + '. ' + esc(p.title) + '</div><div class="r"><span class="m">' + esc(p.sub) + '</span>' + RM(p.key) + '</div></div>').join('') : '<div class="box t">Nothing unusual to report</div>';
+  const todo = '<div class="box todo"><div class="t">' + esc(d.todo_title) + '</div>' + d.todos.map(t => '<div class="r"><span>\u2022 ' + esc(t.text) + '</span>' + RM(t.key) + '</div>').join('') + '</div>';
+  const cards = '<div class="box dv-metals">' + d.metals.map(c => '<div><div class="t">' + esc(c.name) + '</div><b>' + esc(c.arrow) + ' ' + esc(c.trend) + '</b><div class="m">' + esc(c.today) + '<br>' + esc(c.own) + '</div></div>').join('') + '</div>';
+  const cmp = d.compare ? '<div class="box cmp"><div class="t">' + esc(d.compare.title) + '</div><div class="r"><span class="m">' + esc(d.compare.sub) + (stale ? ', to ' + fmtDate(d.date) : '') + '</span>' + RM('gold') + '</div>' + dvChart(d.compare) + '</div>' : '';
+  return '<div class="dv-head"><h1>Daily view, ' + fmtDate(n.date) + '</h1><span class="m">Pretend money</span></div>' +
+    '<div class="dv-col dv"><div class="box status"><div class="big2">' + headline + '</div><div>Value ' + fmtINR(total) + ' &nbsp;' + change + '</div><div>' + esc(d.health) + (stale ? ' <span class="m">(checks as of ' + fmtDate(d.date) + ')</span>' : '') + '</div></div>' +
+    '<h3>What you should know</h3>' + points + '<h3>Do you need to do anything?</h3>' + todo + '</div>' +
+    '<div class="dv-col dv"><div class="box money"><div class="r"><span class="t">Your money</span><span class="m">' + (n.live ? 'Prices at ' + fmtDate(n.date) + ', ' + fmtTime(n.asOf) : esc(d.price_time)) + '</span></div>' + dvMoney(n) +
+    '<div class="r"><span class="m">' + esc(stale ? 'Today\u2019s trades are listed below' : d.trades_line) + '</span>' + RM('today') + '</div></div>' + cards + cmp + '</div>'; }
+function readHtml(x) { const det = x.detail || x; let h = '<div class="sheet"><button class="rm" data-read-close style="color:var(--cash)">\u2190 Back</button><h2>' + esc(x.title) + '</h2><h4>What happened</h4><p>' + esc(x.happened) + '</p><h4>Why it matters</h4><p>' + esc(x.matters) + '</p>';
+  if (x.numbers.length) h += '<h4>The numbers</h4><table>' + x.numbers.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>';
+  h += '<h4>What to do</h4>' + (x.steps.length ? '<ol>' + x.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' : '<p>Nothing.</p>');
+  return h + '<h4>Where this comes from</h4>' + x.sources.map(s => '<div><a href="https://github.com/' + REPO + '/blob/main/' + encodeURI(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a> <span class="m">' + esc(s[1]) + '</span></div>').join('') + '</div>'; }
+function openRead(k) { const x = D.daily && D.daily.details[k]; if (!x) return; const el = $('#read'); el.innerHTML = readHtml(x); el.hidden = false; el.scrollTop = 0; }
+function closeRead() { $('#read').hidden = true; }
+
 /* ---------- render ---------- */
-function renderTop() { const n = view(); $('#top').innerHTML = topHtml(n); $('#map').innerHTML = mapHtml(n); $('#hold').innerHTML = holdHtml(n); paintStatus();
+function renderTop() { const n = view(); $('#daily').innerHTML = dailyHtml(n); $('#top').innerHTML = topHtml(n); $('#map').innerHTML = mapHtml(n); $('#hold').innerHTML = holdHtml(n); paintStatus();
   const vp = $('#viewpill'); if (vp && sel) { vp.textContent = 'viewing ' + fmtDate(sel); vp.classList.add('show'); } }
 function renderAll() { renderTop(); $('#cal').innerHTML = calHtml(); $('#trades').innerHTML = tradesHtml(); const hm = $('#hm'); hm.scrollLeft = hm.scrollWidth; if (sel && D.byDate[sel] != null) openDay(sel); else if (sel) closeDay(); }
 
@@ -413,6 +482,8 @@ let EMB_KEY = {as_of: EMBEDDED.as_of, n: EMBEDDED.days.length};
 
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
+  const rm = e.target.closest('[data-read]'); if (rm) { openRead(rm.dataset.read); return; }
+  if (e.target.closest('[data-read-close]')) { closeRead(); return; }
   const c = e.target.closest('.cell[data-date]'); if (c) { openDay(c.dataset.date); return; }
   const t = e.target.closest('.trade[data-date]'); if (t && !t.closest('#drawer')) { openDay(t.dataset.date, true); return; }
   if (e.target.closest('#dclose') || e.target.id === 'scrim') { closeDay(); return; }
@@ -421,7 +492,7 @@ document.addEventListener('click', e => {
 document.addEventListener('toggle', e => { const t = e.target;
   if (t.id === 'det' && t.open) loadDetails(t.dataset.date);
   if (t.id === 'mins' && t.open) { const e2 = DET[sel]; if (e2 && !$('#minbody').firstChild) $('#minbody').innerHTML = minsHtml(e2.doc); } }, true);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDay(); else if (sel && e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } else if (sel && e.key === 'ArrowRight') { step(1); e.preventDefault(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeRead(); closeDay(); } else if (sel && e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } else if (sel && e.key === 'ArrowRight') { step(1); e.preventDefault(); } });
 function hl(sym, on) { const m = $('#map-card'); if (!m) return; m.classList.toggle('hl', on); $$('[data-seg]', m).forEach(x => x.classList.toggle('on', on && x.dataset.seg === sym)); }
 document.addEventListener('pointerover', e => { const s = e.target.closest('#map-card [data-seg]'); if (s) hl(s.dataset.seg, true); });
 document.addEventListener('pointerout', e => { const s = e.target.closest('#map-card [data-seg]'); if (s) hl(null, false); });

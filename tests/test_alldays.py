@@ -201,7 +201,8 @@ def test_template_has_the_required_hooks_and_no_external_scripts():
                  "max-width:700px", "prefers-color-scheme:dark", "dashboard-"):
         assert hook in TEMPLATE, hook
     assert not re.findall(r"<script[^>]+src=", TEMPLATE) and "http://" not in TEMPLATE
-    assert re.findall(r"https://[^\s\"')]+", TEMPLATE) and all("githubusercontent" in u or "RAW" in u or u.startswith("https://raw.") for u in re.findall(r"https://[^\s\"')]+", TEMPLATE))
+    assert re.findall(r"https://[^\s\"')]+", TEMPLATE) and all("githubusercontent" in u or "RAW" in u or u.startswith("https://raw.") or u == "https://github.com/"   # plain "Read more" links
+                                                                      for u in re.findall(r"https://[^\s\"')]+", TEMPLATE))
 
 
 def test_template_javascript_is_valid():

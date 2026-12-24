@@ -16,7 +16,7 @@ import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-from simgold import budget, config, holdings as holdings_mod, reportblocks, trend
+from simgold import budget, config, daily, holdings as holdings_mod, reportblocks, trend
 from simgold.summary import money_summary, read_archive
 from simgold.inboxlink import INBOX_LABEL, daily_item_id, inbox_link
 
@@ -761,6 +761,13 @@ def build_day(date: str, root: Path, holiday: str | None = None) -> dict:
                 day["subject"] = subject_line(day)
     except Exception:          # the wording is extra; never fail the report over it
         pass
+    try:       # the plain-words daily view (report.portfolio_style: DAILY); any problem leaves the COMPACT layout
+        if (day.get("money_summary") or {}).get("funds", {}).get("style") == daily.STYLE:
+            model = daily.from_report(day, date, root, _holidays(Path(root)))
+            if model:
+                day["daily"] = model
+    except Exception as e:     # noqa: BLE001 - never fail the report over it
+        print(f"report: daily view not built ({type(e).__name__}: {e})", file=sys.stderr)
     day["fixed_today"] = fixed_today(date, root)
     day["system_health"] = system_health(date, root)
     day["thrift"] = budget.is_thrift(Path(root) / "state")
@@ -1140,7 +1147,8 @@ def summarize(day: dict) -> str:
     if r == 0:
         head = "Flat day: no change in value"
     else:
-        head = f"{size} {'green' if r > 0 else 'red'} day: {sg(pnl)}"
+        word = "red" if r < 0 else "green" if _num(p.get("close"), 0) > START_CAPITAL else "up"
+        head = f"{size} {word} day: {sg(pnl)}"
     sells = [x for x in d if x["action"] == "SELL" and x["pnl"] is not None]
     bits = []
     wins = [x for x in sells if _round(x["pnl"]) > 0]
@@ -1175,7 +1183,7 @@ def subject_line(day: dict) -> str:
     if (day.get("today_gap") or {}).get("since"):      # a session was not recorded: this is the change since the older close
         since = f" since {_dlabel(day['today_gap']['since'])}"
     if r > 0:
-        return f"Metals Daybook · 📈 {label} · {sg(pnl)}{since} (green)"
+        return f"Metals Daybook · 📈 {label} · {sg(pnl)}{since} ({'green' if _num(day['portfolio'].get('close'), 0) > START_CAPITAL else 'up'})"
     if r < 0:
         return f"Metals Daybook · 📉 {label} · {sg(pnl)}{since} (red)"
     return f"Metals Daybook · 📊 {label} · ₹0{since} (flat)"
@@ -1803,7 +1811,13 @@ def _compact_failed(kind: str, day: dict, err: Exception) -> None:
 
 def _is_compact(day: dict, style: str | None = None) -> bool:
     s = str(style or ((day.get("money_summary") or {}).get("funds") or {}).get("style") or "").upper()
-    return s == COMPACT and bool(day.get("money_summary"))
+    return s in (COMPACT, daily.STYLE) and bool(day.get("money_summary"))
+
+
+def _is_daily(day: dict) -> bool:
+    """The DAILY view is for the evening report of a trading day; morning and market-closed emails keep the compact layout."""
+    return bool(day.get("daily")) and day.get("kind") != "morning" and not day.get("closed") \
+        and ((day.get("money_summary") or {}).get("funds") or {}).get("style") == daily.STYLE
 
 
 def _vs_gold(date: str, root: Path, day: dict) -> dict | None:
@@ -2587,6 +2601,11 @@ def _morning_fallback_note(day: dict) -> list[str]:
 
 def render_email(day: dict, report_url: str | None = None, sample: bool = False, inbox_url: str | None = None) -> str:
     day = prepare(day)
+    if _is_daily(day):
+        try:
+            return daily.email_html(day["daily"], report_url, sample)
+        except Exception as e:  # noqa: BLE001 - fall back to the compact renderer
+            _compact_failed("daily html", day, e)
     if _is_compact(day):
         try:
             return render_compact_email(day, report_url, sample, inbox_url)
@@ -2742,6 +2761,11 @@ def _inbox_text(day: dict, inbox_url: str | None, sample: bool) -> list[str]:
 
 def render_text(day: dict, sample: bool = False, inbox_url: str | None = None, report_url: str | None = None) -> str:
     day = prepare(day)
+    if _is_daily(day):
+        try:
+            return daily.email_text(day["daily"], report_url, sample)
+        except Exception as e:  # noqa: BLE001
+            _compact_failed("daily text", day, e)
     if _is_compact(day):
         try:
             return render_compact_text(day, report_url, sample, inbox_url)
