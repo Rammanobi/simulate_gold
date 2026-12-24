@@ -7,10 +7,11 @@ name: report-retry
 # BACKUP AT 16:30 (owner approval 2026-10-29, report.backup_after): on a trading day, if by 16:30 IST the report is not SENT
 # (routine commit + reports/daily/D.sent.json), verdict BACKUP sends the code backup at once, status becomes backup_sent and
 # the Claude retries stop for that day. Extra crons below make sure a run lands right after 16:30 (GitHub may be late).
+# GitHub crons have run ~9 h late, so engine-relay also dispatches this workflow at 16:35 IST when the report is not sent; the crons stay as fallback.
 # LEGACY BACKUP EMAIL: when the 8th attempt was fired more than 90 min ago and the report is still not pushed (verdict GIVE_UP),
 # tools/backup_email.py sends the deterministic report once by Gmail SMTP to REPORT_EMAIL (subject "... · backup (Claude
 # unavailable)"; a DeepSeek summary paragraph is added when DEEPSEEK_API_KEY is set and Claude wrote no market notes),
-# then `report_retry.py mark-backup` sets the status "backup_sent" so it is never sent twice. Secrets: SMTP_USER,
+# `report_retry.py mark-backup` sets the status "backup_sent" and pushes it BEFORE the send (released if the send fails), so it is never sent twice. Secrets: SMTP_USER,
 # SMTP_APP_PASSWORD (Gmail app password), REPORT_EMAIL; optional DEEPSEEK_API_KEY. See docs/BACKUP_EMAIL.md.
 # Manual test: Run workflow with force_backup = true and a date sends the backup for that date immediately.
 on:
@@ -116,13 +117,35 @@ jobs:
           if [ -z "$SMTP_USER" ] || [ -z "$SMTP_APP_PASSWORD" ] || [ -z "$REPORT_EMAIL" ]; then
             echo "Backup email not configured: add SMTP_USER, SMTP_APP_PASSWORD, REPORT_EMAIL secrets" >> "$GITHUB_STEP_SUMMARY"; exit 0
           fi
+          # CLAIM BEFORE SENDING: "backup_sent" must be on main first, so a failed push can never lead to a second email
+          git config user.name "simgold-report-retry"; git config user.email "actions@users.noreply.github.com"
+          publish() {
+            git add -A -- state/report_retry.json
+            git diff --cached --quiet || git commit -qm "report-retry: $1"
+            for i in 1 2 3; do git pull --rebase --autostash -X theirs -q || git rebase --abort; git push -q && return 0; sleep 5; done
+            return 1
+          }
+          before="$RUNNER_TEMP/report_retry.before"
+          if [ -f state/report_retry.json ]; then cp state/report_retry.json "$before"; fi
+          python tools/report_retry.py mark-backup --date "$DAY"
+          if ! publish "backup claim $DAY"; then
+            git reset -q --hard origin/main
+            echo "Could not push the claim; nothing sent, the next run tries again" >> "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
+          release() {
+            if [ -f "$before" ]; then cp "$before" state/report_retry.json; else rm -f state/report_retry.json; fi
+            publish "backup claim released $DAY" || echo "Claim NOT released: send $DAY by hand (force_backup)" >> "$GITHUB_STEP_SUMMARY"
+          }
+          if [ "$VERDICT" != "FORCE_BACKUP" ] && [ "$(python tools/report_retry.py check --date "$DAY")" = "SENT" ]; then
+            release
+            echo "The report for $DAY was sent meanwhile; no backup" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
           set +e
           python tools/backup_email.py --date "$DAY" > "$RUNNER_TEMP/backup.txt" 2>&1
           code=$?
           set -e
           cat "$RUNNER_TEMP/backup.txt"; cat "$RUNNER_TEMP/backup.txt" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$code" -ne 0 ]; then echo "Backup email failed (exit $code); the next run tries again" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
-          python tools/report_retry.py mark-backup --date "$DAY"
+          if [ "$code" -ne 0 ]; then release; echo "Backup email failed (exit $code); the next run tries again" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
 
       - name: Commit the retry state
         if: always()

@@ -7,12 +7,14 @@ retries it (30 min after the close, then 60 min, then every 2 h).
 **Guarantee (owner approval 2026-10-29):** if by `report.backup_after` (`config/params.yaml`, `"16:30"` IST) on a
 trading day the report is not SENT (routine commit plus `reports/daily/D.sent.json`), `report-retry.yml` sends a
 **backup email** at once, once. Extra crons at 16:30, 16:45, 17:00 and 17:30 IST make a run land right after 16:30;
-GitHub may be late, and any run after 16:30 qualifies because the tool uses real time. Rules:
+GitHub may be late (up to ~9 h seen), so `engine-relay` also dispatches the workflow at 16:35 IST when the report is not sent
+(`docs/RELAY.md`). Any run after 16:30 qualifies because the tool uses real time. Rules:
 
 - After the backup, `state/report_retry.json` gets the status `backup_sent`: no second backup, and no more Claude
   retries for that day (saves usage). If Claude sends its report later anyway, nothing else happens.
 - Before 16:30 the Claude retries run as before. Weekends and holidays: nothing is sent.
-- If the send fails the run fails and the next scheduled run tries again.
+- `backup_sent` is pushed to main **before** sending; if that push fails nothing is sent. If the send fails the claim is
+  released, the run fails and the next run tries again. A run killed between claim and send sends nothing (use `force_backup`).
 - The old "after 8 failed retries" path (`GIVE_UP`) remains only as a legacy fallback and is normally unreachable.
 
 - `tools/backup_email.py` builds the normal report with Python (numbers from the logs, no AI) and sends it with
