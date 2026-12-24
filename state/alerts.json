@@ -183,16 +183,17 @@
    "issue": null,
    "issue_url": "",
    "last_seen": 1798105909.9431434,
+   "resolved_at": 1798111482.834576,
    "resolved_emailed": false,
    "severity": "medium",
-   "status": "open",
+   "status": "resolved",
    "step": "guidance_stale"
   },
   "watchdog|holiday_calendar_missing|": {
    "acked": false,
    "category": "invariant_warning",
    "component": "watchdog",
-   "count": 194,
+   "count": 195,
    "deferred": false,
    "detail": "simgold/market.py has no NSE holiday list for 2027; add the official NSE circular dates (month-end and last-3-days rules count holidays as trading days without it)",
    "emails": [],
@@ -202,7 +203,7 @@
    "incident_id": "",
    "issue": null,
    "issue_url": "",
-   "last_seen": 1798105909.9431434,
+   "last_seen": 1798111482.7307777,
    "resolved_emailed": false,
    "severity": "medium",
    "status": "open",
@@ -244,9 +245,10 @@
    "issue": null,
    "issue_url": "",
    "last_seen": 1798105909.9431434,
+   "resolved_at": 1798111482.835544,
    "resolved_emailed": false,
    "severity": "high",
-   "status": "open",
+   "status": "resolved",
    "step": "routines_silent"
   },
   "watchdog|ticks_missing|": {
@@ -306,9 +308,10 @@
    "issue": null,
    "issue_url": "",
    "last_seen": 1798105909.9431434,
+   "resolved_at": 1798111482.8363724,
    "resolved_emailed": false,
    "severity": "medium",
-   "status": "open",
+   "status": "resolved",
    "step": "watchdog_stale"
   }
  },
