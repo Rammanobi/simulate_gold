@@ -36,9 +36,10 @@
    "issue": null,
    "issue_url": "",
    "last_seen": 1798018847.0948966,
+   "resolved_at": 1798105234.548088,
    "resolved_emailed": false,
    "severity": "low",
-   "status": "open",
+   "status": "resolved",
    "step": "price-gap"
   },
   "engine|tick|runtimeerror": {
@@ -320,8 +321,6 @@
   ]
  },
  "last_high_fire": 1798094809.6929016,
- "pending": [
-  "engine|price gap|"
- ],
+ "pending": [],
  "version": 1
 }
