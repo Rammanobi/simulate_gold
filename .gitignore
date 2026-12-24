@@ -10,3 +10,6 @@ state/.*.tmp
 
 # quarantined shadow-twin state (simgold/twins.py load_state): local only, never synced
 state/*.bad
+
+# per-session search index (tools/memindex.py): rebuilt locally, never committed
+.memindex.sqlite*

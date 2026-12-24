@@ -1,0 +1,5 @@
+[
+ {"date": "2027-01-13", "type": "CPI", "expect": "US inflation release"},
+ {"date": "2027-01-27", "type": "FOMC", "expect": "Federal Reserve rate decision"},
+ {"date": "2027-02-01", "type": "BUDGET", "expect": "Union Budget, watch bullion import duty"}
+]
