@@ -1,0 +1,43 @@
+name: failure-alerts
+
+# Silent failures (tools/failure_alerts.py): one issue per problem, a comment per new failing day, closed when healthy.
+# No secrets, email or AI. Separate from watchdog.yml, so it never cancels a queued incident or reminder run there.
+on:
+  schedule:
+    - cron: "40 5 * * 1-5"        # 11:10 IST (morning email)
+    - cron: "5 10 * * 1-5"        # 15:35 IST (allocation final)
+    - cron: "5 12 * * 1-5"        # 17:35 IST (backup email)
+    - cron: "30 15 * * 1-5"       # 21:00 IST (daily report)
+    - cron: "45 16 * * 1-5"       # 22:15 IST (catch-up)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read     # did a report-retry run fail?
+
+concurrency:
+  group: failure-alerts
+  cancel-in-progress: false
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: Asia/Kolkata
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Open or close failure issues
+        run: |
+          set -o pipefail
+          python tools/failure_alerts.py | tee -a "$GITHUB_STEP_SUMMARY"
