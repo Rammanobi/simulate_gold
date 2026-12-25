@@ -241,7 +241,7 @@ const miniSVG=(a,s)=>'<svg width="'+s+'" height="'+s+'" viewBox="-8 -8 16 16" ar
 const day=P.day_pnl,tone=day>0?'pos':day<0?'neg':'flat';
 const dt=new Date(D.date+'T00:00:00');
 const dateStr=D.weekday+', '+dt.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
-const verdict=day>0?"You're in the green":day<0?"You're in the red":"You're flat";
+const verdict=day>0?(p.close>(D.start_capital||100000)?"You're in the green":"Up on the day"):day<0?"You're in the red":"You're flat";
 const kick='<div class="kick"><span>'+esc(dateStr)+'</span>'+(D._note?'<span class="badge" title="'+esc(D._note)+'">SAMPLE</span>':'')+'</div>';
 const noteHtml=D._note?'<p class="note">'+esc(D._note)+'</p>':'';
 if(D.closed){

@@ -31,7 +31,7 @@ from pathlib import Path
 from _common import ROOT, parse_now, utf8_stdout
 
 import backup_email as BE
-from simgold import config
+from simgold import config, daily
 from simgold.market import IST, is_trading_day
 
 CUTOFF = dt.time(11, 0)
@@ -147,6 +147,8 @@ def git_publish(root: Path, message: str, retries: int = 3, sleep=time.sleep, cl
     git("config", "user.name", "simgold-morning-email")
     git("config", "user.email", "actions@users.noreply.github.com")
     git("add", "-A", "--", str(MARKER))
+    if (Path(root) / daily.MORNING_HEALTH).exists():
+        git("add", "--", str(daily.MORNING_HEALTH))
     if git("diff", "--cached", "--quiet").returncode != 0:
         if git("commit", "-q", "-m", message).returncode != 0:
             return False
@@ -175,6 +177,14 @@ def git_publish(root: Path, message: str, retries: int = 3, sleep=time.sleep, cl
     if claim:
         drop()
     return False
+
+
+def record(root: Path, date: str, sent: bool, out=print) -> None:
+    """state/morning_health.json for the daily view; never gets in the way of the send."""
+    try:
+        daily.record_morning(root, date, sent)
+    except OSError:
+        out("warning: could not record the morning email outcome")
 
 
 def build_message(subject: str, sender: str, recipient: str, text: str, html: str) -> EmailMessage:
@@ -263,11 +273,13 @@ def run(root: Path, date: str | None, environ, force=False, dry_run=False, now=N
         BE.send(msg, sender, password, recipient, smtp_factory)
     except Exception as e:  # noqa: BLE001 - never echo the exception text (it can hold addresses)
         (root / MARKER).unlink(missing_ok=True)
+        record(root, date, False, out)
         if publish:
             publish(f"morning-email: {date} claim released (send failed)", claim=False)
         out(f"SMTP failed: {type(e).__name__}")
         return 1
     write_marker(root, date, later, "sent")
+    record(root, date, True, out)
     if publish and not publish(f"morning-email: {date} sent"):
         out("warning: sent marker not pushed (the claim marker is already on main)")
     out(f"morning email sent to {BE.mask(recipient)}")

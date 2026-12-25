@@ -111,9 +111,9 @@ def figures(s):
 # ------------------------------------------------------------------ config
 def test_default_style_is_compact_and_ab_is_the_rollback():
     shipped = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "params.yaml").read_text(encoding="utf-8"))
-    assert shipped["report"]["portfolio_style"] == "COMPACT"
-    assert summary.portfolio_style({}) == "COMPACT" and summary.portfolio_style({"report": {"portfolio_style": "ab"}}) == "AB"
-    assert summary.portfolio_style({"report": {"portfolio_style": "zzz"}}) == "COMPACT"
+    assert shipped["report"]["portfolio_style"] == "DAILY"
+    assert summary.portfolio_style({}) == "DAILY" and summary.portfolio_style({"report": {"portfolio_style": "ab"}}) == "AB"
+    assert summary.portfolio_style({"report": {"portfolio_style": "zzz"}}) == "DAILY"
     d = pfx.make_day({}, [], {"GOLDBEES": 117.2}, "AB")
     h = report.render_email(d)
     assert report.FUNDS_TITLE in h and "WHY CASH" not in h
