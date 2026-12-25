@@ -9,7 +9,11 @@ state no longer describes that day: the issue is left as it is).
   backup_email   an hour after report.backup_after: a report-retry run failed that day and the report is still not delivered
   allocation     after 15:30 IST: state/allocation.json has no final by the allocation routine (strategy.mode v3_alloc)
   daily_report   after 21:00 IST: neither reports/daily/D.sent.json nor a backup_sent status
-A problem that is closed by hand is not reopened for the same day. Exit 1 when GitHub could not be read or written.
+One open issue per title (found by title, so a missing or dropped label makes no duplicate; the label is created or put
+back). Each further failing day adds one comment (GitHub notifies) and updates the body. The issue closes, with a comment,
+when the latest due day passes the check or the check is switched off; "unknown" never closes it. A problem closed by hand
+is not reopened for the same day. The repository is public: issue text is fixed sentences plus the day, never file
+contents. Exit 1 when GitHub could not be read or written.
 """
 from __future__ import annotations
 
@@ -26,6 +30,7 @@ from simgold import config
 from simgold.market import is_trading_day
 
 LABEL = "failure-alert"
+BOT = "github-actions[bot]"
 TITLES = {
     "morning_email": "Metals Daybook alert: morning email not sent",
     "backup_email": "Metals Daybook alert: backup email workflow failed",
@@ -109,28 +114,62 @@ def marker(key: str, day: str) -> str:
     return f"<!-- {LABEL}:{key}:{day} -->"
 
 
+WHAT = {
+    "morning_email": "state/morning_sent.json does not say the morning email was sent. Check the morning-email workflow "
+                     "(a send whose marker push failed also shows here).",
+    "backup_email": "A report-retry run failed and no report or backup email is recorded. Check the report-retry workflow.",
+    "allocation": "state/allocation.json has no final written by the allocation routine. Check the 14:40 routine.",
+    "daily_report": "Neither the daily report nor the backup email is recorded as sent. Check the daily_report routine "
+                    "and the report-retry workflow.",
+}
+
+
 def body_for(key: str, day: str, repo: str) -> str:
-    what = {
-        "morning_email": "state/morning_sent.json does not say the morning email was sent. Check the morning-email workflow "
-                         "(a send whose marker push failed also shows here).",
-        "backup_email": "A report-retry run failed and no report or backup email is recorded. Check the report-retry workflow.",
-        "allocation": "state/allocation.json has no final written by the allocation routine. Check the 14:40 routine.",
-        "daily_report": "Neither the daily report nor the backup email is recorded as sent. Check the daily_report routine "
-                        "and the report-retry workflow.",
-    }[key]
-    return (f"Trading day **{day}**: {what}\n\nRuns: https://github.com/{repo}/actions\n\n"
-            f"This issue closes itself when the check is healthy again. Paper trading only.\n\n{marker(key, day)}")
+    return (f"Trading day **{day}**: {WHAT[key]}\n\nRuns: https://github.com/{repo}/actions\n\n"
+            "Each further failing day adds a comment. This issue closes itself when the latest trading day passes the "
+            f"check (or the check is switched off). Paper trading only.\n\n{marker(key, day)}")
+
+
+def trusted(item: dict) -> bool:
+    """Written by this tool or a maintainer: anyone can open an issue or comment on a public repository."""
+    return ((item.get("user") or {}).get("login") == BOT
+            or item.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR"))
+
+
+def labelled(issue: dict) -> bool:
+    return any(x.get("name") == LABEL for x in issue.get("labels") or [])
+
+
+def list_issues(repo: str, gh) -> list[dict]:
+    """All open issues and the 100 most recently updated closed ones, not filtered by label."""
+    out, page = [], 1
+    while True:
+        batch = json.loads(gh(["api", f"repos/{repo}/issues?state=open&per_page=100&page={page}"]))
+        out += batch
+        if len(batch) < 100:
+            break
+        page += 1
+    return out + json.loads(gh(["api", f"repos/{repo}/issues?state=closed&sort=updated&direction=desc&per_page=100"]))
+
+
+def ensure_label(repo: str, gh) -> None:
+    try:
+        gh(["api", "-X", "POST", f"repos/{repo}/labels", "-f", f"name={LABEL}", "-f", "color=d73a4a"])
+    except Exception:  # noqa: BLE001 - it already exists; a real GitHub fault shows on the next call
+        pass
 
 
 def sync(results, repo: str, gh, dry_run: bool = False) -> list[str]:
     """Open, update or close the one issue of each problem."""
-    listed = json.loads(gh(["api", f"repos/{repo}/issues?state=all&labels={LABEL}&per_page=100"]))
+    listed = list_issues(repo, gh)
     said = []
     for key, day, healthy in results:
         if healthy is None:
             said.append(f"{key} {day}: unknown, left as it is")
             continue
-        mine = [i for i in listed if i.get("title") == TITLES[key] and "pull_request" not in i]
+        # a label can only be set by a maintainer, so it vouches for an issue as much as the author does
+        mine = [i for i in listed if i.get("title") == TITLES[key] and "pull_request" not in i
+                and (labelled(i) or trusted(i))]
         openi = sorted((i for i in mine if i.get("state") == "open"), key=lambda i: i["number"])
         path = f"repos/{repo}/issues"
         actions = []          # (words, gh args)
@@ -141,16 +180,25 @@ def sync(results, repo: str, gh, dry_run: bool = False) -> list[str]:
             actions.append((f"comment #{n}", ["api", "-X", "POST", f"{path}/{n}/comments", "-f", f"body={note}"]))
             actions.append((f"close #{n}", ["api", "-X", "PATCH", f"{path}/{n}", "-f", "state=closed"]))
         if not healthy:
-            body = body_for(key, day, repo)
+            mark, body = marker(key, day), body_for(key, day, repo)
             if keep:
-                if marker(key, day) not in (keep[0].get("body") or ""):
-                    actions.append((f"update #{keep[0]['number']}",
-                                    ["api", "-X", "PATCH", f"{path}/{keep[0]['number']}", "-f", f"body={body}"]))
-            elif not any(marker(key, day) in (i.get("body") or "") for i in mine):
+                n = keep[0]["number"]
+                if not labelled(keep[0]):
+                    actions.append((f"label #{n}", ["api", "-X", "POST", f"{path}/{n}/labels", "-f", f"labels[]={LABEL}"]))
+                if mark not in (keep[0].get("body") or ""):
+                    # comment first, body second: if the body write fails, the next run sees the comment and does not repeat it
+                    seen = json.loads(gh(["api", f"{path}/{n}/comments?since={day}T00:00:00Z&per_page=100"]))
+                    if not any(mark in (c.get("body") or "") and trusted(c) for c in seen):
+                        note = f"Failing again on trading day **{day}**: {WHAT[key]}\n\n{mark}"
+                        actions.append((f"comment #{n}", ["api", "-X", "POST", f"{path}/{n}/comments", "-f", f"body={note}"]))
+                    actions.append((f"update #{n}", ["api", "-X", "PATCH", f"{path}/{n}", "-f", f"body={body}"]))
+            elif not any(mark in (i.get("body") or "") for i in mine):
                 actions.append(("open", ["api", "-X", "POST", path, "-f", f"title={TITLES[key]}", "-f", f"body={body}",
                                          "-f", f"labels[]={LABEL}"]))
-        for words, args in actions:
-            if not dry_run:
+        if not dry_run:
+            if any(words == "open" or words.startswith("label") for words, _ in actions):
+                ensure_label(repo, gh)
+            for _, args in actions:
                 gh(args)
         said.append(f"{key} {day}: {'healthy' if healthy else 'PROBLEM'}"
                     + (f" ({', '.join(w for w, _ in actions)})" if actions else ""))

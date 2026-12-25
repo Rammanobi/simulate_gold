@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -18,20 +19,47 @@ D = "2026-10-14"      # a Wednesday, trading day
 
 
 class GH:
+    """In-memory issues, comments and labels."""
+
     def __init__(self, failed_runs=0):
-        self.issues, self.writes, self.failed_runs = [], 0, failed_runs
+        self.issues, self.comments, self.labels, self.writes, self.failed_runs = [], {}, set(), 0, failed_runs
+        self.sent = []
 
     def __call__(self, args, stdin=None):
         fields = dict(x.split("=", 1) for x in args if "=" in x and not x.startswith("repos/"))
         path = next(x for x in args if x.startswith("repos/"))
+        bot = {"login": F.BOT}
         if "-X" not in args:
-            return json.dumps({"total_count": self.failed_runs} if "/runs?" in path else self.issues)
+            if "/runs?" in path:
+                return json.dumps({"total_count": self.failed_runs})
+            if "/comments?" in path:
+                return json.dumps(self.comments.get(int(path.split("/")[4]), []))
+            state = "open" if "state=open" in path else "closed"
+            found = [i for i in self.issues if i["state"] == state]
+            page = int(path.split("page=")[-1]) if "&page=" in path else 1
+            return json.dumps(found[(page - 1) * 100:page * 100])
         self.writes += 1
+        self.sent.append(args)
+        if path.endswith("/labels") and "/issues/" not in path:
+            if fields["name"] in self.labels:
+                raise RuntimeError("422")
+            self.labels.add(fields["name"])
+            return "{}"
         if args[2] == "POST" and path.endswith("/issues"):
-            self.issues.append({"number": len(self.issues) + 1, "state": "open", "title": fields["title"], "body": fields["body"]})
-        elif args[2] == "PATCH":
-            self.issues[int(path.rsplit("/", 1)[1]) - 1].update(fields)
+            self.add(fields["title"], fields["body"], labels=[{"name": fields["labels[]"]}], user=bot)
+            return "{}"
+        n = int(path.split("/")[4])
+        if path.endswith("/comments"):
+            self.comments.setdefault(n, []).append({"body": fields["body"], "user": bot})
+        elif path.endswith("/labels"):
+            self.issues[n - 1]["labels"].append({"name": fields["labels[]"]})
+        else:
+            self.issues[n - 1].update(fields)
         return "{}"
+
+    def add(self, title, body="", state="open", **more):
+        self.issues.append({"number": len(self.issues) + 1, "state": state, "title": title, "body": body,
+                            "labels": [], **more})
 
     def open(self):
         return [i["title"] for i in self.issues if i["state"] == "open"]
@@ -88,6 +116,98 @@ def test_next_day_updates_the_same_issue(root):
     assert len(gh.issues) == n and all("2026-10-15" in i["body"] for i in gh.issues)
 
 
+def test_each_new_failing_day_adds_exactly_one_comment(root):
+    gh = GH()
+    go(root, gh)
+    assert gh.comments == {}
+    for day in ("2026-10-15", "2026-10-15", "2026-10-16"):
+        go(root, gh, day=day)
+    for n in gh.comments:
+        assert [c["body"].count("Failing again") for c in gh.comments[n]] == [1, 1]
+    assert len(gh.comments) == len(gh.issues)
+
+
+def test_comment_is_not_repeated_when_the_body_update_failed(root):
+    gh = GH()
+    go(root, gh)
+    old = [i["body"] for i in gh.issues]
+    go(root, gh, day="2026-10-15")
+    for i, body in zip(gh.issues, old):
+        i["body"] = body
+    go(root, gh, day="2026-10-15")
+    assert all(len(c) == 1 for c in gh.comments.values())
+
+
+def test_closes_with_a_comment_on_a_later_healthy_day_and_when_switched_off(root):
+    gh = GH()
+    go(root, gh)
+    healthy(root, "2026-10-15")
+    go(root, gh, day="2026-10-15")
+    assert gh.open() == []
+    assert all("Healthy again" in c[-1]["body"] for c in gh.comments.values())
+    gh2 = GH()
+    put(root, "state/allocation.json", for_date="2026-10-16", phase="provisional", by="premarket")
+    go(root, gh2, day="2026-10-16")
+    assert F.TITLES["allocation"] in gh2.open()
+    off = root / "off"                        # params are cached per path, so a new root
+    for d in ("config", "state", "reports/daily"):
+        (off / d).mkdir(parents=True)
+    (off / "config" / "params.yaml").write_text(
+        (root / "config" / "params.yaml").read_text(encoding="utf-8").replace("mode: v3_alloc", "mode: v2_trend"),
+        encoding="utf-8")
+    go(off, gh2, day="2026-10-16")
+    assert F.TITLES["allocation"] not in gh2.open()
+
+
+def test_label_is_created_and_a_dropped_label_makes_no_duplicate(root):
+    gh = GH()
+    go(root, gh)
+    assert gh.labels == {F.LABEL}
+    n = len(gh.issues)
+    for i in gh.issues:
+        i["labels"] = []
+    gh.labels.clear()
+    go(root, gh, day="2026-10-15")
+    assert len(gh.issues) == n and gh.labels == {F.LABEL}
+    assert all(F.labelled(i) for i in gh.issues)
+
+
+def test_title_match_reads_past_the_first_page(root):
+    gh = GH()
+    for k in range(100):
+        gh.add(f"other {k}")
+    gh.add(F.TITLES["daily_report"], user={"login": F.BOT})
+    go(root, gh)
+    assert gh.open().count(F.TITLES["daily_report"]) == 1
+
+
+def test_a_strangers_issue_with_the_same_title_is_ignored(root):
+    gh = GH()
+    gh.add(F.TITLES["daily_report"], F.marker("daily_report", D), user={"login": "x"}, author_association="NONE")
+    go(root, gh)
+    assert gh.open().count(F.TITLES["daily_report"]) == 2 and 1 not in gh.comments
+
+
+def test_issue_text_never_carries_state_file_contents(root):
+    secret = "someone@example.com ghp_SECRET"
+    put(root, "state/morning_sent.json", date=D, status=secret, to=secret)
+    put(root, "state/allocation.json", for_date=D, phase=secret, by=secret, note=secret)
+    put(root, "state/report_retry.json", date=D, status=secret)
+    gh = GH(failed_runs=1)
+    go(root, gh)
+    go(root, gh, day="2026-10-15")
+    assert gh.sent and "SECRET" not in str(gh.sent) and "example.com" not in str(gh.sent)
+
+
+def test_own_workflow_and_watchdog_without_the_job():
+    wf = ROOT / ".github" / "workflows"
+    doc = yaml.safe_load((wf / "failure-alerts.yml").read_text(encoding="utf-8"))
+    assert doc["concurrency"] == {"group": "failure-alerts", "cancel-in-progress": False}
+    assert doc["permissions"] == {"contents": "read", "issues": "write", "actions": "read"}
+    assert "secrets." not in (wf / "failure-alerts.yml").read_text(encoding="utf-8")
+    assert "failure" not in (wf / "watchdog.yml").read_text(encoding="utf-8").replace("status=failure", "")
+
+
 def test_closed_by_hand_is_not_reopened_for_the_same_day(root):
     gh = GH()
     go(root, gh)
@@ -102,7 +222,7 @@ def test_closed_by_hand_is_not_reopened_for_the_same_day(root):
 def test_duplicates_are_closed(root):
     gh = GH()
     go(root, gh)
-    gh.issues.append(dict(gh.issues[0], number=len(gh.issues) + 1))
+    gh.issues.append(dict(gh.issues[0], number=len(gh.issues) + 1, labels=[]))
     go(root, gh)
     assert len(gh.open()) == len(set(gh.open()))
 

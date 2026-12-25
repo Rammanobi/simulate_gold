@@ -8,8 +8,6 @@ on:
     - cron: "*/10 3-10 * * 1-5"
     - cron: "0 11 * * 1-5"        # 16:30 IST
     - cron: "15 11 * * 1-5"       # 16:45 IST (is the daily report there? Claude routines silent?)
-    - cron: "30 15 * * 1-5"       # 21:00 IST (failure-alerts job only: was the daily report sent?)
-    - cron: "45 16 * * 1-5"       # 22:15 IST (failure-alerts job only)
   workflow_dispatch:
 
 permissions:
@@ -23,7 +21,6 @@ concurrency:
 
 jobs:
   check:
-    if: github.event.schedule != '30 15 * * 1-5' && github.event.schedule != '45 16 * * 1-5'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     env:
@@ -167,32 +164,3 @@ jobs:
           git diff --cached --quiet || git commit -qm "watchdog: health $(date +%H:%M) IST"
           for i in 1 2 3; do git pull --rebase --autostash -X theirs -q || git rebase --abort; git push -q && break; sleep 5; done
           exit 0
-
-  # Silent failures (tools/failure_alerts.py): one issue per problem, closed when healthy. No secrets, email or AI.
-  failure-alerts:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      issues: write
-      actions: read     # did a report-retry run fail?
-    concurrency:
-      group: failure-alerts
-      cancel-in-progress: false
-    env:
-      TZ: Asia/Kolkata
-      GH_TOKEN: ${{ github.token }}
-      GITHUB_REPOSITORY: ${{ github.repository }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-      - run: pip install -q -r requirements.txt
-      - name: Open or close failure issues
-        run: |
-          set -o pipefail
-          python tools/failure_alerts.py | tee -a "$GITHUB_STEP_SUMMARY"
