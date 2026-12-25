@@ -26,7 +26,7 @@ import re
 from datetime import date as _date
 from pathlib import Path
 
-from simgold import config, holdings as holdings_mod, summary
+from simgold import config, daily, holdings as holdings_mod, summary
 from simgold.market import is_trading_day, now_ist
 
 log = logging.getLogger(__name__)
@@ -289,8 +289,15 @@ def build(root: Path) -> dict:
                "cash_value": last["cash_value"], "alloc": last["alloc"], "holdings": last["holdings"],
                "prices": {s: v["close"] for s, v in last["prices"].items()}, "day_profit": last["day_profit"],
                "idle_instrument": last["idle_instrument"]}
-    return {"v": SCHEMA, "start_capital": start, "as_of": as_of, "idle": "cash" if config.idle_is_cash() else "liquidbees",
+    data = {"v": SCHEMA, "start_capital": start, "as_of": as_of, "idle": "cash" if config.idle_is_cash() else "liquidbees",
             "days": days, "trades_all": trades_all, "now": now}
+    try:          # the Daily view at the top of the page (simgold/daily.py); the rest of the page never depends on it
+        model = daily.from_alldays(data, root)
+        if model:
+            data["daily"] = model
+    except Exception:  # noqa: BLE001
+        log.warning("alldays: daily view not built", exc_info=True)
+    return data
 
 
 def dumps(doc: dict) -> str:

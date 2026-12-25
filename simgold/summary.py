@@ -24,7 +24,7 @@ START_CAPITAL = 100_000.0
 BOOK_KEYS = ("ts", "asset", "side", "qty", "price")
 FUNDS = (("GOLDBEES", "Gold ETF"), ("SILVERBEES", "Silver ETF"), ("HINDCOPPER", "Copper share"))
 METAL = {"GOLDBEES": "gold", "SILVERBEES": "silver", "HINDCOPPER": "copper", "CASH": "cash"}
-STYLES = ("A", "B", "AB", "COMPACT")
+STYLES = ("A", "B", "AB", "COMPACT", "DAILY")
 MAX_FILLS = 12          # fills listed per side; the totals always cover all of them (keeps the dashboard document small)
 
 
@@ -155,10 +155,11 @@ def _pct0(part: int, whole: int) -> str:
 
 
 def portfolio_style(params: dict | None) -> str:
-    """report.portfolio_style: 'COMPACT' (the compact broker-card email; default), 'AB' (cards + bar, then the table; the one-line
-    rollback), 'A' (cards + bar) or 'B' (donut/waffle + table); anything else falls back to COMPACT."""
-    v = str(((params or {}).get("report") or {}).get("portfolio_style", "COMPACT")).strip().upper()
-    return v if v in STYLES else "COMPACT"
+    """report.portfolio_style: 'DAILY' (the plain-words daily view, simgold/daily.py; default), 'COMPACT' (the broker-card email;
+    the one-line rollback), 'AB' (cards + bar, then the table), 'A' (cards + bar) or 'B' (donut/waffle + table); anything else
+    falls back to DAILY. Morning and market-closed emails under DAILY use the COMPACT layout."""
+    v = str(((params or {}).get("report") or {}).get("portfolio_style", "DAILY")).strip().upper()
+    return v if v in STYLES else "DAILY"
 
 
 def _inr0(p: int) -> str:
