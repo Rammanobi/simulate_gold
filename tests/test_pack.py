@@ -447,8 +447,8 @@ def test_tool_steps_before_and_after(name):
     total, reads = counts(name)
     b_total, b_reads = BEFORE[name]
     # daily: 4 genuinely new calls in step 11b (git add/commit/pull/push of the small sent-marker commit, email-last order); the
-    # daily total after that change is 30, so the bound is <= 30.
-    assert reads == 0 and total <= (30 if name == "daily" else b_total - 1) and b_reads >= 4, (name, total, reads, BEFORE[name])
+    # daily total after that change is 30; the optional history lookup (step 6b, tools/ask.py) adds one, so the bound is <= 31.
+    assert reads == 0 and total <= (31 if name == "daily" else b_total - 1) and b_reads >= 4, (name, total, reads, BEFORE[name])
 
 
 def test_the_pack_is_one_call_per_playbook_step_one():

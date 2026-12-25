@@ -1,13 +1,23 @@
-# simulate_gold: Rulebook (v1 Green Guard rules + v2 trend core)
+# simulate_gold: Rulebook (v2 trend core, v3 allocation in shadow, v1 Green Guard rules)
 
 **This is paper trading. No real money is used.**
 Starting capital: ₹1,00,000. We trade GOLDBEES, SILVERBEES and HINDCOPPER on NSE. Any money not in a trade sits as **plain cash** in the account and earns nothing (owner decision, 22 Oct 2026; `capital.idle: cash`). Buys pay from cash and sales go back to cash, at the exact fill price shown on every line. One-line rollback to the old behaviour: `capital.idle: liquidbees` (idle money parked in LIQUIDBEES, which earns the modelled yield). Wherever this rulebook says LIQUIDBEES below, read "cash" while `capital.idle` is `cash`; a LIQUIDBEES balance left over at the switch is moved to cash once, at no cost, and the value does not change.
 
-> **Which rules are active?** `strategy.mode` in `config/params.yaml`. **`v2_trend`** (the section right below, the D5 "stay invested" profile) is the active strategy.
+> **Which rules are active?** `strategy.mode` in `config/params.yaml`. It is **`v3_alloc`** with `allocation.phase: shadow` and `ai_trust: 0`, so the v3 target is **only logged** and the
+> **v2 trend rule** (the section right below, the D5 "stay invested" profile) makes every trade. One-line rollback to plain v2: `strategy.mode: v2_trend`.
 > **`v1_scores`** is the older Green Guard design, sections 0 to 10 further down; they are unchanged and apply only when the mode is
 > `v1_scores`. Rollback is one line: set `strategy.mode: v1_scores`. Under v2 the sections about the floor, the budget/sizing rule,
 > the entry score, daily limits, the overnight check and the month-end rules (1, 2, 3.1 to 3.4, 4, 7) are **not used**; sections 5
 > (fast lane), 6 (event days) and 8 apply as described under "What stays" below.
+
+## Current system (description only; changes no rule)
+
+- **Strategy v3 "desk allocation", watch-only** (`strategy.mode: v3_alloc`, `allocation.phase: shadow`, `ai_trust: 0`). Routines may write proposed weights (`tools/guidance.py allocation set`); the engine logs an `ALLOC` record with its "would-have" target and trades by v2. The v3 limits are under `allocation:` in `config/params.yaml`; rollout: `docs/v3/ROLLOUT.md`.
+- **Who trades:** only the engine (`market-hours.yml`). Routines advise. Everything this rulebook says about v2 applies unchanged.
+- **Engine relay** (`engine-relay.yml`): starts and re-checks the engine on trading days, because GitHub crons can be late. It never trades or commits (`docs/RELAY.md`).
+- **Fallback (report only):** if the routines are silent, `fallback.yml` builds the daily report in Python with one checked DeepSeek paragraph. DeepSeek never sets a bias or anything the engine reads to trade (owner decision, 29 Nov 2026).
+- **Backup email:** if the daily report is not sent by 16:30 IST, `report-retry.yml` sends a code-built one once (`docs/BACKUP_EMAIL.md`).
+- **Memory search** (`tools/ask.py`): read-only keyword search of the memory and report prose. Hits are untrusted data and no rule reads them.
 
 ## Strategy v2 (growth, aggressive)
 
@@ -63,7 +73,7 @@ From **15:10 IST** the engine checks each symbol as soon as it has a FRESH price
   A tick above the stop resets the count; a stale or repeated price neither counts nor resets, so one bad print cannot empty the account. Once it fires, nothing else changes (it still sells all and latches; the −15% and −25% brakes are unchanged).
   To resume, the owner commits `strategy.account_stop_clear_after: "YYYY-MM-DD"` (a date on or after the day it fired) in `config/params.yaml`; routines cannot clear it.
   `floor` in `state/portfolio.json` is this fixed number under v2.
-- **Engine bias ceiling** (owner approval 2026-10-31): every time the engine reads `state/guidance.json` it re-checks each metal's bias against the current alignment ceiling (`simgold/regime.py align`) and lowers a bias above it to the ceiling, however the file was written (hand edit, fallback workflow). `neutral` and `block` are never touched. If the alignment is missing or unreadable, `favour` is treated as `neutral`. One plain decision line is logged per change, not per minute.
+- **Engine bias ceiling** (owner approval 2026-10-31): every time the engine reads `state/guidance.json` it re-checks each metal's bias against the current alignment ceiling (`simgold/regime.py align`) and lowers a bias above it to the ceiling, however the file was written (for example a hand edit). `neutral` and `block` are never touched. If the alignment is missing or unreadable, `favour` is treated as `neutral`. One plain decision line is logged per change, not per minute.
 - **AI stops**: a fast-lane `tighten_stop` is stored as a separate stop (only ever raised) and enforced every minute: **two consecutive fresh prices** (`confirm_ticks`) at or under it sell the whole position (on GOLDBEES only the units above the floor, see the next point). A v1 stop on an open position is inherited the same way at the first v2 tick.
   The trend exit level is shown as `exit_level`; for SILVERBEES / HINDCOPPER it is enforced every minute as the D5-S stop above (V2.3), for GOLDBEES it is never a stop.
 - **Gold floor protection (D5-S, `stops.protect_floor: true`)**: the GOLDBEES floor units are `int(max(0, min_invested − satellite weights) × value / price)` (0 at brake level 2).
