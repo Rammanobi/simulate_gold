@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 
 from simgold import config, trend
+from simgold.inboxlink import INBOX_LABEL
 from simgold.market import is_trading_day
 
 STYLE = "DAILY"
@@ -321,8 +322,9 @@ def build(date: str, root: Path, *, total: float, prev_total: float | None, prev
         else:
             row.update({"units": 0, "price": px, "line": f"Now {inr(px, 2)} a {unit}" if px else "No price saved",
                         "right": "Nothing invested", "right2": "", "gain_text": ""})
-        money.append(row)
         share = held[sym]["value"] / total * 100 if sym in held and total else 0
+        row["extra"] = today + (f" · {share:.0f}% of your money" if sym in held else "")
+        money.append(row)
         metals.append({"name": name, "arrow": arrow, "trend": word, "today": today,
                        "own": f"{share:.0f}% of your money" if sym in held else "Not owned", "chg": chg})
     cash_r = total_r - worth_sum            # the rounding paise sit in cash, so the lines always add up to the account value
@@ -498,7 +500,7 @@ def chart_html(cmp: dict) -> str:
     return out + "</table>"
 
 
-def email_html(model: dict, link: str | None = None, sample: bool = False) -> str:
+def email_html(model: dict, link: str | None = None, sample: bool = False, inbox: str | None = None) -> str:
     m = model
     status = (_title(m["headline"], 19)
               + f'<div style="font-size:16px;line-height:25px;">Value {inr(m["total"])} &nbsp;{_e(m["change"])}</div>'
@@ -511,14 +513,10 @@ def email_html(model: dict, link: str | None = None, sample: bool = False) -> st
         money += _row(f'<span style="color:{MUTED};">{_e(r["line"])}</span>', f'<span style="color:{MUTED};">{_e(r["right2"])}</span>')
         if r["gain_text"]:
             money += _row("", f'<b>{_e(r["gain_text"])}</b>')
+        money += _row(f'<span style="color:{MUTED};">{_e(r["extra"])}</span>', "")
     money += _row("<b>Cash</b>", f'<b>{inr(m["cash"])}</b>', top)
     money += _row("<b>Account value</b>", f'<b>{inr(m["total"])}</b>', top)
     money += _row(f'<span style="color:{MUTED};">{_e(m["trades_line"])}</span>', _more(m, "today")) + "</table>"
-
-    cards = _T + "<tr>" + "".join(
-        f'<td width="33%" valign="top" style="{FONT}font-size:13px;line-height:19px;color:{INK};padding:0 4px;">{_title(c["name"], 15)}'
-        f'<b>{c["arrow"]} {_e(c["trend"])}</b><br><span style="color:{MUTED};">{_e(c["today"])}<br>{_e(c["own"])}</span></td>'
-        for c in m["metals"]) + "</tr></table>"
 
     if m["points"]:
         points = "".join(_box(_title(f'{i}. {p["title"]}') + _T + _row(f'<span style="color:{MUTED};">{_e(p["sub"])}</span>', _more(m, p["key"])) + "</table>")
@@ -537,6 +535,9 @@ def email_html(model: dict, link: str | None = None, sample: bool = False) -> st
     if link:
         button = (f'<tr><td align="center" bgcolor="#1f5fae" style="background-color:#1f5fae;border-radius:10px;"><a href="{_e(link)}" '
                   f'style="{FONT}display:block;padding:13px;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;">Open dashboard</a></td></tr>')
+    if inbox:
+        button += (f'<tr><td align="center" style="{FONT}padding:12px 0 0;font-size:15px;line-height:22px;"><a href="{_e(inbox)}" '
+                   f'style="color:{INK};font-weight:bold;">{_e(INBOX_LABEL)}</a></td></tr>')
     badge = " (SAMPLE)" if sample else ""
     return (
         '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -546,20 +547,20 @@ def email_html(model: dict, link: str | None = None, sample: bool = False) -> st
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;">\n'
         f'<tr><td style="padding:0 2px 10px;">{_T}<tr><td style="{FONT}font-size:21px;font-weight:bold;color:{INK};">Daily view, {_e(m["label"])}{badge}</td>'
         f'<td align="right" style="{FONT}font-size:13px;color:{MUTED};">Pretend money</td></tr></table></td></tr>\n'
-        + _box(status, "#fff4dc", "#a86a00") + _box(money) + _box(cards)
+        + _box(status, "#fff4dc", "#a86a00") + _box(money)
         + _heading("What you should know") + points
         + _heading("Do you need to do anything?") + _box(todo, "#edf1f6", "#475569") + cmp + button
         + f'<tr><td align="center" style="{FONT}font-size:13px;line-height:20px;color:{MUTED};padding:12px 0 0;">{_e(m["next"])}<br>'
         'Metals Daybook · paper trading, no real money.</td></tr>\n</table></td></tr></table></body></html>\n')
 
 
-def email_text(model: dict, link: str | None = None, sample: bool = False) -> str:
+def email_text(model: dict, link: str | None = None, sample: bool = False, inbox: str | None = None) -> str:
     m = model
     L = [f"METALS DAYBOOK · Daily view, {m['label']} (pretend money)" + (" (sample)" if sample else ""), "",
          m["headline"], f"Value {inr(m['total'])}  {m['change']}".rstrip(), m["health"], "", f"YOUR MONEY ({m['price_time']})"]
     for r in m["money"]:
         L.append(f"{r['name']} {r['arrow']} {r['trend']}: {r['right']}" + (f"; {r['right2']}; {r['gain_text']}" if r["held"] else ""))
-        L.append(f"  {r['line']}")
+        L.append(f"  {r['line']}; {r['extra']}")
     L += [f"Cash: {inr(m['cash'])}", f"Account value: {inr(m['total'])}", m["trades_line"], "", "WHAT YOU SHOULD KNOW"]
     L += [f"{i}. {p['title']}. {p['sub']}. Read more: {source_url(m, p['key'])}" for i, p in enumerate(m["points"], 1)] or ["Nothing unusual to report."]
     L += ["", "DO YOU NEED TO DO ANYTHING?", m["todo_title"]]
@@ -569,5 +570,7 @@ def email_text(model: dict, link: str | None = None, sample: bool = False) -> st
         L += ["", c["title"].upper(), f"{c['sub']}. Your account {inr(c['you'])}; only gold {inr(c['gold'])}."]
     if link:
         L += ["", f"Open dashboard: {link}"]
+    if inbox:
+        L += ["", f"{INBOX_LABEL}: {inbox}"]
     L += ["", m["next"], "Paper trading, no real money."]
     return "\n".join(L)

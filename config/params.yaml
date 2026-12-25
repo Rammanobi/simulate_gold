@@ -373,7 +373,7 @@ report:
   # Morning email sent by GitHub Actions (morning-email.yml + tools/morning_email.py, no Claude). Owner switched this on 17 Nov 2026 (was false until the
   # compact test email was seen). See docs/BACKUP_EMAIL.md "Morning email".
   morning_email: true
-  portfolio_style: DAILY            # DAILY (plain-words daily view) | COMPACT (previous email, one-line rollback) | AB | A | B
+  portfolio_style: DAILY            # DAILY (plain-words daily view) | COMPACT (previous email, one-line rollback; dashboard: docs/dashboard/ROLLBACK.md) | AB | A | B
 
 # ---- fallback when Claude cannot run at all (simgold/fallback_llm.py, tools/fallback_report.py) ----
 # Used ONLY when the watchdog reports routines_silent. DeepSeek is OpenAI-compatible; the key lives in the GitHub secret

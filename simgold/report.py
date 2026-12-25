@@ -1183,7 +1183,10 @@ def subject_line(day: dict) -> str:
     if (day.get("today_gap") or {}).get("since"):      # a session was not recorded: this is the change since the older close
         since = f" since {_dlabel(day['today_gap']['since'])}"
     if r > 0:
-        return f"Metals Daybook · 📈 {label} · {sg(pnl)}{since} ({'green' if _num(day['portfolio'].get('close'), 0) > START_CAPITAL else 'up'})"
+        # DAILY says "green" only above the start; an explicit rollback style (COMPACT, AB, A, B) keeps the previous subject exactly.
+        style = ((day.get("money_summary") or {}).get("funds") or {}).get("style") or daily.STYLE
+        green = style != daily.STYLE or _num(day["portfolio"].get("close"), 0) > START_CAPITAL
+        return f"Metals Daybook · 📈 {label} · {sg(pnl)}{since} ({'green' if green else 'up'})"
     if r < 0:
         return f"Metals Daybook · 📉 {label} · {sg(pnl)}{since} (red)"
     return f"Metals Daybook · 📊 {label} · ₹0{since} (flat)"
@@ -1818,6 +1821,11 @@ def _is_daily(day: dict) -> bool:
     """The DAILY view is for the evening report of a trading day; morning and market-closed emails keep the compact layout."""
     return bool(day.get("daily")) and day.get("kind") != "morning" and not day.get("closed") \
         and ((day.get("money_summary") or {}).get("funds") or {}).get("style") == daily.STYLE
+
+
+def _daily_inbox(day: dict, inbox_url: str | None, sample: bool) -> str | None:
+    """The Daybook Inbox accept/reject link for the daily view: the same link and rule as the COMPACT evening email."""
+    return inbox_link(inbox_url or (SAMPLE_INBOX_URL if sample else None), daily_item_id(day["date"]))
 
 
 def _vs_gold(date: str, root: Path, day: dict) -> dict | None:
@@ -2603,7 +2611,7 @@ def render_email(day: dict, report_url: str | None = None, sample: bool = False,
     day = prepare(day)
     if _is_daily(day):
         try:
-            return daily.email_html(day["daily"], report_url, sample)
+            return daily.email_html(day["daily"], report_url, sample, _daily_inbox(day, inbox_url, sample))
         except Exception as e:  # noqa: BLE001 - fall back to the compact renderer
             _compact_failed("daily html", day, e)
     if _is_compact(day):
@@ -2763,7 +2771,7 @@ def render_text(day: dict, sample: bool = False, inbox_url: str | None = None, r
     day = prepare(day)
     if _is_daily(day):
         try:
-            return daily.email_text(day["daily"], report_url, sample)
+            return daily.email_text(day["daily"], report_url, sample, _daily_inbox(day, inbox_url, sample))
         except Exception as e:  # noqa: BLE001
             _compact_failed("daily text", day, e)
     if _is_compact(day):

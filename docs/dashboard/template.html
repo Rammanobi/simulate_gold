@@ -162,9 +162,8 @@ details.sub>summary{cursor:pointer;color:var(--muted);font-size:13px}
 .dv .m{color:var(--muted)}
 .dv .ln{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
 .rm{color:#c62828;font-weight:700;background:none;border:0;padding:2px 0;white-space:nowrap}
-.dv-metals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px}
 @media(min-width:900px){#daily{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:12px 20px}}
-@media(max-width:899px){#daily .dv-col{display:contents}#daily .dv-head,#daily .status{order:-2}#daily .money,#daily .dv-metals{order:-1}#daily .cmp{order:1}}
+@media(max-width:899px){#daily .dv-col{display:contents}#daily .dv-head,#daily .status{order:-2}#daily .money{order:-1}#daily .cmp{order:1}}
 .read{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto}
 .read[hidden]{display:none}
 .read .sheet{max-width:640px;margin:0 auto;padding:16px 20px 32px}
@@ -427,12 +426,16 @@ async function loadDetails(date) { const body = $('#detbody'); if (!body) return
 const RM = k => '<button class="rm" data-read="' + esc(k) + '">Read more \u2192</button>';
 function dvMoney(n) { /* rounded lines that add up to the rounded account value: the rounding sits in cash */
   const by = Object.fromEntries(n.holdings.map(h => [h.symbol, h])), total = Math.round(n.total); let sum2 = 0;
+  const prev = D.days.filter(x => x.date < n.date).pop();
+  const extra = (sym, h) => { const a = prev && prev.prices[sym], b = n.prices[sym], c = a && b != null ? (b / a - 1) * 100 : null;
+    const t = c == null ? 'No price change known' : Math.abs(c) < .1 ? 'Flat today' : (c > 0 ? 'Up ' : 'Down ') + Math.abs(c).toFixed(1) + '% today';
+    return '<div class="r m"><span>' + t + (h && h.units && total ? ' \u00b7 ' + Math.round(h.value / total * 100) + '% of your money' : '') + '</span></div>'; };
   const rows = FUNDS.map((f, i) => { const h = by[f.sym], px = n.prices[f.sym], meta = (D.daily.metals[i] || {}), unit = f.sym === 'HINDCOPPER' ? 'share' : 'unit';
     const head = '<div class="r ln"><span class="t">' + f.name + ' <span class="m">' + esc(meta.arrow) + ' ' + esc(meta.trend) + '</span></span><span class="t">';
-    if (!h || !h.units) return head + 'Nothing invested</span></div><div class="r m"><span>' + (px != null ? 'Now ' + fmtINR(px, 2) + ' a ' + unit : 'No price saved') + '</span></div>';
+    if (!h || !h.units) return head + 'Nothing invested</span></div><div class="r m"><span>' + (px != null ? 'Now ' + fmtINR(px, 2) + ' a ' + unit : 'No price saved') + '</span></div>' + extra(f.sym, h);
     const worth = Math.round(h.value), put = Math.round(h.invested), g = worth - put; sum2 += worth;
     return head + 'Worth ' + fmtINR(worth) + '</span></div><div class="r m"><span>' + h.units + ' ' + unit + (h.units === 1 ? '' : 's') + (px != null ? ', now ' + fmtINR(px, 2) + ' each' : '') + '</span><span>You put in ' + fmtINR(put) + '</span></div>' +
-      '<div class="r"><span></span><b>' + (g > 0 ? '\u2191 Gain ' : g < 0 ? '\u2193 Loss ' : '\u2192 No gain or loss ') + (g ? fmtINR(Math.abs(g)) : '') + '</b></div>'; }).join('');
+      '<div class="r"><span></span><b>' + (g > 0 ? '\u2191 Gain ' : g < 0 ? '\u2193 Loss ' : '\u2192 No gain or loss ') + (g ? fmtINR(Math.abs(g)) : '') + '</b></div>' + extra(f.sym, h); }).join('');
   return rows + '<div class="r ln t"><span>Cash</span><span>' + fmtINR(total - sum2) + '</span></div><div class="r ln t"><span>Account value</span><span>' + fmtINR(total) + '</span></div>'; }
 function dvChart(c) { const w = 520, h = 200, pt = 16, pb = 20, rows = c.rows, n = rows.length;
   const all = rows.flatMap(r => [r[1], r[2]]).concat([D.start]), lo = Math.min.apply(null, all) * .995, hi = Math.max.apply(null, all) * 1.003;
@@ -449,13 +452,12 @@ function dailyHtml(n) { const d = D.daily; if (!d) return '';
   const change = move > 0 ? '\u2191 Up ' + fmtINR(move) + ' today' : move < 0 ? '\u2193 Down ' + fmtINR(-move) + ' today' : '\u2192 No change today';
   const points = d.points.length ? d.points.map((p, i) => '<div class="box"><div class="t">' + (i + 1) + '. ' + esc(p.title) + '</div><div class="r"><span class="m">' + esc(p.sub) + '</span>' + RM(p.key) + '</div></div>').join('') : '<div class="box t">Nothing unusual to report</div>';
   const todo = '<div class="box todo"><div class="t">' + esc(d.todo_title) + '</div>' + d.todos.map(t => '<div class="r"><span>\u2022 ' + esc(t.text) + '</span>' + RM(t.key) + '</div>').join('') + '</div>';
-  const cards = '<div class="box dv-metals">' + d.metals.map(c => '<div><div class="t">' + esc(c.name) + '</div><b>' + esc(c.arrow) + ' ' + esc(c.trend) + '</b><div class="m">' + esc(c.today) + '<br>' + esc(c.own) + '</div></div>').join('') + '</div>';
   const cmp = d.compare ? '<div class="box cmp"><div class="t">' + esc(d.compare.title) + '</div><div class="r"><span class="m">' + esc(d.compare.sub) + (stale ? ', to ' + fmtDate(d.date) : '') + '</span>' + RM('gold') + '</div>' + dvChart(d.compare) + '</div>' : '';
   return '<div class="dv-head"><h1>Daily view, ' + fmtDate(n.date) + '</h1><span class="m">Pretend money</span></div>' +
     '<div class="dv-col dv"><div class="box status"><div class="big2">' + headline + '</div><div>Value ' + fmtINR(total) + ' &nbsp;' + change + '</div><div>' + esc(d.health) + (stale ? ' <span class="m">(checks as of ' + fmtDate(d.date) + ')</span>' : '') + '</div></div>' +
     '<h3>What you should know</h3>' + points + '<h3>Do you need to do anything?</h3>' + todo + '</div>' +
     '<div class="dv-col dv"><div class="box money"><div class="r"><span class="t">Your money</span><span class="m">' + (n.live ? 'Prices at ' + fmtDate(n.date) + ', ' + fmtTime(n.asOf) : esc(d.price_time)) + '</span></div>' + dvMoney(n) +
-    '<div class="r"><span class="m">' + esc(stale ? 'Today\u2019s trades are listed below' : d.trades_line) + '</span>' + RM('today') + '</div></div>' + cards + cmp + '</div>'; }
+    '<div class="r"><span class="m">' + esc(stale ? 'Today\u2019s trades are listed below' : d.trades_line) + '</span>' + RM('today') + '</div></div>' + cmp + '</div>'; }
 function readHtml(x) { const det = x.detail || x; let h = '<div class="sheet"><button class="rm" data-read-close style="color:var(--cash)">\u2190 Back</button><h2>' + esc(x.title) + '</h2><h4>What happened</h4><p>' + esc(x.happened) + '</p><h4>Why it matters</h4><p>' + esc(x.matters) + '</p>';
   if (x.numbers.length) h += '<h4>The numbers</h4><table>' + x.numbers.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>';
   h += '<h4>What to do</h4>' + (x.steps.length ? '<ol>' + x.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' : '<p>Nothing.</p>');

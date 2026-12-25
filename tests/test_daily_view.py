@@ -140,3 +140,44 @@ def test_dashboard_template_draws_the_daily_view():
     page = (ROOT / "docs" / "dashboard" / "template.html").read_text(encoding="utf-8")
     for bit in ('id="daily"', "Do you need to do anything?", "What you should know", "Read more", "Nothing invested", "daily: r.daily"):
         assert bit in page
+
+
+def evening(root, style="DAILY", close=94515.0):
+    return {"date": D, "daily": model(root), "money_summary": {"funds": {"style": style}},
+            "portfolio": {"day_pnl": 524.0, "close": close}}
+
+
+def test_daily_emails_keep_the_inbox_accept_reject_link(root):
+    url = "https://claude.ai/artifact/inbox1"
+    want = f"{url}#daily-{D}"
+    day = evening(root)
+    html, text = report.render_email(day, inbox_url=url), report.render_text(day, inbox_url=url)
+    assert f'href="{want}"' in html and report.INBOX_LABEL in html
+    assert f"{report.INBOX_LABEL}: {want}" in text
+    for out in (report.render_email(day), report.render_text(day)):      # no inbox URL configured: no link, as before
+        assert report.INBOX_LABEL not in out
+
+
+def test_backup_email_path_carries_the_inbox_link(root, tmp_path):
+    url = "https://claude.ai/artifact/inbox1"
+    paths = report.write_reports(evening(root), tmp_path / "out", D, ROOT / "templates" / "daily_report_template.html", inbox_url=url)
+    for k in ("email", "txt"):
+        assert f"{url}#daily-{D}" in paths[k].read_text(encoding="utf-8")
+
+
+def test_no_card_row_and_its_facts_are_in_your_money(root):
+    m = model(root)
+    html, text = daily.email_html(m), daily.email_text(m)
+    gold, silver = m["money"][0], m["money"][1]
+    assert gold["extra"] == "Up 1.2% today · 48% of your money" and silver["extra"] == "No price change known"
+    assert html.count(">Gold</b>") == 1 and 'width="33%"' not in html
+    assert gold["extra"] in html and gold["extra"] in text
+    page = (ROOT / "docs" / "dashboard" / "template.html").read_text(encoding="utf-8")
+    assert "dv-metals" not in page and "% of your money" in page and "% today" in page
+
+
+def test_compact_rollback_restores_the_old_subject(root):
+    head = "Metals Daybook · 📈 Thu 24 Dec · +₹524 "
+    assert report.subject_line(evening(root)) == head + "(up)"
+    for style in ("COMPACT", "AB"):
+        assert report.subject_line(evening(root, style)) == head + "(green)"
