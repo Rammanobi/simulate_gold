@@ -182,16 +182,17 @@
    "issue": null,
    "issue_url": "",
    "last_seen": 1798526859.2210493,
+   "resolved_at": 1798534013.9229581,
    "resolved_emailed": false,
    "severity": "medium",
-   "status": "open",
+   "status": "resolved",
    "step": "guidance_stale"
   },
   "watchdog|holiday_calendar_missing|": {
    "acked": false,
    "category": "invariant_warning",
    "component": "watchdog",
-   "count": 229,
+   "count": 230,
    "deferred": false,
    "detail": "simgold/market.py has no NSE holiday list for 2027; add the official NSE circular dates (month-end and last-3-days rules count holidays as trading days without it)",
    "emails": [],
@@ -201,7 +202,7 @@
    "incident_id": "",
    "issue": null,
    "issue_url": "",
-   "last_seen": 1798526859.2210493,
+   "last_seen": 1798534013.6868198,
    "resolved_emailed": false,
    "severity": "medium",
    "status": "open",
@@ -243,9 +244,10 @@
    "issue": null,
    "issue_url": "",
    "last_seen": 1798526859.2210493,
+   "resolved_at": 1798534013.9243236,
    "resolved_emailed": false,
    "severity": "high",
-   "status": "open",
+   "status": "resolved",
    "step": "routines_silent"
   },
   "watchdog|ticks_missing|": {
@@ -296,27 +298,27 @@
    "component": "watchdog",
    "count": 1,
    "deferred": false,
-   "detail": "the last healthcheck ran 205 min ago (limit 75)",
+   "detail": "the last healthcheck ran 119 min ago (limit 75)",
    "emails": [],
-   "first_seen": 1798526812.1931071,
+   "first_seen": 1798534013.6868198,
    "fp": "watchdog|watchdog_stale|",
    "group": "",
    "incident_id": "",
    "issue": null,
    "issue_url": "",
-   "last_seen": 1798526812.1931071,
-   "resolved_at": 1798526859.3238227,
+   "last_seen": 1798534013.6868198,
    "resolved_emailed": false,
    "severity": "medium",
-   "status": "resolved",
+   "status": "open",
    "step": "watchdog_stale"
   }
  },
  "fires": {
   "date": "2026-12-29",
-  "n": 1,
+  "n": 2,
   "ts": [
-   1798526812.1931071
+   1798526812.1931071,
+   1798534013.6868198
   ]
  },
  "last_high_fire": 1798526812.1931071,
