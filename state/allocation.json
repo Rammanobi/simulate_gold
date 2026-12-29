@@ -1,6 +1,6 @@
 {
- "for_date": "2026-12-28",
- "written": "2026-12-28T08:50:51+05:30",
+ "for_date": "2026-12-29",
+ "written": "2026-12-29T08:50:54+05:30",
  "by": "premarket",
  "phase": "provisional",
  "weights": "default",
@@ -20,9 +20,9 @@
   "HINDCOPPER": 0.0
  },
  "prices_at_update": {
-  "GOLDBEES": 102.89,
-  "SILVERBEES": 141.1,
-  "HINDCOPPER": 377.95
+  "GOLDBEES": 102.24,
+  "SILVERBEES": 139.36,
+  "HINDCOPPER": 372.6
  },
  "budget": "THRIFT",
  "note": "THRIFT, no overnight research; all three metals DOWN regime, theses cautious; default 100/0/0 held"
