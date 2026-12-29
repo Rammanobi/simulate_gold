@@ -1,0 +1,37 @@
+METALS DAYBOOK · Daily view, 29 Dec (pretend money)
+
+Below your start of ₹1,00,000
+Value ₹94,362  ↑ Up ₹131 since yesterday
+Trading works, but 2 helper jobs are failing.
+
+YOUR MONEY (Prices at 29 Dec, 15:29)
+Gold ▼ Falling: Worth ₹44,788; You put in ₹49,406; ↓ Loss ₹4,618
+  437 units, now ₹102.54 each; Up 0.3% today · 47% of your money
+Silver ▼ Falling: Nothing invested
+  Now ₹141.85 a unit; Up 1.8% today
+Copper ▼ Falling: Nothing invested
+  Now ₹371.40 a share; Down 0.3% today
+Cash: ₹49,574
+Account value: ₹94,362
+No trades today
+
+WHAT YOU SHOULD KNOW
+1. Gold trend is still down. Falling since 18 Nov, though up today. Read more: https://github.com/Rammanobi/simulate_gold/blob/main/docs/RULEBOOK.md
+2. AI test is not saving its answers. No final suggestion for 23 market days. Read more: https://github.com/Rammanobi/simulate_gold/blob/main/state/allocation.json
+3. Morning email is not arriving. Failing since 7 Dec. Read more: https://github.com/Rammanobi/simulate_gold/blob/main/docs/BACKUP_EMAIL.md
+
+DO YOU NEED TO DO ANYTHING?
+Yes, 3 things
+- Check the 14:40 allocation routine can save. Read more: https://github.com/Rammanobi/simulate_gold/blob/main/state/allocation.json
+- Check the Gmail app password. Read more: https://github.com/Rammanobi/simulate_gold/blob/main/docs/BACKUP_EMAIL.md
+- Add the 2027 market holidays. Read more: https://github.com/Rammanobi/simulate_gold/blob/main/simgold/market.py
+
+YOU LOST LESS THAN HOLDING ONLY GOLD
+Compared since 21 Oct. Your account ₹94,362; only gold ₹86,845.
+
+Open dashboard: https://claude.ai/artifact/1YVZ1m6rDxCwccPzQtCz73#2026-12-29
+
+Open in Daybook Inbox: accept or reject: https://claude.ai/artifact/23b6gaJRa2bT4wNyQCKMvh#daily-2026-12-29
+
+Next market day: Wednesday 30 Dec.
+Paper trading, no real money.

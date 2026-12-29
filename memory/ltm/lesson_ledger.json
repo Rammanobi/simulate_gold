@@ -122,6 +122,20 @@
     }
    ],
    "contradict": []
+  },
+  {
+   "id": "b5a0cc0a",
+   "text": "Silver rose 1.89% on a 1.42% gap in a DOWN regime with trend OFF and target 0%; engine held no silver and did not chase",
+   "status": "candidate",
+   "first_seen": "2026-12-29",
+   "source": "daily",
+   "support": [
+    {
+     "date": "2026-12-29",
+     "text": "SILVERBEES prev 141.05 close 141.85 trend OFF target 0%, 0 buys"
+    }
+   ],
+   "contradict": []
   }
  ]
 }
