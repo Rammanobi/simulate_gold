@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-29T14:16:22+05:30",
+ "updated": "2026-12-30T14:16:16+05:30",
  "bias": {
   "GOLD": "neutral",
   "SILVER": "block",
   "COPPER": "block"
  },
- "note": "GOLD[DOWNTREND]: 102.76 -0.05% on day, trend OFF; neutral (ceiling). SILVER[DOWNTREND]: 142.4 +0.96% on day, +3.9% since last guidance, trend OFF, month-end 31 Dec; block. COPPER[DOWNTREND]: 371.75 -0.1% on day, trend OFF; block. RBI repo decision headline u5; no web checks.",
+ "note": "GOLD[DOWNTREND]: 101.28 -0.81% on day, trend OFF; neutral (ceiling). SILVER[DOWNTREND]: 138.06 -0.83% on day, -3% since last guidance, trend OFF; block. COPPER[DEFENSIVE_SHOCK]: 351.75 -5.2% on day, shock; block. Month-end 31 Dec.",
  "prices_at_update": {
-  "GOLDBEES": 102.76,
-  "SILVERBEES": 142.4,
-  "HINDCOPPER": 371.75
+  "GOLDBEES": 101.28,
+  "SILVERBEES": 138.06,
+  "HINDCOPPER": 351.75
  },
  "alignment": {
   "GOLD": "DOWNTREND",
   "SILVER": "DOWNTREND",
-  "COPPER": "DOWNTREND"
+  "COPPER": "DEFENSIVE_SHOCK"
  }
 }
