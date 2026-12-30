@@ -136,6 +136,20 @@
     }
    ],
    "contradict": []
+  },
+  {
+   "id": "a51bdf20",
+   "text": "HINDCOPPER fell 5.5% in a day (z -4.99); price-shock block at 11:38 kept the book out while trend was OFF",
+   "status": "candidate",
+   "first_seen": "2026-12-30",
+   "source": "daily",
+   "support": [
+    {
+     "date": "2026-12-30",
+     "text": "HINDCOPPER -5.54% vs prev close, BLOCK 11:38, 0 copper held"
+    }
+   ],
+   "contradict": []
   }
  ]
 }
