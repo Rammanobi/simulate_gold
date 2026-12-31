@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:46:05+05:30",
+ "updated": "2026-12-31T15:46:00+05:30",
  "months": [
   {
    "month": "2026-10",
@@ -40,13 +40,13 @@
   {
    "month": "2026-12",
    "start": 94257.06,
-   "end": 93719.82,
-   "pct": -0.57,
+   "end": 93863.96,
+   "pct": -0.417,
    "green": false,
-   "bh_goldbees_pct": -1.202,
-   "bh_gold_silver_pct": -2.979,
+   "bh_goldbees_pct": -0.88,
+   "bh_gold_silver_pct": -1.807,
    "liquidbees_pct": null,
-   "excess_vs_goldbees": 0.632,
+   "excess_vs_goldbees": 0.463,
    "max_dd_rs": 2153.33,
    "trades": 0,
    "win_rate": null,
@@ -58,10 +58,10 @@
  ],
  "trial": {
   "start": 100000.0,
-  "end": 93719.82,
-  "pct": -6.28,
+  "end": 93863.96,
+  "pct": -6.136,
   "green": false,
-  "bh_goldbees_pct": -10.216
+  "bh_goldbees_pct": -9.923
  },
  "desk_brier": {
   "synthesis": {

@@ -17,20 +17,6 @@
    "drop_reason": "duplicate of 1849585e (same 19 Oct HINDCOPPER fact)"
   },
   {
-   "id": "94eb8d4e",
-   "text": "A fast-lane request just past its trigger (SILVERBEES -2.78% vs 2.7%) did not fire the routine while a larger one did; near-threshold requests may be skipped",
-   "status": "candidate",
-   "first_seen": "2026-11-18",
-   "source": "daily",
-   "support": [
-    {
-     "date": "2026-11-18",
-     "text": "09:23 SILVERBEES request not fired, 09:15 GOLDBEES fired"
-    }
-   ],
-   "contradict": []
-  },
-  {
    "id": "0cee5bd9",
    "text": "GOLDBEES gapped -5.01% at the open with no confirmed news and closed -5.82%; the 50% gold floor carried the loss",
    "status": "candidate",
@@ -147,6 +133,20 @@
     {
      "date": "2026-12-30",
      "text": "HINDCOPPER -5.54% vs prev close, BLOCK 11:38, 0 copper held"
+    }
+   ],
+   "contradict": []
+  },
+  {
+   "id": "38a124bf",
+   "text": "HINDCOPPER gapped +7.02% in a DOWN regime with trend OFF and target 0%; three price-shock blocks fired and no copper was held",
+   "status": "candidate",
+   "first_seen": "2026-12-31",
+   "source": "daily",
+   "support": [
+    {
+     "date": "2026-12-31",
+     "text": "09:15, 09:45 and 10:37 BLOCK HINDCOPPER, actual copper weight 0%"
     }
    ],
    "contradict": []
