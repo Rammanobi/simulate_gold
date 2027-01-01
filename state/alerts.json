@@ -246,9 +246,10 @@
    "issue": null,
    "issue_url": "",
    "last_seen": 1798823909.1734753,
+   "resolved_at": 1798828515.7736955,
    "resolved_emailed": false,
    "severity": "high",
-   "status": "open",
+   "status": "resolved",
    "step": "routines_silent"
   },
   "watchdog|ticks_missing|": {
