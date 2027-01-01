@@ -1,6 +1,6 @@
 {
- "for_date": "2026-12-31",
- "written": "2026-12-31T08:50:42+05:30",
+ "for_date": "2027-01-01",
+ "written": "2027-01-01T08:51:02+05:30",
  "by": "premarket",
  "phase": "provisional",
  "weights": "default",
@@ -15,10 +15,10 @@
   "memory": "degraded"
  },
  "prices_at_update": {
-  "GOLDBEES": 101.07,
-  "SILVERBEES": 137.58,
-  "HINDCOPPER": 350.6
+  "GOLDBEES": 101.4,
+  "SILVERBEES": 140.5,
+  "HINDCOPPER": 372.5
  },
  "budget": "THRIFT",
- "note": "THRIFT, no overnight research, no price history (yfinance missing); all three metals DOWN regime, theses cautious, month-end 31 Dec; default held"
+ "note": "THRIFT, no price history (yfinance missing), no overnight research; all three metals DOWN regime, theses cautious; default held"
 }
