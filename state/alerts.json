@@ -182,9 +182,10 @@
    "issue": null,
    "issue_url": "",
    "last_seen": 1798793209.3222857,
+   "resolved_at": 1798793243.059115,
    "resolved_emailed": false,
    "severity": "medium",
-   "status": "open",
+   "status": "resolved",
    "step": "guidance_stale"
   },
   "watchdog|holiday_calendar_missing|": {
@@ -244,9 +245,10 @@
    "issue": null,
    "issue_url": "",
    "last_seen": 1798793209.3222857,
+   "resolved_at": 1798793243.0603352,
    "resolved_emailed": false,
    "severity": "high",
-   "status": "open",
+   "status": "resolved",
    "step": "routines_silent"
   },
   "watchdog|ticks_missing|": {
