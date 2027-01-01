@@ -1,4 +1,4 @@
-# Brief 2027-01-01 09:03 IST (Fri) | NSE CLOSED (pre-open); opens 09:15
+# Brief 2027-01-01 09:09 IST (Fri) | NSE CLOSED (pre-open); opens 09:15
 
 ## Portfolio
 value ₹93,864 | account stop ₹75,000 | drawdown from peak -7.2% (peak ₹101,198) | brake level 0 (-15% halves, -25% flat) | best profit ₹1,560 | day P&L n/a
@@ -18,7 +18,7 @@ HINDCOPPER 372.5 (as of 15:29) | vs prev close +7.02% | since last brief +0.00%
 none
 
 ## Guidance
-GOLD=neutral, SILVER=neutral, COPPER=block | 18.8 h old STALE for the engine
+GOLD=neutral, SILVER=neutral, COPPER=block | 18.9 h old STALE for the engine
 note: GOLD[DOWNTREND]: 101.52 -0.98% on day, trend OFF; neutral. SILVER[DOWNTREND]: 140.34 -1.18% on day, trend OFF…
 
 ## Fast-lane requests today
