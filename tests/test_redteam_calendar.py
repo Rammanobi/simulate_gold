@@ -60,8 +60,6 @@ def test_year_boundary_rolls_into_2027():
     assert market.trading_day_of_month(date(2027, 1, 1)) == 1
 
 
-@pytest.mark.xfail(strict=True, reason="OPEN: NSE 2027 holiday list not in simgold/market.py yet (owner to add from the "
-                                       "official circular); the healthcheck warns from 1 Dec 2026")
 def test_2027_republic_day_is_a_holiday():
     assert not market.is_trading_day(date(2027, 1, 26))
 

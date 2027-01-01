@@ -38,6 +38,16 @@ NSE_HOLIDAYS = {
     "2026-10-02": "Gandhi Jayanti", "2026-10-20": "Dussehra",
     "2026-11-10": "Diwali Balipratipada", "2026-11-24": "Guru Nanak Jayanti",
     "2026-12-25": "Christmas",
+    "2027-01-26": "Republic Day",
+    "2027-03-10": "Id-Ul-Fitr",
+    "2027-03-22": "Holi",
+    "2027-03-26": "Good Friday",
+    "2027-04-14": "Dr. Ambedkar Jayanti",
+    "2027-04-15": "Ram Navami",
+    "2027-04-19": "Mahavir Jayanti",
+    "2027-05-17": "Bakri Id",
+    "2027-06-16": "Muharram",
+    "2027-10-29": "Diwali Laxmi Pujan",
 }
 NEUTRAL_MARKETS = ("dollar index", "usd/inr", "dxy", "usdinr")
 ETF_NAMES = {"GOLDBEES": "gold", "SILVERBEES": "silver", "HINDCOPPER": "copper"}

@@ -21,6 +21,11 @@ NSE_HOLIDAYS = {
     date(2026, 4, 3), date(2026, 4, 14), date(2026, 5, 1), date(2026, 5, 28),
     date(2026, 6, 26), date(2026, 9, 14), date(2026, 10, 2), date(2026, 10, 20),
     date(2026, 11, 10), date(2026, 11, 24), date(2026, 12, 25),
+    # 2027: NSE circular 179/2026 (BSE notice 20261222-8). 29 Oct is Diwali Laxmi Pujan;
+    # its special Muhurat session is not modelled.
+    date(2027, 1, 26), date(2027, 3, 10), date(2027, 3, 22), date(2027, 3, 26),
+    date(2027, 4, 14), date(2027, 4, 15), date(2027, 4, 19), date(2027, 5, 17),
+    date(2027, 6, 16), date(2027, 10, 29),
 }
 
 # Weekday NSE holidays on which the big world markets are ALSO shut, so the 1.5x
