@@ -235,21 +235,20 @@
    "acked": false,
    "category": "routines_silent",
    "component": "watchdog",
-   "count": 4,
+   "count": 1,
    "deferred": false,
-   "detail": "guidance.json was last written 24.0 h ago (limit 3 h): the Claude routines are not running (usage limit or credits?)",
+   "detail": "no daily report reports/daily/2027-01-01.json after 16:30 IST: the Claude routines are not running (usage limit or credits?)",
    "emails": [],
-   "first_seen": 1798786009.7158782,
+   "first_seen": 1798823909.1734753,
    "fp": "watchdog|routines_silent|",
    "group": "",
    "incident_id": "",
    "issue": null,
    "issue_url": "",
-   "last_seen": 1798793209.3222857,
-   "resolved_at": 1798793243.0603352,
+   "last_seen": 1798823909.1734753,
    "resolved_emailed": false,
    "severity": "high",
-   "status": "resolved",
+   "status": "open",
    "step": "routines_silent"
   },
   "watchdog|ticks_missing|": {
@@ -318,13 +317,14 @@
  },
  "fires": {
   "date": "2027-01-01",
-  "n": 2,
+  "n": 3,
   "ts": [
    1798786009.7158782,
-   1798790912.5205886
+   1798790912.5205886,
+   1798823909.1734753
   ]
  },
- "last_high_fire": 1798786009.7158782,
+ "last_high_fire": 1798823909.1734753,
  "pending": [],
  "version": 1
 }
